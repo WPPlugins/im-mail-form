@@ -1,0 +1,1414 @@
+@charset "UTF-8";
+/*----------------------------------------
+共通設計
+----------------------------------------*/
+/* 背景色 */
+.im-mail-form-admin {
+  background-color: #fafafa;
+}
+
+/* h1見出し */
+.im-mail-form-admin h1 {
+  margin-bottom: 30px;
+}
+
+/* フォーム項目：input */
+.im-mail-form-admin input,
+.im-mail-form-admin select,
+.im-mail-form-admin textarea {
+  border: solid 1px #bdbdbd;
+  border-radius: 4px !important;
+}
+
+/* ヘッダー */
+.im-mail-form-admin-header {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+  padding: 20px 20px 20px 0;
+  margin-bottom: 20px;
+  border-bottom: solid 1px #e1e1e1;
+}
+.im-mail-form-admin-header__logo {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  gap: 16px;
+}
+.im-mail-form-admin-header__logo img {
+  width: 70px;
+  height: 70px;
+  -o-object-fit: contain;
+     object-fit: contain;
+}
+.im-mail-form-admin-header__logo span {
+  font-size: 24px;
+  font-weight: 600;
+  color: #e98b3a !important;
+}
+.im-mail-form-admin-header nav a {
+  color: #ffffff !important;
+  background-color: #6d6d6d;
+  border: none !important;
+  border-radius: 4px !important;
+  display: inline-block;
+  text-align: center;
+  padding: 8px 0;
+  text-decoration: none;
+  margin-left: 10px;
+  width: 150px;
+}
+.im-mail-form-admin-header nav a:hover {
+  opacity: 0.85;
+}
+
+/*-------------------------------------------------------------------------------
+/*　フォームを追加ページのCSS設定
+--------------------------------------------------------------------------------*/
+/*----------------------------------------
+フォームタイトル入力欄
+----------------------------------------*/
+.im-mail-form-admin #post-body-content #title {
+  height: auto;
+  line-height: 1.5;
+}
+
+/*----------------------------------------
+メインカラム
+----------------------------------------*/
+.im-mail-form-admin #normal-sortables .postbox-header {
+  padding: 7px 7px 7px 0;
+}
+
+.im-mail-form-admin #normal-sortables h2 {
+  border-left: solid 4px #1592c3 !important;
+  padding: 3px 0 3px 15px;
+}
+
+/*----------------------------------------
+サイドカラム
+----------------------------------------*/
+.im-mail-form-admin #side-sortables .postbox {
+  border: solid 1px #e1e1e1;
+  border-radius: 10px;
+}
+
+.im-mail-form-admin #side-sortables h2 {
+  font-size: 1rem !important;
+  padding: 3px 0 3px 10px;
+}
+
+/*padding調整*/
+.im-mail-form-admin #post #side-sortables .inside {
+  padding: 10px !important;
+}
+
+/*----------------------------------------
+各ブロック共通
+----------------------------------------*/
+.im-mail-form-admin .postbox {
+  border: none;
+  border-radius: 10px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+}
+
+/* ブロックヘッダー */
+.im-mail-form-admin .postbox .postbox-header {
+  padding: 10px;
+  border-bottom: solid 1px #e1e1e1;
+}
+
+/* ブロックヘッダー内見出し */
+.im-mail-form-admin .postbox .postbox-header h2.hndle {
+  font-weight: normal;
+  font-size: 1.2rem !important;
+}
+
+/* IM Mail Form編集画面：WordPress標準メタボックス操作を非表示 */
+.im-mail-form-editor .postbox .handle-actions {
+  display: none;
+}
+
+/* IM Mail Form編集画面：見出しをドラッグ可能に見せない */
+.im-mail-form-editor .postbox .postbox-header h2.hndle {
+  cursor: default;
+}
+
+/* ブロックコンテンツ部分 */
+.im-mail-form-admin .postbox .inside {
+  padding: 20px 26px !important;
+}
+
+/* ブロックコンテンツ部分の見出し */
+.im-mail-form-admin .postbox .inside th,
+.im-mail-form-admin .postbox .inside th label {
+  font-weight: normal;
+}
+
+/* ブロック内のボタン */
+.im-mail-form-admin .button-primary {
+  color: #ffffff !important;
+  background-color: #1592c3 !important;
+  border: none !important;
+  border-radius: 4px !important;
+}
+
+.im-mail-form-admin .button-primary:hover {
+  opacity: 0.85;
+}
+
+/*----------------------------------------
+保存エラーメッセージ
+----------------------------------------*/
+.im-mail-form-admin__save-error {
+  clear: both;
+  margin: 12px 0 0;
+  padding: 10px;
+  border-left: 4px solid #d63638;
+  background-color: #fff5f5;
+  color: #d63638;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/*----------------------------------------
+表示切り替えタブ
+----------------------------------------*/
+body:not(.im-mail-form-tabs-ready) #im_mail_form_fields,
+body:not(.im-mail-form-tabs-ready) #im_mail_form_reply_mail,
+body:not(.im-mail-form-tabs-ready) #im_mail_form_admin_mail,
+body:not(.im-mail-form-tabs-ready) #im_mail_form_complete {
+  display: none;
+}
+
+.im-mail-form-tab-panel--hidden {
+  position: absolute;
+  left: -100000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.im-mail-form-tabs {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  gap: 0;
+  margin: 16px 0;
+  overflow-x: auto;
+  border-bottom: 1px solid #e1e1e1;
+  white-space: nowrap;
+  background-color: #f6f6f6;
+}
+
+.im-mail-form-tabs__button {
+  -webkit-box-flex: 0;
+      -ms-flex: 0 0 auto;
+          flex: 0 0 auto;
+  margin: 0;
+  padding: 12px 18px;
+  border: none;
+  border-bottom: 3px solid transparent;
+  background: transparent;
+  color: #50575e;
+  font: inherit;
+  font-weight: normal;
+  cursor: pointer;
+}
+
+.im-mail-form-tabs__button:hover {
+  color: #46566f;
+}
+
+.im-mail-form-tabs__button.is-active {
+  background-color: #ffffff;
+  border-bottom-color: #e98b3a !important;
+  color: #46566f;
+}
+
+/* 管理画面タブ：エラーマーク */
+.im-mail-form-tabs__button--error::after {
+  display: -webkit-inline-box;
+  display: -ms-inline-flexbox;
+  display: inline-flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  width: 16px;
+  height: 16px;
+  margin-left: 6px;
+  border-radius: 50%;
+  background-color: #d63638;
+  color: #ffffff;
+  content: "!";
+  font-size: 11px;
+  line-height: 1;
+}
+
+.im-mail-form-tabs__button:focus-visible {
+  outline: 2px solid #46566f;
+  outline-offset: -2px;
+}
+
+/*----------------------------------------
+フォーム項目設定
+----------------------------------------*/
+.im-mail-form-admin .wp-heading-inline {
+  margin: 0 30px 0 0 !important;
+}
+
+.im-mail-form-admin .page-title-action {
+  background-color: #e98b3a !important;
+  color: #ffffff;
+  border: solid 2px #e98b3a !important;
+  border-radius: 4px;
+}
+
+.im-mail-form-admin .page-title-action:hover {
+  background-color: #e98b3a !important;
+  color: #ffffff;
+  border: solid 2px #e98b3a !important;
+  border-radius: 4px;
+  opacity: 0.85;
+}
+
+/* フォーム項目：ボタン並び */
+.im-mail-form-admin__presets,
+.im-mail-form-admin__types {
+  display: -ms-grid;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 8px;
+  margin-bottom: 1rem;
+}
+
+.im-mail-form-admin__types {
+  border-bottom: solid 1px #e1e1e1;
+  padding-bottom: 2rem;
+  margin-bottom: 2rem;
+}
+
+/* フォーム項目 */
+.im-mail-form-admin__presets .button-primary,
+.im-mail-form-admin__types .button-secondary {
+  color: #5c5c5c !important;
+  background-color: #ffffff !important;
+  border: solid 1px #cccccc !important;
+  border-radius: 6px !important;
+}
+
+.im-mail-form-admin__presets .button-primary:hover,
+.im-mail-form-admin__types .button-secondary:hover {
+  background-color: #fcffe4 !important;
+  border: solid 1px #ffd900 !important;
+}
+
+/* フォーム項目：グループ見出し */
+.im-mail-form-admin__group-title {
+  font-size: 13px;
+  font-weight: normal;
+  line-height: 1.4;
+  margin: 0 0 0.7rem 0;
+  padding: 0.5rem 0 0.5rem 1rem;
+  border-left: solid 4px #cccccc;
+  background-color: #f6f6f6;
+}
+
+/* フォーム項目：公開フォームと同じ共有グリッド */
+.im-mail-form-admin__fields {
+  display: -ms-grid;
+  display: grid;
+  -ms-grid-columns: -webkit-max-content 2rem minmax(0, 1fr);
+  -ms-grid-columns: max-content 2rem minmax(0, 1fr);
+  grid-template-columns: -webkit-max-content minmax(0, 1fr);
+  grid-template-columns: max-content minmax(0, 1fr);
+  -webkit-box-sizing: border-box;
+          box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  gap: 2rem;
+  padding: 1rem;
+}
+
+/* フォーム項目：アコーディオン全体 */
+.im-mail-form-admin__field {
+  position: relative;
+  display: -ms-grid;
+  display: grid;
+  -ms-grid-columns: subgrid;
+  grid-template-columns: subgrid;
+  grid-column: 1/-1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  isolation: isolate;
+}
+
+.im-mail-form-admin__field:last-of-type {
+  border: 0;
+}
+
+/* フォームプレビュー：送信ボタン配置 */
+.im-mail-form-admin__preview-actions {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  grid-column: 1/-1;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+}
+
+.im-mail-form-admin__preview-actions[hidden] {
+  display: none;
+}
+
+/* フォームプレビュー：送信ボタン */
+.im-mail-form-admin__preview-submit {
+  min-width: 12rem;
+  padding: 0.8rem 2rem;
+  border: solid 1px #333333;
+  border-radius: 4px;
+  background-color: #333333;
+  color: #ffffff;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: normal;
+  line-height: 1.5;
+  pointer-events: none;
+}
+
+/* フォーム項目：エラー時のフィールド全体レイヤー */
+.im-mail-form-admin__field--error::before {
+  position: absolute;
+  z-index: 0;
+  inset: -1rem;
+  border-radius: 4px;
+  background-color: #fff5f5;
+  -webkit-box-shadow: inset 4px 0 0 #d63638;
+          box-shadow: inset 4px 0 0 #d63638;
+  content: "";
+  pointer-events: none;
+}
+
+/* フォーム項目：ヘッダ */
+.im-mail-form-admin__field-header {
+  position: relative;
+  display: -ms-grid;
+  display: grid;
+  -ms-grid-columns: subgrid;
+  grid-template-columns: subgrid;
+  grid-column: 1/-1;
+  min-width: 0;
+  padding: 0 1rem;
+  background: transparent;
+  isolation: isolate;
+}
+
+/* フォーム項目：展開時の背景レイヤー */
+.im-mail-form-admin__field-header::before {
+  position: absolute;
+  z-index: 0;
+  inset: -1rem;
+  border-radius: 4px;
+  background-color: #fbfcf0;
+  -webkit-box-shadow: inset 4px 0 0 #e98b3a !important;
+          box-shadow: inset 4px 0 0 #e98b3a !important;
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* フォーム項目：ヘッダhover時の編集レイヤー */
+.im-mail-form-admin__field-header::after {
+  position: absolute;
+  z-index: 2;
+  inset: -1rem;
+  border-radius: 4px;
+  background-color: rgba(80, 87, 94, 0.1);
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+  -webkit-transition: opacity 0.15s ease;
+  transition: opacity 0.15s ease;
+}
+
+.im-mail-form-admin__field-header:hover::after {
+  opacity: 1;
+}
+
+/* フォーム項目：設定を展開しているフィールドのヘッダ */
+.im-mail-form-admin__field:has([data-toggle-field][aria-expanded=true]) .im-mail-form-admin__field-header::before {
+  opacity: 1;
+}
+
+/* フォーム項目：ヘッダ見出し文字 */
+.im-mail-form-admin__field-header strong {
+  font-weight: normal;
+}
+
+/* フォーム項目：見出しレイアウト（ラベル＋入力プレビュー） */
+.im-mail-form-admin__field-title {
+  position: relative;
+  z-index: 1;
+  display: -ms-grid;
+  display: grid;
+  -ms-grid-columns: subgrid;
+  grid-template-columns: subgrid;
+  grid-column: 1/-1;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  min-width: 0;
+}
+
+/* フォーム項目：見出しのラベル部分 */
+.im-mail-form-admin__field-title-label {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: baseline;
+      -ms-flex-align: baseline;
+          align-items: baseline;
+  gap: 0;
+  min-width: 0;
+  font-size: 0.875rem;
+}
+
+/* フォーム項目：見出しの入力プレビュー枠 */
+.im-mail-form-admin__field-preview {
+  min-width: 0;
+  font-size: 1rem;
+  line-height: 1.5;
+  pointer-events: none;
+}
+
+/* フォーム項目：プレビュー内部のボックスサイズ基準 */
+.im-mail-form-admin__field-preview,
+.im-mail-form-admin__field-preview *,
+.im-mail-form-admin__field-preview *::before,
+.im-mail-form-admin__field-preview *::after {
+  -webkit-box-sizing: border-box;
+          box-sizing: border-box;
+}
+
+/* フォーム項目：説明文プレビュー */
+.im-mail-form-admin .im-mail-form-admin__preview-description {
+  -ms-grid-column: 2;
+  grid-column: 2;
+  margin: 0.5rem 0 0;
+  color: #5f7373;
+  font-size: 0.75rem;
+  line-height: 1.6;
+}
+
+/* フォーム項目：見出しの入力プレビュー要素（公開フォームの通常状態を再現） */
+.im-mail-form-admin .im-mail-form-admin__preview-input {
+  display: block;
+  -webkit-box-sizing: border-box;
+          box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  padding: 0.75rem;
+  border: solid 1px #cccccc;
+  border-radius: 4px;
+  background-color: #ffffff;
+  color: inherit;
+  font: inherit;
+  opacity: 1;
+  pointer-events: none;
+}
+
+/* フォーム項目：見出しの入力プレビュー要素（textarea） */
+textarea.im-mail-form-admin__preview-input {
+  min-height: 10rem;
+  resize: none;
+}
+
+/* フォーム項目：日付入力プレビュー */
+.im-mail-form-admin input.im-mail-form-admin__preview-input[type=date] {
+  min-height: 0;
+  padding: 0.75rem;
+  -webkit-appearance: auto;
+     -moz-appearance: auto;
+          appearance: auto;
+}
+
+/* フォーム項目：選択式プレビュー */
+.im-mail-form-admin__preview-choices {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-wrap: wrap;
+      flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  min-width: 0;
+}
+
+/* フォーム項目：選択式プレビューの各項目 */
+.im-mail-form-admin__preview-choice {
+  display: -webkit-inline-box;
+  display: -ms-inline-flexbox;
+  display: inline-flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  gap: 0.4rem;
+  cursor: default;
+}
+
+.im-mail-form-admin .im-mail-form-admin__preview-choice input {
+  -webkit-box-flex: 0;
+      -ms-flex: 0 0 auto;
+          flex: 0 0 auto;
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  opacity: 1;
+}
+
+/* フォーム項目：ファイルアップロードプレビュー */
+.im-mail-form-admin input.im-mail-form-admin__preview-file {
+  display: block;
+  -webkit-box-sizing: border-box;
+          box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  padding: 0.5rem;
+  border: solid 1px #cccccc;
+  border-radius: 4px;
+  background-color: #f8f8f8;
+  color: inherit;
+  font: inherit;
+  opacity: 1;
+  pointer-events: none;
+}
+
+.im-mail-form-admin .im-mail-form-admin__field-preview .im-mail-form-admin__preview-file::-webkit-file-upload-button {
+  margin: -0.5rem 0.75rem -0.5rem -0.5rem;
+  padding: 0.75rem 1rem;
+  border: 0;
+  border-right: solid 1px #cccccc;
+  background-color: #eeeeee;
+  color: inherit;
+  font: inherit;
+  cursor: default;
+}
+
+.im-mail-form-admin .im-mail-form-admin__field-preview .im-mail-form-admin__preview-file::file-selector-button {
+  margin: -0.5rem 0.75rem -0.5rem -0.5rem;
+  padding: 0.75rem 1rem;
+  border: 0;
+  border-right: solid 1px #cccccc;
+  background-color: #eeeeee;
+  color: inherit;
+  font: inherit;
+  cursor: default;
+}
+
+/* フォーム項目：設定欄全体 */
+.im-mail-form-admin__field-body {
+  position: relative;
+  display: -ms-grid;
+  display: grid;
+  grid-column: 1/-1;
+  gap: 16px;
+  margin-top: 2rem;
+  padding: 1rem;
+  background: transparent;
+  isolation: isolate;
+}
+
+/* フォーム項目：展開中の設定エリア背景レイヤー */
+.im-mail-form-admin__field-body::before {
+  position: absolute;
+  z-index: 0;
+  inset: -1rem;
+  border-radius: 4px;
+  background-color: #f7f7f7;
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+}
+
+.im-mail-form-admin__field:has([data-toggle-field][aria-expanded=true]) .im-mail-form-admin__field-body::before {
+  opacity: 1;
+}
+
+/* エラー時はフィールド全体レイヤーを状態表示として優先 */
+.im-mail-form-admin__field--error .im-mail-form-admin__field-header::before,
+.im-mail-form-admin__field--error .im-mail-form-admin__field-body::before {
+  opacity: 0;
+}
+
+/* フォーム項目：設定項目を背景レイヤーより前面に配置 */
+.im-mail-form-admin__field-body > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* フォーム項目：設定欄各行 */
+.im-mail-form-admin__row {
+  display: -ms-grid;
+  display: grid;
+  -ms-grid-columns: 140px 16px minmax(0, 1fr);
+  grid-template-columns: 140px minmax(0, 1fr);
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  gap: 16px;
+}
+
+/* フォーム項目：設定欄各行見出し */
+.im-mail-form-admin__label {
+  font-size: 0.8rem;
+  font-weight: normal;
+}
+
+/* フォーム項目：選択肢 */
+.im-mail-form-admin__row[data-options-field] {
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: start;
+}
+
+/* フォーム項目：選択肢を非表示 */
+.im-mail-form-admin__row[data-options-field][hidden] {
+  display: none;
+}
+
+/* フォーム項目：ドラッグハンドル */
+.im-mail-form-admin__drag-handle {
+  position: relative;
+  -webkit-box-flex: 0;
+      -ms-flex: 0 0 auto;
+          flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: #ffffff;
+  cursor: -webkit-grab;
+  cursor: grab;
+}
+
+/* フォーム項目：ドラッグハンドルの6点グリップ */
+.im-mail-form-admin__drag-handle::before {
+  position: absolute;
+  top: 9px;
+  left: 11px;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: currentColor;
+  -webkit-box-shadow: 7px 0 0 currentColor, 0 6px 0 currentColor, 7px 6px 0 currentColor, 0 12px 0 currentColor, 7px 12px 0 currentColor;
+          box-shadow: 7px 0 0 currentColor, 0 6px 0 currentColor, 7px 6px 0 currentColor, 0 12px 0 currentColor, 7px 12px 0 currentColor;
+  content: "";
+}
+
+/* フォーム項目：ドラッグハンドルのホバー */
+.im-mail-form-admin__drag-handle:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* フォーム項目：ドラッグハンドルのフォーカス */
+.im-mail-form-admin__drag-handle:focus-visible {
+  outline: 2px solid #2271b1;
+  outline-offset: 1px;
+}
+
+/* フォーム項目：ドラッグ操作中 */
+.im-mail-form-admin__drag-handle:active {
+  cursor: -webkit-grabbing;
+  cursor: grabbing;
+}
+
+/* フォーム項目：ドラッグ中 */
+.im-mail-form-admin__field.is-dragging {
+  opacity: 0.45;
+}
+
+/* フォーム項目：アコーディオン本文を非表示 */
+.im-mail-form-admin__field-body[hidden] {
+  display: none;
+}
+
+/* フォーム項目：操作ボタン */
+.im-mail-form-admin__field-actions {
+  position: absolute;
+  z-index: 3;
+  top: 6px;
+  right: 6px;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  gap: 8px;
+  width: auto;
+  padding: 4px;
+  border-radius: 4px;
+  background-color: rgba(80, 87, 94, 0.82);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  -webkit-transition: opacity 0.15s ease, visibility 0.15s ease;
+  transition: opacity 0.15s ease, visibility 0.15s ease;
+}
+
+/* フォーム項目：操作時の操作ボタン */
+.im-mail-form-admin__field-header:hover .im-mail-form-admin__field-actions {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* 管理画面フォーム：無効時の入力欄 */
+.im-mail-form-admin .postbox-container input:disabled,
+.im-mail-form-admin .postbox-container select:disabled,
+.im-mail-form-admin .postbox-container textarea:disabled {
+  border-color: #dcdcde;
+  background-color: #f0f0f1;
+  color: #8c8f94;
+  opacity: 1;
+  cursor: not-allowed;
+}
+
+/* フォーム項目：開閉ボタン */
+.im-mail-form-admin__toggle {
+  position: relative;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  width: 100%;
+  min-width: 0;
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* フォーム項目：開閉ボタンのフォーカス */
+.im-mail-form-admin__toggle:focus-visible {
+  outline: 2px solid #2271b1;
+  outline-offset: 2px;
+}
+
+/* フォーム項目：開閉アイコン */
+.im-mail-form-admin__toggle::before {
+  content: none;
+}
+
+/* フォーム項目：開いている場合 */
+.im-mail-form-admin__toggle[aria-expanded=true]::before {
+  content: none;
+}
+
+/* フォーム項目：編集・削除ボタン */
+.im-mail-form-admin__edit,
+.im-mail-form-admin__delete {
+  display: -ms-grid;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  color: #ffffff;
+  background: transparent;
+  cursor: pointer;
+}
+
+/* フォーム項目：編集・削除ボタンのホバー */
+.im-mail-form-admin__edit:hover,
+.im-mail-form-admin__delete:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* フォーム項目：編集・削除ボタンのフォーカス */
+.im-mail-form-admin__edit:focus-visible,
+.im-mail-form-admin__delete:focus-visible {
+  border-color: #2271b1;
+  outline: 2px solid #2271b1;
+  outline-offset: 1px;
+}
+
+/* フォーム項目：編集・削除アイコン */
+.im-mail-form-admin__edit .dashicons,
+.im-mail-form-admin__delete .dashicons {
+  width: 20px;
+  height: 20px;
+  font-size: 20px;
+  line-height: 20px;
+}
+
+/* フォーム項目：文字数制限 */
+.im-mail-form-admin__length-fields {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  gap: 24px;
+}
+
+/* フォーム項目：文字数制限を非表示 */
+.im-mail-form-admin__row[data-length-field][hidden] {
+  display: none;
+}
+
+/* フォーム項目：hidden値を非表示 */
+.im-mail-form-admin__row[data-hidden-value-field][hidden] {
+  display: none;
+}
+
+/* フォーム項目：条件付き設定欄を非表示 */
+.im-mail-form-admin__row[hidden] {
+  display: none;
+}
+
+/* フォーム項目：許可するファイル形式 */
+.im-mail-form-admin__file-types {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-wrap: wrap;
+      flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+/* フォーム項目：許可するファイル形式ラベル */
+.im-mail-form-admin__file-types label {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  gap: 4px;
+}
+
+/* フォーム項目：必須項目の文字色 */
+.im-mail-form-admin__required {
+  margin-left: 0.35rem;
+  color: #d63638;
+  font-size: 0.875em;
+  white-space: nowrap;
+}
+
+/*----------------------------------------
+メールフォーム：フォーム項目の差し込みボタン
+----------------------------------------*/
+/* 差し込みボタン：ボタンエリア */
+.im-mail-form-merge-tags {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-wrap: wrap;
+      flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-top: 0.3rem;
+  margin-bottom: 0.3rem;
+}
+
+/* 差し込みボタン：ボタン */
+.im-mail-form-merge-tags .button {
+  color: #ffffff !important;
+  background-color: #1592c3 !important;
+  border: none !important;
+  border-radius: 4px !important;
+}
+
+/* 差し込みボタン：全フィールドボタンのみ色を変更 */
+.im-mail-form-merge-tags .button[data-merge-tag="{all_fields}"] {
+  background-color: #289756 !important !important;
+}
+
+.im-mail-form-merge-tags .button:hover {
+  opacity: 0.85 !important;
+  color: #ffffff !important;
+}
+
+/* 差し込みボタン：無効時 */
+.im-mail-form-merge-tags .button:disabled {
+  background-color: #c3c4c7 !important;
+  color: #ffffff !important;
+  opacity: 1;
+  cursor: not-allowed;
+}
+
+.im-mail-form-merge-tags .button:disabled:hover {
+  opacity: 1;
+}
+
+/*----------------------------------------
+メールフォーム：公開設定を非表示
+----------------------------------------*/
+.post-type-im_mail_form #minor-publishing-actions,
+.post-type-im_mail_form #misc-publishing-actions {
+  display: none;
+}
+
+/*----------------------------------------
+メールフォーム：保存欄
+----------------------------------------*/
+.post-type-im_mail_form #major-publishing-actions {
+  padding: 12px;
+  border-top: 0;
+  background: #fff;
+}
+
+/*----------------------------------------
+メールフォーム：保存ボタン
+----------------------------------------*/
+.post-type-im_mail_form #publish {
+  min-width: 100px;
+}
+
+/*----------------------------------------
+フォーム項目の入力エラー
+----------------------------------------*/
+.postbox-container .im-mail-form-admin__input--error {
+  border-color: #d63638;
+  background-color: #fff5f5;
+}
+
+/*----------------------------------------
+ショートコードコピー
+----------------------------------------*/
+[data-shortcode-copy] {
+  cursor: pointer;
+}
+
+[data-shortcode-copy-message] {
+  display: -webkit-inline-box;
+  display: -ms-inline-flexbox;
+  display: inline-flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  margin: 8px 0 0 !important;
+  padding: 4px 8px;
+  border-radius: 4px;
+  background-color: #e7f5ed;
+  color: #167447 !important;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+[data-shortcode-copy-message]::before {
+  margin-right: 4px;
+  content: "✓";
+}
+
+[data-shortcode-copy-message][hidden] {
+  display: none;
+}
+
+/*----------------------------------------
+フォームプレビュー：radio / checkbox
+WordPress管理画面CSSのappearanceリセットを解除
+----------------------------------------*/
+.im-mail-form-admin__preview-choice input[type=radio] {
+  -moz-appearance: auto;
+       appearance: auto;
+  -webkit-appearance: radio;
+}
+.im-mail-form-admin__preview-choice input[type=checkbox] {
+  -moz-appearance: auto;
+       appearance: auto;
+  -webkit-appearance: checkbox;
+}
+
+/*-------------------------------------------------------------------------------
+/*　フォーム一覧ページのCSS設定
+--------------------------------------------------------------------------------*/
+/* フォーム検索ボックス */
+.im-mail-form-admin .search-box #post-search-input {
+  border: solid 1px #d1d1d1;
+  border-radius: 4px;
+}
+
+.im-mail-form-admin .search-box #search-submit {
+  border: none;
+  background-color: #1592c3;
+  color: #ffffff;
+  border-radius: 4px;
+}
+
+/* テーブル */
+.im-mail-form-admin .wp-list-table {
+  border: solid 1px #e1e1e1;
+  border-radius: 10px;
+  -webkit-box-shadow: none;
+          box-shadow: none;
+  margin: 20px 0;
+}
+
+/* テーブルの上下見出し部分 */
+.im-mail-form-admin .wp-list-table thead td,
+.im-mail-form-admin .wp-list-table thead th {
+  border-bottom: solid 1px #e1e1e1;
+}
+
+.im-mail-form-admin .wp-list-table tfoot td,
+.im-mail-form-admin .wp-list-table tfoot th {
+  border-top: solid 1px #e1e1e1;
+}
+
+/* 操作ボタン類 */
+.im-mail-form-admin .tablenav select {
+  border: solid 1px #e1e1e1;
+  border-radius: 4px;
+}
+
+.im-mail-form-admin .tablenav input {
+  border: none;
+  background-color: #1592c3;
+  color: #ffffff;
+  border-radius: 4px;
+}
+
+.im-mail-form-admin .tablenav input:hover {
+  border: none;
+  background-color: #1592c3;
+  color: #ffffff;
+  border-radius: 4px;
+  opacity: 0.85;
+}
+
+/*----------------------------------------
+フォーム一覧：ショートコード列
+----------------------------------------*/
+/* フォーム一覧：ショートコード列の幅を安定させる */
+.wp-list-table .column-shortcode {
+  width: 380px;
+}
+
+/*
+* フォーム一覧：ショートコードUI全体
+* アイコンボタンとコード表示欄を、境界線を共有する
+* 1つの視覚的なコピーUIとして扱う。
+*/
+.im-mail-form-shortcode {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: stretch;
+      -ms-flex-align: stretch;
+          align-items: stretch;
+  max-width: 100%;
+}
+
+/* フォーム一覧：コピーアイコンボタン（左側） */
+.im-mail-form-shortcode__copy {
+  display: -webkit-inline-box;
+  display: -ms-inline-flexbox;
+  display: inline-flex;
+  -webkit-box-flex: 0;
+      -ms-flex: 0 0 auto;
+          flex: 0 0 auto;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  width: 30px;
+  padding: 0;
+  border: 1px solid #dcdcde;
+  border-radius: 6px 0 0 6px;
+  background-color: #ffffff;
+  color: #50575e;
+  cursor: pointer;
+  -webkit-transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.im-mail-form-shortcode:hover .im-mail-form-shortcode__copy,
+.im-mail-form-shortcode:hover .im-mail-form-shortcode__code {
+  border-color: #8c8f94;
+}
+
+.im-mail-form-shortcode__copy:hover {
+  background-color: #f6f7f7;
+  color: #1d2327;
+}
+
+.im-mail-form-shortcode__copy:focus-visible {
+  outline: 2px solid #2271b1;
+  outline-offset: 1px;
+}
+
+/* フォーム一覧：コピー完了時のボタン配色 */
+.im-mail-form-shortcode__copy.is-copied {
+  border-color: #c3e6cd;
+  background-color: #f0f9f2;
+  color: #1e6b3a;
+}
+
+/* フォーム一覧：コピーアイコン本体 */
+.im-mail-form-shortcode__icon {
+  width: 16px;
+  height: 16px;
+}
+
+.im-mail-form-shortcode__icon--check {
+  display: none;
+}
+
+.im-mail-form-shortcode__copy.is-copied .im-mail-form-shortcode__icon--copy {
+  display: none;
+}
+
+.im-mail-form-shortcode__copy.is-copied .im-mail-form-shortcode__icon--check {
+  display: block;
+}
+
+/*
+* フォーム一覧：ショートコード文字列（右側）
+* アイコンボタンと境界線を共有するため左のborderを持たない。
+* 常に1行表示にし、収まらない場合だけ内部でスクロールさせる。
+*/
+.im-mail-form-shortcode__code {
+  display: block;
+  -webkit-box-flex: 1;
+      -ms-flex: 1 1 auto;
+          flex: 1 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  padding: 6px 10px;
+  border: 1px solid #dcdcde;
+  border-left: none;
+  border-radius: 0 6px 6px 0;
+  background-color: #f6f7f7;
+  color: #3c434a;
+  font-family: Consolas, Monaco, monospace;
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: nowrap;
+  overflow: auto;
+  scrollbar-width: thin;
+  -webkit-user-select: text;
+     -moz-user-select: text;
+      -ms-user-select: text;
+          user-select: text;
+  cursor: pointer;
+}
+
+/* フォーム一覧：コピー結果をスクリーンリーダーへのみ通知する */
+.im-mail-form-shortcode__sr-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media screen and (max-width: 782px) {
+  .wp-list-table .column-shortcode {
+    width: auto;
+  }
+}
+/*-------------------------------------------------------------------------------
+/*　テンプレート設定ページのCSS設定
+--------------------------------------------------------------------------------*/
+/* テンプレート設定：表示幅 */
+.im-mail-form-template-settings {
+  max-width: 1100px;
+}
+
+/* テンプレート設定：カード */
+.im-mail-form-template-settings__section {
+  margin-top: 24px;
+  padding: 24px;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+/* テンプレート設定：見出し */
+.im-mail-form-template-settings__section .im-mail-form-setting-header {
+  border-bottom: solid 1px #e1e1e1;
+  padding: 7px 7px 7px 0;
+}
+
+.im-mail-form-template-settings__section h2 {
+  border-left: solid 4px #1592c3 !important;
+  padding: 3px 0 3px 15px;
+  margin: 0;
+}
+
+/* テンプレート設定：入力欄 */
+.im-mail-form-template-settings__section .form-table {
+  margin: 8px 0 0;
+}
+
+/* テンプレート設定：最終行 */
+.im-mail-form-template-settings__section .form-table tr:last-child th,
+.im-mail-form-template-settings__section .form-table tr:last-child td {
+  padding-bottom: 0;
+}
+
+/*-------------------------------------------------------------------------------
+/*　メール送信履歴ページのCSS設定
+--------------------------------------------------------------------------------*/
+/*----------------------------------------
+メール送信履歴：詳細画面ヘッダー
+----------------------------------------*/
+.im-mail-form-mail-log-detail__header {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-wrap: wrap;
+      flex-wrap: wrap;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-pack: start;
+      -ms-flex-pack: start;
+          justify-content: flex-start;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.im-mail-form-mail-log-detail__header h1 {
+  margin: 0 30px 0 0;
+}
+
+.im-mail-form-mail-log-detail__header a {
+  color: #ffffff !important;
+  background-color: #1592c3 !important;
+  border: none !important;
+  border-radius: 4px !important;
+  min-height: 34px !important;
+  line-height: 34px !important;
+}
+
+@media (max-width: 782px) {
+  .im-mail-form-mail-log-detail__header {
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+            flex-direction: column;
+    -webkit-box-align: start;
+        -ms-flex-align: start;
+            align-items: flex-start;
+  }
+}
+/*----------------------------------------
+メール送信履歴：詳細画面カード
+----------------------------------------*/
+.im-mail-form-mail-log-detail {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  gap: 20px;
+  max-width: 960px;
+}
+
+/* 詳細画面：カード本体 */
+.im-mail-form-mail-log-detail__section {
+  max-width: 100%;
+  padding: 20px 24px;
+  border: 1px solid #e1e1e1;
+  background: #ffffff;
+  -webkit-box-sizing: border-box;
+          box-sizing: border-box;
+}
+
+/* 詳細画面：カード見出し */
+.im-mail-form-mail-log-detail__section h2 {
+  margin: 0 0 16px;
+  padding: 0 0 12px;
+  border-bottom: 1px solid #e1e1e1;
+  font-size: 14px;
+  font-weight: normal;
+}
+
+/* 詳細画面：項目名・値テーブル */
+.im-mail-form-mail-log-detail__table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+
+/* 詳細画面：項目名列・値列 共通 */
+.im-mail-form-mail-log-detail__table th,
+.im-mail-form-mail-log-detail__table td {
+  padding: 10px 12px;
+  border: 1px solid #e1e1e1;
+  text-align: left;
+  vertical-align: top;
+  word-break: break-all;
+}
+
+/* 詳細画面：項目名列 */
+.im-mail-form-mail-log-detail__table th {
+  width: 30%;
+  background-color: #f6f7f7;
+  font-weight: 600;
+}
+
+/*----------------------------------------
+メール送信履歴：送信結果ステータス
+----------------------------------------*/
+.im-mail-form-mail-log-detail__status {
+  display: inline-block;
+  padding: 2px 10px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.8;
+}
+
+.im-mail-form-mail-log-detail__status--success {
+  border-color: #46b450;
+  background-color: #edf7ed;
+  color: #2a7a31;
+}
+
+.im-mail-form-mail-log-detail__status--failed {
+  border-color: #dc3232;
+  background-color: #fbeaea;
+  color: #a52727;
+}
+
+.im-mail-form-mail-log-detail__status--not-sent {
+  border-color: #7c7c7c;
+  background-color: #f0f0f1;
+  color: #5c5c5c;
+}

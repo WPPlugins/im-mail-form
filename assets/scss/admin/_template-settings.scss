@@ -1,0 +1,44 @@
+/*-------------------------------------------------------------------------------
+/*　テンプレート設定ページのCSS設定
+--------------------------------------------------------------------------------*/
+@use "common" as *;
+
+
+/* テンプレート設定：表示幅 */
+.im-mail-form-template-settings {
+    max-width: 1100px;
+}
+
+
+/* テンプレート設定：カード */
+.im-mail-form-template-settings__section {
+    margin-top: 24px;
+    padding: 24px;
+    border-radius: 8px;
+    background: #ffffff;
+}
+
+
+/* テンプレート設定：見出し */
+.im-mail-form-template-settings__section .im-mail-form-setting-header {
+  border-bottom: solid 1px $color-border;
+  padding: 7px 7px 7px 0;
+}
+
+.im-mail-form-template-settings__section h2 {
+  border-left: solid 4px $color-primary;
+  padding: 3px 0 3px 15px;
+  margin: 0;
+}
+
+/* テンプレート設定：入力欄 */
+.im-mail-form-template-settings__section .form-table {
+    margin: 8px 0 0;
+}
+
+
+/* テンプレート設定：最終行 */
+.im-mail-form-template-settings__section .form-table tr:last-child th,
+.im-mail-form-template-settings__section .form-table tr:last-child td {
+    padding-bottom: 0;
+}
