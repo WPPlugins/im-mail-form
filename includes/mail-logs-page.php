@@ -360,7 +360,7 @@ function immf_render_mail_log_row($log) {
 
     $sent_at_display = get_date_from_gmt(
         $log['sent_at_gmt'],
-        get_option('date_format') . ' ' . get_option('time_format')
+        'Y-m-d H:i'
     );
 
     $form_title = $log['form_title'] !== ''
@@ -562,7 +562,7 @@ function immf_render_mail_log_detail($log) {
 
     $sent_at_display = get_date_from_gmt(
         $log['sent_at_gmt'],
-        get_option('date_format') . ' ' . get_option('time_format')
+        'Y-m-d H:i'
     );
 
     $admin_status_label =
