@@ -483,55 +483,32 @@ if ($confirm) :
                 }
                 ?>
 
-                <div class="im-mail-form-confirm__field">
+                <dt class="im-mail-form-confirm__label">
+                    <?php echo esc_html($label); ?>
+                </dt>
 
-                    <dt class="im-mail-form-confirm__label">
-                        <?php echo esc_html($label); ?>
-                    </dt>
+                <dd class="im-mail-form-confirm__value">
 
-                    <dd class="im-mail-form-confirm__value">
+                    <?php if ($type === 'file') : ?>
 
-                        <?php if ($type === 'file') : ?>
+                        <?php
+                        $file_name = is_array($value)
+                            ? sanitize_file_name(
+                                $value['name'] ?? ''
+                            )
+                            : '';
+                        ?>
 
-                            <?php
-                            $file_name = is_array($value)
-                                ? sanitize_file_name(
-                                    $value['name'] ?? ''
-                                )
-                                : '';
-                            ?>
+                        <?php if ($file_name !== '') : ?>
 
-                            <?php if ($file_name !== '') : ?>
-
-                                <?php echo esc_html($file_name); ?>
-
-                            <?php else : ?>
-
-                                <span class="im-mail-form-confirm__empty">
-                                    <?php
-                                    esc_html_e(
-                                        'Not selected',
-                                        'im-mail-form'
-                                    );
-                                    ?>
-                                </span>
-
-                            <?php endif; ?>
-
-                        <?php elseif ($display_value !== '') : ?>
-
-                            <?php
-                            echo nl2br(
-                                esc_html($display_value)
-                            );
-                            ?>
+                            <?php echo esc_html($file_name); ?>
 
                         <?php else : ?>
 
                             <span class="im-mail-form-confirm__empty">
                                 <?php
                                 esc_html_e(
-                                    'Not entered',
+                                    'Not selected',
                                     'im-mail-form'
                                 );
                                 ?>
@@ -539,9 +516,28 @@ if ($confirm) :
 
                         <?php endif; ?>
 
-                    </dd>
+                    <?php elseif ($display_value !== '') : ?>
 
-                </div>
+                        <?php
+                        echo nl2br(
+                            esc_html($display_value)
+                        );
+                        ?>
+
+                    <?php else : ?>
+
+                        <span class="im-mail-form-confirm__empty">
+                            <?php
+                            esc_html_e(
+                                'Not entered',
+                                'im-mail-form'
+                            );
+                            ?>
+                        </span>
+
+                    <?php endif; ?>
+
+                </dd>
 
             <?php endforeach; ?>
 

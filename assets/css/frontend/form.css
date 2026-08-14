@@ -172,29 +172,48 @@ Confirmation Screen
     line-height: 1.7;
 }
 
-.im-mail-form-confirm__list {
-    margin: 0;
-    border-top: solid 1px #dddddd;
-}
-
-.im-mail-form-confirm__field {
+/*
+* dl/dt/ddへテーマ側（例：IM Baseの.imb-article dl/dt/dd）の
+* スタイルが混入しないよう、確認画面のルート要素.im-mail-form-confirm
+* を含めてセレクタ詳細度を確保し、影響を受けやすいプロパティは
+* すべて明示的に指定する。
+*/
+.im-mail-form-confirm .im-mail-form-confirm__list {
     display: grid;
     grid-template-columns: minmax(8rem, 30%) minmax(0, 1fr);
-    border-bottom: solid 1px #dddddd;
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-top: solid 1px #dddddd;
+    background-color: transparent;
+    box-sizing: border-box;
 }
 
-.im-mail-form-confirm__label,
-.im-mail-form-confirm__value {
+.im-mail-form-confirm .im-mail-form-confirm__label,
+.im-mail-form-confirm .im-mail-form-confirm__value {
+    position: static;
     margin: 0;
     padding: 1rem;
+    border: none;
+    border-bottom: solid 1px #dddddd;
+    font-weight: normal;
     line-height: 1.7;
+    box-sizing: border-box;
 }
 
-.im-mail-form-confirm__label {
+.im-mail-form-confirm .im-mail-form-confirm__label::before,
+.im-mail-form-confirm .im-mail-form-confirm__label::after,
+.im-mail-form-confirm .im-mail-form-confirm__value::before,
+.im-mail-form-confirm .im-mail-form-confirm__value::after {
+    content: none;
+}
+
+.im-mail-form-confirm .im-mail-form-confirm__label {
     background-color: #f8f8f8;
 }
 
-.im-mail-form-confirm__value {
+.im-mail-form-confirm .im-mail-form-confirm__value {
+    background-color: transparent;
     overflow-wrap: anywhere;
 }
 
@@ -369,17 +388,17 @@ Mobile
 ----------------------------------------*/
 @media screen and (max-width: 764px) {
 
-    .im-mail-form-confirm__field {
+    .im-mail-form-confirm .im-mail-form-confirm__list {
         grid-template-columns: 1fr;
     }
 
-    .im-mail-form-confirm__label {
+    .im-mail-form-confirm .im-mail-form-confirm__label {
         padding: 0.3rem 1rem;
         color: #555555;
         font-size: 0.875rem;
     }
 
-    .im-mail-form-confirm__value {
+    .im-mail-form-confirm .im-mail-form-confirm__value {
         padding: 0.75rem 1rem 1.25rem;
     }
 

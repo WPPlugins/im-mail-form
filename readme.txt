@@ -3,11 +3,11 @@ Tags: contact form, email, form builder, mail form
 Requires at least: 6.5
 Tested up to: 7.0
 Requires PHP: 8.1
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Create customizable contact forms and send email notifications.
+Create contact forms visually with drag-and-drop, confirmation pages, email logs, and built-in spam protection.
 
 == Description ==
 
@@ -72,17 +72,20 @@ No. IM Mail Form stores email sending history for troubleshooting purposes, but 
 
 == Screenshots ==
 
-1. Manage multiple mail forms from the WordPress admin screen.
-2. Add frequently used fields or select from available input types.
-3. Configure auto-reply email settings and insert merge tags.
-4. Configure admin email recipients, content, CC, and BCC.
-5. Configure the completion message or redirect after submission.
-7. Set the default auto-reply email template for newly created forms.
-8. Set the default admin email template for newly created forms.
-9. Set the default completion message and configure data removal on uninstall.
-10. Display a customizable contact form on the frontend.
-11. Review submitted information on the confirmation screen.
-12. Display a customizable message after successful submission.
+== Screenshots ==
+
+1. Mail form list with shortcode copy support.
+2. Drag-and-drop form builder with live preview.
+3. Mail settings for admin and auto-reply emails.
+4. Completion screen settings with redirect support.
+5. Front-end contact form.
+6. Confirmation screen before submission.
+7. Completion message after successful submission.
+8. Mail log history with delivery status.
+9. Template settings for default auto-reply emails.
+10. Template settings for default completion messages and data removal.
+11. Template settings for default admin email settings.
+12. Default admin email template.
 
 == Changelog ==
 
