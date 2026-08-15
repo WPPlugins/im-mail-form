@@ -3,7 +3,7 @@ Tags: contact form, email, form builder, mail form
 Requires at least: 6.5
 Tested up to: 7.0
 Requires PHP: 8.1
-Stable tag: 1.0.2
+Stable tag: 1.0.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -88,6 +88,17 @@ No. IM Mail Form stores email sending history for troubleshooting purposes, but 
 12. Default admin email template.
 
 == Changelog ==
+
+= 1.0.2 =
+
+* Added WordPress.org screenshots.
+* Added documentation and support page.
+* Fixed confirmation screen compatibility.
+
+= 1.0.1 =
+
+* Added WordPress.org assets.
+* Fixed localized Mail Logs date display.
 
 = 1.0.0 =
 

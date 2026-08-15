@@ -120,7 +120,14 @@ File Upload
     overflow-wrap: anywhere;
 }
 
-.im-mail-form__selected-file-remove {
+/*
+* テーマ側（例：IM Baseの.imb-article button）のbuttonスタイルが
+* 混入しないよう、フォームのルート要素.im-mail-formを含めて
+* セレクタ詳細度を確保し、影響を受けやすいプロパティを明示指定する。
+*/
+.im-mail-form .im-mail-form__selected-file-remove {
+    position: static;
+    display: inline-block;
     flex: 0 0 auto;
     padding: 0.4rem 0.75rem;
     border: solid 1px #999999;
@@ -131,8 +138,12 @@ File Upload
     cursor: pointer;
 }
 
-.im-mail-form__selected-file-remove:hover {
+.im-mail-form .im-mail-form__selected-file-remove:hover {
     background-color: #eeeeee;
+}
+
+.im-mail-form .im-mail-form__selected-file-remove:active {
+    border-color: #999999;
 }
 
 /*----------------------------------------
@@ -144,7 +155,9 @@ Submit Button
     gap: 1rem;
 }
 
-.im-mail-form__submit {
+.im-mail-form .im-mail-form__submit {
+    position: static;
+    display: inline-block;
     min-width: 12rem;
     padding: 0.8rem 2rem;
     border: solid 1px #333333;
@@ -156,14 +169,23 @@ Submit Button
     cursor: pointer;
 }
 
-.im-mail-form__submit:hover {
+.im-mail-form .im-mail-form__submit:hover {
     background-color: #111111;
+}
+
+.im-mail-form .im-mail-form__submit:active {
+    border-color: #333333;
 }
 
 /*----------------------------------------
 Confirmation Screen
 ----------------------------------------*/
-.im-mail-form-confirm__message {
+/*
+* p要素へテーマ側（例：IM Baseの.imb-article p）のスタイルが
+* 混入しないよう、確認画面のルート要素.im-mail-form-confirmを
+* 含めてセレクタ詳細度を確保する。
+*/
+.im-mail-form-confirm .im-mail-form-confirm__message {
     margin: 0 0 1.5rem;
     padding: 1rem;
     border: solid 1px #d9d9d9;
@@ -229,8 +251,15 @@ Confirmation Screen
     margin-top: 2rem;
 }
 
-.im-mail-form-confirm__back,
-.im-mail-form-confirm__submit {
+/*
+* テーマ側（例：IM Baseの.imb-article button）のbuttonスタイルが
+* 混入しないよう、確認画面のルート要素.im-mail-form-confirmを
+* 含めてセレクタ詳細度を確保し、影響を受けやすいプロパティを明示指定する。
+*/
+.im-mail-form-confirm .im-mail-form-confirm__back,
+.im-mail-form-confirm .im-mail-form-confirm__submit {
+    position: static;
+    display: inline-block;
     min-width: 10rem;
     padding: 0.8rem 2rem;
     border-radius: 4px;
@@ -239,24 +268,32 @@ Confirmation Screen
     cursor: pointer;
 }
 
-.im-mail-form-confirm__back {
+.im-mail-form-confirm .im-mail-form-confirm__back {
     border: solid 1px #999999;
     background-color: #ffffff;
     color: inherit;
 }
 
-.im-mail-form-confirm__back:hover {
+.im-mail-form-confirm .im-mail-form-confirm__back:hover {
     background-color: #eeeeee;
 }
 
-.im-mail-form-confirm__submit {
+.im-mail-form-confirm .im-mail-form-confirm__back:active {
+    border-color: #999999;
+}
+
+.im-mail-form-confirm .im-mail-form-confirm__submit {
     border: solid 1px #333333;
     background-color: #333333;
     color: #ffffff;
 }
 
-.im-mail-form-confirm__submit:hover {
+.im-mail-form-confirm .im-mail-form-confirm__submit:hover {
     background-color: #111111;
+}
+
+.im-mail-form-confirm .im-mail-form-confirm__submit:active {
+    border-color: #333333;
 }
 
 /*----------------------------------------
@@ -292,8 +329,13 @@ Completion Screen
 /*----------------------------------------
 Descriptions and Required Labels
 ----------------------------------------*/
-.im-mail-form__description {
-    margin: 0.5rem 0 0 !important;;
+/*
+* p要素へテーマ側（例：IM Baseの.imb-article p）のスタイルが
+* 混入しないよう、フォームのルート要素.im-mail-formを含めて
+* セレクタ詳細度を確保する（詳細度で解決できるため!importantは不要）。
+*/
+.im-mail-form .im-mail-form__description {
+    margin: 0.5rem 0 0;
     color: #5f7373;
     font-size: 0.75rem;
     line-height: 1.6;
@@ -309,13 +351,19 @@ Descriptions and Required Labels
 /*----------------------------------------
 Error Messages
 ----------------------------------------*/
-.im-mail-form__error {
+/*
+* p要素へテーマ側（例：IM Baseの.imb-article p）のスタイルが
+* 混入しないよう、フォームのルート要素.im-mail-formを含めて
+* セレクタ詳細度を確保する。
+*/
+.im-mail-form .im-mail-form__error {
     display: flex;
     align-items: center;
     gap: 0.35rem;
     margin: 0.5rem 0 0;
     color: #d63638;
     font-size: 0.875rem;
+    line-height: inherit;
 }
 
 .im-mail-form__error::before {
@@ -356,9 +404,15 @@ Error Messages
     line-height: 1.7;
 }
 
-.im-mail-form__error-summary p,
-.im-mail-form__mail-error p {
+/*
+* テーマ側（例：IM Baseの.imb-article p）とセレクタ詳細度が
+* 同点（class1 + 要素1）になり読み込み順に結果が左右されるため、
+* フォームのルート要素.im-mail-formを含めて詳細度を確保する。
+*/
+.im-mail-form .im-mail-form__error-summary p,
+.im-mail-form .im-mail-form__mail-error p {
     margin: 0;
+    line-height: inherit;
 }
 
 .im-mail-form__field--error
@@ -459,8 +513,8 @@ Mobile
         background-color: #f0f7fc;
     }
 
-    .im-mail-form__description {
-        margin: 0.5rem 0 !important;
+    .im-mail-form .im-mail-form__description {
+        margin: 0.5rem 0;
     }
 }
 
