@@ -430,6 +430,7 @@ function immf_render_admin_field(
     $field = wp_parse_args(
         $field,
         [
+            'field_id'     => '',
             'label'        => '',
             'description'  => '',
             'name'         => '',
@@ -445,6 +446,14 @@ function immf_render_admin_field(
             'options'      => '',
             'html_content' => '',
         ]
+    );
+
+    /*
+    * 既存フォームなどfield_idを持たないフィールドは、表示時に
+    * その場で発行する。次回保存時に通常の保存処理で永続化される。
+    */
+    $field['field_id'] = immf_sanitize_field_id(
+        $field['field_id']
     );
 
     // フォームの種類
@@ -527,7 +536,14 @@ function immf_render_admin_field(
             : '';
         ?>"
         data-field-item
+        data-field-id="<?php echo esc_attr($field['field_id']); ?>"
         draggable="true"
+    >
+
+    <input
+        type="hidden"
+        name="im_mail_form_fields[<?php echo esc_attr($index); ?>][field_id]"
+        value="<?php echo esc_attr($field['field_id']); ?>"
     >
 
     <div class="im-mail-form-admin__field-header">

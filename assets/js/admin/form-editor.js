@@ -392,6 +392,28 @@
 
 
     /*----------------------------------------
+    フォーム項目の永続的な識別子を新規発行
+
+    labelやnameとは独立してフィールドを識別するための、
+    アドオン（例：条件付き表示）向けの中立的なデータキー。
+    ----------------------------------------*/
+    function generateFieldId() {
+
+        if (
+            typeof crypto !== 'undefined' &&
+            typeof crypto.randomUUID === 'function'
+        ) {
+            return crypto.randomUUID();
+        }
+
+        return 'xxxxxxxxxxxxxxxx'.replace(
+            /x/g,
+            () => Math.floor(Math.random() * 16).toString(16)
+        );
+    }
+
+
+    /*----------------------------------------
     フォーム種類に応じた見出しを取得
     ----------------------------------------*/
     function getFieldTitleLabel(type, label = '') {
@@ -1009,16 +1031,25 @@
             `)
             .join('');
 
+        const fieldId = field.fieldId || generateFieldId();
+
         const wrapper = document.createElement('div');
 
         wrapper.className =
             'im-mail-form-admin__field';
 
         wrapper.dataset.fieldItem = '';
+        wrapper.dataset.fieldId = fieldId;
 
         wrapper.draggable = true;
 
         wrapper.innerHTML = `
+        <input
+            type="hidden"
+            name="im_mail_form_fields[${index}][field_id]"
+            value="${escapeHtml(fieldId)}"
+        >
+
         <div class="im-mail-form-admin__field-header">
 
             <div

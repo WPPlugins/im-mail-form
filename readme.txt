@@ -1,9 +1,9 @@
 === IM Mail Form ===
 Tags: contact form, email, form builder, mail form
 Requires at least: 6.5
-Tested up to: 7.0
+Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 1.0.3
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -88,6 +88,12 @@ No. IM Mail Form stores email sending history for troubleshooting purposes, but 
 12. Default admin email template.
 
 == Changelog ==
+
+= 1.1.0 =
+
+* Added a shared License page (IM Mail Form → License) for IM Mail Form add-ons.
+* Added stable field identifiers so add-ons can reliably reference form fields.
+* Added a filter for add-ons to control field visibility (e.g. conditional logic add-ons), with no effect on sites that don't use such an add-on.
 
 = 1.0.2 =
 

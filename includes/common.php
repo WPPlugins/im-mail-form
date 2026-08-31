@@ -18,6 +18,46 @@ function immf_reserved_field_names() {
 }
 
 /*----------------------------------------
+フォーム項目の永続的な識別子を新規発行
+
+表示順・label・nameとは独立してフィールドを識別するための
+中立的なデータキー。アドオン（例：条件付き表示）がフィールド
+単位で安定して参照できるようにするためのもので、それ自体は
+セキュリティ上の識別子（credential）ではない。
+----------------------------------------*/
+function immf_generate_field_id() {
+
+    if (function_exists('wp_generate_uuid4')) {
+        return wp_generate_uuid4();
+    }
+
+    return sanitize_key(
+        wp_generate_password(20, false, false)
+    );
+
+}
+
+/*----------------------------------------
+フォーム項目の識別子をサニタイズ
+
+ユーザー入力（hidden inputの値）をそのまま信頼せず、
+安全な文字種へ制限する。空・不正な値の場合は新規発行する。
+----------------------------------------*/
+function immf_sanitize_field_id($field_id) {
+
+    $field_id = sanitize_key(
+        (string) $field_id
+    );
+
+    if ($field_id === '') {
+        return immf_generate_field_id();
+    }
+
+    return $field_id;
+
+}
+
+/*----------------------------------------
 現在の言語用テンプレート設定名を取得
 ----------------------------------------*/
 function immf_template_option_name() {

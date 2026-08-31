@@ -434,6 +434,23 @@ msgstr ""
 "\n"
 "今しばらくお待ちください。"
 
+#: includes/license-page.php:15 includes/license-page.php:19
+#: includes/license-page.php:222
+msgid "License"
+msgstr "ライセンス"
+
+#: includes/license-page.php:205
+msgid "You do not have permission to access this page."
+msgstr "このページにアクセスする権限がありません。"
+
+#: includes/license-page.php:233
+msgid "No license information is available yet."
+msgstr "現在、ライセンス管理が必要なアドオンはありません。"
+
+#: includes/license-page.php:291
+msgid "This license section could not be displayed."
+msgstr "このライセンスセクションを表示できませんでした。"
+
 #: includes/mail-logs-page.php:15 includes/mail-logs-page.php:19
 #: includes/mail-logs-page.php:83 includes/mail-logs-page.php:110
 msgid "Mail Logs"

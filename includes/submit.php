@@ -629,6 +629,13 @@ function immf_handle_contact_form_submission() {
     $submitted_data = [];
     $errors = [];
 
+    /*
+    * 外部拡張（将来のアドオン）がフィールドごとに有効/無効を
+    * 判定できるようにするためのマップ。無料版単体では常に
+    * 全フィールドが有効（true）のまま利用される。
+    */
+    $visible_fields = [];
+
     /*----------------------------------------
     フォームの入力値を取得
     ----------------------------------------*/
@@ -783,6 +790,30 @@ function immf_handle_contact_form_submission() {
         );
 
         if ($name === '') {
+            continue;
+        }
+
+
+        /*----------------------------------------
+        フィールドの利用可否を外部拡張へ問い合わせる
+
+        将来のアドオン（例：条件付きロジック）が、現在の
+        送信内容に基づいてこのフィールドを無効化できるようにする。
+        アドオンが存在しない場合は常にtrueが返り、既存の動作から
+        一切変化しない。falseの場合、このフィールドはPOSTに値が
+        含まれていても未送信として扱い、検証・保存対象から外す。
+        ----------------------------------------*/
+        $is_visible = apply_filters(
+            'immf_field_is_visible',
+            true,
+            $field,
+            $posted_data,
+            $post_id
+        );
+
+        $visible_fields[$name] = $is_visible;
+
+        if (!$is_visible) {
             continue;
         }
 
@@ -1506,9 +1537,10 @@ function immf_handle_contact_form_submission() {
     検証結果を一時保持
     ----------------------------------------*/
     $GLOBALS['immf_submission'] = [
-        'post_id' => $post_id,
-        'data'    => $submitted_data,
-        'errors'  => $errors,
+        'post_id'        => $post_id,
+        'data'           => $submitted_data,
+        'errors'         => $errors,
+        'visible_fields' => $visible_fields,
     ];
 
 
@@ -1700,11 +1732,12 @@ function immf_handle_contact_form_submission() {
     if (!empty($errors)) {
 
         $GLOBALS['immf_submission'] = [
-            'post_id'       => $post_id,
-            'data'          => $submitted_data,
-            'errors'        => $errors,
-            'confirm'       => false,
-            'confirm_files' => $confirm_files,
+            'post_id'        => $post_id,
+            'data'           => $submitted_data,
+            'errors'         => $errors,
+            'confirm'        => false,
+            'confirm_files'  => $confirm_files,
+            'visible_fields' => $visible_fields,
         ];
 
         return;
@@ -1716,11 +1749,12 @@ function immf_handle_contact_form_submission() {
     if ($action === 'back') {
 
         $GLOBALS['immf_submission'] = [
-            'post_id'      => $post_id,
-            'data'         => $submitted_data,
-            'errors'       => [],
-            'confirm'      => false,
-            'confirm_files' => $posted_confirm_files,
+            'post_id'        => $post_id,
+            'data'           => $submitted_data,
+            'errors'         => [],
+            'confirm'        => false,
+            'confirm_files'  => $posted_confirm_files,
+            'visible_fields' => $visible_fields,
         ];
 
         return;
@@ -1738,6 +1772,7 @@ function immf_handle_contact_form_submission() {
             'confirm'        => true,
             'confirm_files'  => $confirm_files,
             'form_timestamp' => $form_timestamp,
+            'visible_fields' => $visible_fields,
         ];
 
         return;
@@ -2227,11 +2262,12 @@ function immf_handle_contact_form_submission() {
         送信結果を一時保持
         ----------------------------------------*/
         $GLOBALS['immf_submission'] = [
-            'post_id'   => $post_id,
-            'data'      => $submitted_data,
-            'errors'    => [],
-            'success'   => $mail_success,
-            'mail_error' => !$mail_success,
+            'post_id'        => $post_id,
+            'data'           => $submitted_data,
+            'errors'         => [],
+            'success'        => $mail_success,
+            'mail_error'     => !$mail_success,
+            'visible_fields' => $visible_fields,
         ];
 
         /*----------------------------------------

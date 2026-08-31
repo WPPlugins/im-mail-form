@@ -609,6 +609,15 @@ function immf_sanitize_fields_for_display($fields) {
         );
 
         $sanitized_fields[] = [
+            /*
+            * 保存には失敗しても、既に発行済みのfield_idは
+            * 再表示時に維持する（再表示のたびに新規発行すると、
+            * 保存前のアドオン側設定との対応が崩れるため）。
+            */
+            'field_id' => sanitize_key(
+                $field['field_id'] ?? ''
+            ),
+
             'label' => sanitize_text_field(
                 $field['label'] ?? ''
             ),
@@ -776,6 +785,37 @@ function immf_save_contact_form_fields($post_id) {
 
     $fields = [];
     $used_names = [];
+    $used_field_ids = [];
+
+    /*----------------------------------------
+    フィールドの永続的な識別子を確定
+
+    送信された値を優先し、空・重複（不正な手動操作や複製由来）の
+    場合のみサーバー側で新規発行する。並べ替え・label変更等では
+    値が変わらないため、アドオン側から見た識別性は保たれる。
+    ----------------------------------------*/
+    $resolve_field_id = static function (
+        $submitted_field_id
+    ) use (&$used_field_ids) {
+
+        $field_id = immf_sanitize_field_id(
+            $submitted_field_id
+        );
+
+        while (
+            in_array(
+                $field_id,
+                $used_field_ids,
+                true
+            )
+        ) {
+            $field_id = immf_generate_field_id();
+        }
+
+        $used_field_ids[] = $field_id;
+
+        return $field_id;
+    };
 
     if (is_array($submitted_fields)) {
 
@@ -807,6 +847,9 @@ function immf_save_contact_form_fields($post_id) {
                 }
 
                 $fields[] = [
+                    'field_id'           => $resolve_field_id(
+                        $field['field_id'] ?? ''
+                    ),
                     'label'              => '',
                     'description'        => '',
                     'placeholder'        => '',
@@ -1002,6 +1045,10 @@ function immf_save_contact_form_fields($post_id) {
             保存するフォーム項目
             ----------------------------------------*/
             $fields[] = [
+                'field_id' => $resolve_field_id(
+                    $field['field_id'] ?? ''
+                ),
+
                 'label' => $label,
 
                 'description' => sanitize_textarea_field(

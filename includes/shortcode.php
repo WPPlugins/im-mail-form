@@ -241,6 +241,13 @@ function immf_shortcode($atts) {
     $confirm_files = [];
     $form_timestamp = 0;
 
+    /*
+    * 外部拡張（将来のアドオン）が現在無効と判定したフィールドの
+    * 一覧。無料版単体では常に空配列＝全フィールド表示のまま
+    * 利用される。
+    */
+    $visible_fields = [];
+
     /*----------------------------------------
     完了情報が現在のフォームと一致するか確認
     ----------------------------------------*/
@@ -288,6 +295,12 @@ function immf_shortcode($atts) {
         $form_timestamp = absint(
             $submission['form_timestamp'] ?? 0
         );
+
+        $visible_fields = is_array(
+            $submission['visible_fields'] ?? null
+        )
+            ? $submission['visible_fields']
+            : [];
     }
 
 ob_start();
@@ -390,6 +403,14 @@ if ($confirm) :
 
                 // hidden項目は確認画面に表示しない
                 if ($type === 'hidden') {
+                    continue;
+                }
+
+                // 現在無効なフィールドは確認画面に表示しない
+                if (
+                    ($visible_fields[$name] ?? true)
+                        === false
+                ) {
                     continue;
                 }
 
@@ -559,6 +580,18 @@ if ($confirm) :
 
                 // ファイル項目は後で別処理を追加する
                 if ($type === 'file') {
+                    continue;
+                }
+
+                /*
+                * 現在無効なフィールドの値は次の送信へ
+                * 引き継がない（クライアントからの偽装POSTで
+                * 復活させないため）。
+                */
+                if (
+                    ($visible_fields[$name] ?? true)
+                        === false
+                ) {
                     continue;
                 }
 
@@ -768,11 +801,15 @@ if ($confirm) :
     $label = $field['label'] ?? '';
     $name = $field['name'] ?? '';
     $type = $field['type'] ?? 'text';
+    $field_id = $field['field_id'] ?? '';
 
     // HTMLブロックは入力欄を生成せず、保存済みHTMLをそのまま出力する
     if ($type === 'html') {
         ?>
-        <div class="im-mail-form__html-block">
+        <div
+            class="im-mail-form__html-block"
+            data-field-id="<?php echo esc_attr($field_id); ?>"
+        >
             <?php echo wp_kses_post($field['html_content'] ?? ''); ?>
         </div>
         <?php
@@ -964,6 +1001,7 @@ if ($confirm) :
             ? ' im-mail-form__field--error'
             : '';
         ?>"
+        data-field-id="<?php echo esc_attr($field_id); ?>"
     >
 
         <?php

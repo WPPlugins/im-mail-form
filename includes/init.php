@@ -21,6 +21,7 @@ $immf_files = [
     'shortcode.php',
     'mail-logs.php',
     'mail-logs-page.php',
+    'license-page.php',
     'submit.php',
 ];
 
