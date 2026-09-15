@@ -7,6 +7,11 @@
   background-color: #fafafa;
 }
 
+/* 独立管理ページ：WordPress標準のグレー背景を露出させない */
+.im-mail-form-admin.im-mail-form-admin-page {
+  background-color: #ffffff;
+}
+
 /* h1見出し */
 .im-mail-form-admin h1 {
   margin-bottom: 30px;

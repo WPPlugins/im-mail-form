@@ -92,6 +92,33 @@ function immf_admin_body_class($classes) {
     }
 
 
+    /*
+    IM Mail Formの独立管理ページ
+
+    CoreとAdd-onで追加された比較的新しいページも、既存の
+    IM Mail Form管理画面と同じ共通UIを利用する。画面IDを
+    明示して、他のWordPress管理画面へスタイルを漏らさない。
+    */
+    if (
+        in_array(
+            $screen->id,
+            [
+                'im_mail_form_page_im-mail-form-license',
+                'im_mail_form_page_im-mail-form-captcha',
+                'im_mail_form_page_immfrr-recipients',
+                'im_mail_form_page_immfwh-logs',
+                'im_mail_form_page_immfwh-settings',
+            ],
+            true
+        )
+    ) {
+
+        $classes .= ' im-mail-form-admin';
+        $classes .= ' im-mail-form-admin-page';
+
+    }
+
+
     return $classes;
 
 }
@@ -145,6 +172,7 @@ function immf_render_editor_header() {
 
     if (
         !$screen ||
+        $screen->base !== 'post' ||
         $screen->post_type !== 'im_mail_form'
     ) {
         return;

@@ -33,6 +33,47 @@ add_action(
 
 
 /*----------------------------------------
+ライセンス：ページ専用CSSを読み込み
+----------------------------------------*/
+function immf_enqueue_license_page_assets($hook) {
+
+    if ($hook !== 'im_mail_form_page_im-mail-form-license') {
+        return;
+    }
+
+    $common_style_path = IMMF_PATH
+        . 'assets/css/admin/form-editor.css';
+
+    wp_enqueue_style(
+        'im-mail-form-admin',
+        IMMF_URL . 'assets/css/admin/form-editor.css',
+        ['dashicons'],
+        file_exists($common_style_path)
+            ? filemtime($common_style_path)
+            : IMMF_VERSION
+    );
+
+    $style_path = IMMF_PATH
+        . 'assets/css/admin/license-page.css';
+
+    wp_enqueue_style(
+        'im-mail-form-license-page',
+        IMMF_URL . 'assets/css/admin/license-page.css',
+        ['im-mail-form-admin'],
+        file_exists($style_path)
+            ? filemtime($style_path)
+            : IMMF_VERSION
+    );
+
+}
+
+add_action(
+    'admin_enqueue_scripts',
+    'immf_enqueue_license_page_assets'
+);
+
+
+/*----------------------------------------
 ライセンス：登録セクションを取得
 
 アドオンは `im_mail_form_license_sections` フィルターへ配列を
@@ -212,7 +253,7 @@ function immf_render_license_page() {
 
     ?>
 
-    <div class="wrap">
+    <div class="wrap im-mail-form-license-page">
 
         <?php immf_render_admin_header(); ?>
 
@@ -224,6 +265,8 @@ function immf_render_license_page() {
             );
             ?>
         </h1>
+
+        <div class="im-mail-form-license-page__content">
 
         <?php if (empty($sections)) : ?>
 
@@ -243,6 +286,8 @@ function immf_render_license_page() {
             <?php endforeach; ?>
 
         <?php endif; ?>
+
+        </div>
 
     </div>
 
@@ -279,6 +324,9 @@ function immf_render_license_section($section) {
         <?php endif; ?>
 
         <div class="im-mail-form-license-section__body">
+            <span class="im-mail-form-license-section__status-label">
+                <?php esc_html_e('Status', 'im-mail-form'); ?>
+            </span>
             <?php
 
             $rendered = immf_invoke_license_section_callback($section);

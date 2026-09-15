@@ -344,6 +344,12 @@ function immf_duplicate_form($source_id) {
         $new_form_id
     );
 
+    do_action(
+        'immf_form_duplicated',
+        $source_id,
+        $new_post_id
+    );
+
     return $new_post_id;
 
 }

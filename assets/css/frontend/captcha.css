@@ -1,0 +1,43 @@
+.im-mail-form__captcha {
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin: 0 0 16px;
+}
+
+.im-mail-form > .im-mail-form__captcha {
+    grid-column: 1 / -1;
+}
+
+.im-mail-form-confirm > .im-mail-form__captcha {
+    margin-top: 24px;
+}
+
+.im-mail-form__captcha-widget {
+    display: inline-block;
+}
+
+.im-mail-form__captcha--recaptcha_v3 {
+    position: absolute;
+    width: 0;
+    height: 0;
+    margin: 0;
+    overflow: hidden;
+}
+
+.im-mail-form > .im-mail-form__captcha-error {
+    grid-column: 1 / -1;
+}
+
+.im-mail-form__captcha-error {
+    margin: 0 0 16px;
+    padding: 12px;
+    border: 1px solid #d63638;
+    background: #fcf0f1;
+    color: #d63638;
+}
+
+.im-mail-form__captcha-error p {
+    margin: 0;
+}

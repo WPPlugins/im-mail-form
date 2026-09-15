@@ -237,6 +237,7 @@ function immf_shortcode($atts) {
     $errors = [];
     $success = false;
     $mail_error = false;
+    $captcha_error = false;
     $confirm = false;
     $confirm_files = [];
     $form_timestamp = 0;
@@ -282,6 +283,9 @@ function immf_shortcode($atts) {
 
         $mail_error =
             ($submission['mail_error'] ?? false) === true;
+
+        $captcha_error =
+            ($submission['captcha_error'] ?? false) === true;
 
         $confirm =
             ($submission['confirm'] ?? false) === true;
@@ -369,6 +373,23 @@ if ($confirm) :
             name="im_mail_form_post_id"
             value="<?php echo esc_attr($post_id); ?>"
         >
+
+        <?php if ($captcha_error) : ?>
+
+            <div
+                class="im-mail-form__captcha-error"
+                role="alert"
+            >
+                <p>
+                    <?php
+                    echo esc_html(
+                        immf_captcha_error_message()
+                    );
+                    ?>
+                </p>
+            </div>
+
+        <?php endif; ?>
 
         <p class="im-mail-form-confirm__message">
             <?php
@@ -685,6 +706,12 @@ if ($confirm) :
                 value="<?php echo esc_attr($form_timestamp); ?>"
             >
 
+            <?php
+            immf_render_form_captcha_widget(
+                $post_id
+            );
+            ?>
+
             <div class="im-mail-form-confirm__actions">
 
                 <button
@@ -751,6 +778,23 @@ if ($confirm) :
                 esc_html_e(
                     'Failed to send the email. Please wait a moment and try again.',
                     'im-mail-form'
+                );
+                ?>
+            </p>
+        </div>
+
+    <?php endif; ?>
+
+    <?php if ($captcha_error) : ?>
+
+        <div
+            class="im-mail-form__captcha-error"
+            role="alert"
+        >
+            <p>
+                <?php
+                echo esc_html(
+                    immf_captcha_error_message()
                 );
                 ?>
             </p>
@@ -1419,6 +1463,14 @@ if ($confirm) :
         name="im_mail_form_timestamp"
         value="<?php echo esc_attr(time()); ?>"
     >
+
+    <?php if ($use_confirm !== '1') : ?>
+        <?php
+        immf_render_form_captcha_widget(
+            $post_id
+        );
+        ?>
+    <?php endif; ?>
 
     <div class="im-mail-form__actions">
 

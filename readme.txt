@@ -3,7 +3,7 @@ Tags: contact form, email, form builder, mail form
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -72,8 +72,6 @@ No. IM Mail Form stores email sending history for troubleshooting purposes, but 
 
 == Screenshots ==
 
-== Screenshots ==
-
 1. Mail form list with shortcode copy support.
 2. Drag-and-drop form builder with live preview.
 3. Mail settings for admin and auto-reply emails.
@@ -88,6 +86,13 @@ No. IM Mail Form stores email sending history for troubleshooting purposes, but 
 12. Default admin email template.
 
 == Changelog ==
+
+= 1.2.0 =
+
+* Added support for Cloudflare Turnstile and Google reCAPTCHA v2 and v3.
+* Added site-wide CAPTCHA credential settings and per-form provider selection.
+* Improved CAPTCHA verification and submission handling for forms with or without a confirmation screen.
+* Unified the appearance of IM Mail Form administration screens.
 
 = 1.1.0 =
 

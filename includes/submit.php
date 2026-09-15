@@ -273,6 +273,168 @@ function immf_sanitize_mail_header_name(
 }
 
 /*----------------------------------------
+管理者向けメール：送信先フィルターの戻り値を検証
+
+管理者向け通知の構造フィルターを利用する外部拡張（例：送信先
+振り分けアドオン）がtoへ返した値を検証する。
+文字列または文字列の配列以外、あるいは有効なメールアドレスが
+1件も含まれない場合は、元の既定の送信先（$fallback）を返す。
+----------------------------------------*/
+function immf_sanitize_admin_mail_recipients(
+    $recipients,
+    $fallback
+) {
+
+    $was_string = is_string($recipients);
+
+    if (is_string($recipients)) {
+        $recipients = [$recipients];
+    }
+
+    if (!is_array($recipients)) {
+        return $fallback;
+    }
+
+    $valid_recipients = [];
+
+    foreach ($recipients as $recipient) {
+
+        if (!is_string($recipient)) {
+            continue;
+        }
+
+        $recipient = trim($recipient);
+
+        if ($recipient === '') {
+            continue;
+        }
+
+        /*
+        * "表示名 <email@example.com>" 形式にも対応する。
+        */
+        if (
+            preg_match(
+                '/^(.*)<\s*([^<>\s]+)\s*>$/',
+                $recipient,
+                $matches
+            )
+        ) {
+
+            $display_name = immf_sanitize_mail_header_name(
+                trim($matches[1])
+            );
+
+            $email = sanitize_email(
+                trim($matches[2])
+            );
+
+            if (!is_email($email)) {
+                continue;
+            }
+
+            $valid_recipients[] = $display_name !== ''
+                ? $display_name . ' <' . $email . '>'
+                : $email;
+
+            continue;
+        }
+
+        $email = sanitize_email($recipient);
+
+        if (!is_email($email)) {
+            continue;
+        }
+
+        $valid_recipients[] = $email;
+    }
+
+    if (empty($valid_recipients)) {
+        return $fallback;
+    }
+
+    if ($was_string && count($valid_recipients) === 1) {
+        return $valid_recipients[0];
+    }
+
+    return $valid_recipients;
+}
+
+/*----------------------------------------
+管理者向け通知メール：構造フィルターの戻り値を検証
+
+外部拡張（例：送信先振り分けアドオン）がimmf_admin_notification
+フィルターで返した通知データ（to/subject/body/headers/attachments）
+を検証する。配列でない場合、あるいは各キーの型が不正な場合は、
+そのキーだけ個別に既定値（$default）へフォールバックする。
+アドオンが登録されていない場合、あるいは各キーを一切変更しな
+かった場合は、既定値と完全に同じ型・値がそのまま返る。
+----------------------------------------*/
+function immf_sanitize_admin_notification(
+    $notification,
+    $default
+) {
+
+    if (!is_array($notification)) {
+        return $default;
+    }
+
+    $to = immf_sanitize_admin_mail_recipients(
+        $notification['to'] ?? null,
+        $default['to']
+    );
+
+    $subject = isset($notification['subject'])
+        && is_string($notification['subject'])
+            ? $notification['subject']
+            : $default['subject'];
+
+    $body = isset($notification['body'])
+        && is_string($notification['body'])
+            ? $notification['body']
+            : $default['body'];
+
+    $headers = $default['headers'];
+
+    if (
+        isset($notification['headers']) &&
+        is_array($notification['headers']) &&
+        array_is_list($notification['headers']) &&
+        empty(array_filter(
+            $notification['headers'],
+            static function ($header) {
+                return !is_string($header);
+            }
+        ))
+    ) {
+        $headers = $notification['headers'];
+    }
+
+    $attachments = $default['attachments'];
+
+    if (
+        isset($notification['attachments']) &&
+        is_array($notification['attachments']) &&
+        array_is_list($notification['attachments']) &&
+        empty(array_filter(
+            $notification['attachments'],
+            static function ($attachment) {
+                return !is_string($attachment);
+            }
+        ))
+    ) {
+        $attachments = $notification['attachments'];
+    }
+
+    return [
+        'to'          => $to,
+        'subject'     => $subject,
+        'body'        => $body,
+        'headers'     => $headers,
+        'attachments' => $attachments,
+    ];
+}
+
+/*----------------------------------------
 確認画面用の一時ファイル情報を取得
 ----------------------------------------*/
 function immf_get_temp_file_data(
@@ -423,6 +585,18 @@ function immf_get_client_ip() {
     }
 
     return $ip_address;
+}
+
+/*----------------------------------------
+受付済みのフォーム送信を外部拡張へ通知
+----------------------------------------*/
+function immf_dispatch_submission_processed($context) {
+
+    do_action(
+        'immf_submission_processed',
+        $context
+    );
+
 }
 
 /*----------------------------------------
@@ -1779,6 +1953,37 @@ function immf_handle_contact_form_submission() {
     }
 
     /*----------------------------------------
+    CAPTCHA
+
+    フィールド検証後・受付処理（メール送信・履歴・webhook等の
+    拡張フック）の前に検証する。ここに到達する時点でactionは
+    必ず'submit'。確認画面を使うフォームの場合、この'submit'は
+    確認画面からの最終送信なので、失敗時は入力内容とアップロード
+    済みファイル情報を保持したまま確認画面へ戻す。
+    ----------------------------------------*/
+    if (!immf_verify_form_captcha($post_id)) {
+
+        $use_confirm = get_post_meta(
+            $post_id,
+            'immf_use_confirm',
+            true
+        );
+
+        $GLOBALS['immf_submission'] = [
+            'post_id'        => $post_id,
+            'data'           => $submitted_data,
+            'errors'         => [],
+            'captcha_error'  => true,
+            'confirm'        => $use_confirm === '1',
+            'confirm_files'  => $posted_confirm_files,
+            'form_timestamp' => $form_timestamp,
+            'visible_fields' => $visible_fields,
+        ];
+
+        return;
+    }
+
+    /*----------------------------------------
     問い合わせ番号を生成
     ----------------------------------------*/
     $inquiry_number =
@@ -1943,6 +2148,56 @@ function immf_handle_contact_form_submission() {
 
     $admin_headers[] =
         'Content-Type: text/plain; charset=UTF-8';
+
+        /*----------------------------------------
+        管理者向け通知メールを外部拡張へ問い合わせる
+
+        将来のアドオン（例：送信先振り分け）が、今回の送信内容に
+        基づいて管理者向け通知メールのto/subject/body/headers/
+        attachmentsを差し替えられるようにする。アドオンが存在
+        しない場合、あるいは戻り値の各キーが不正な場合は、その
+        キーだけ個別に元の値へフォールバックし、未介入時は元の
+        型・値と完全に同一になる。
+        ----------------------------------------*/
+        $default_admin_notification = [
+            'to'          => $admin_to,
+            'subject'     => $admin_subject,
+            'body'        => $admin_body,
+            'headers'     => $admin_headers,
+            'attachments' => $attachments,
+        ];
+
+        $admin_notification = apply_filters(
+            'immf_admin_notification',
+            $default_admin_notification,
+            [
+                'post_id'        => $post_id,
+                'form'           => [
+                    'id'    => get_post_meta(
+                        $post_id,
+                        'immf_id',
+                        true
+                    ),
+                    'title' => $display_data['form_title'],
+                ],
+                'fields'         => $fields,
+                'submitted_data' => $submitted_data,
+                'display_data'   => $display_data,
+                'inquiry_number' => $inquiry_number,
+                'attachments'    => $attachments,
+            ]
+        );
+
+        $admin_notification = immf_sanitize_admin_notification(
+            $admin_notification,
+            $default_admin_notification
+        );
+
+        $admin_to = $admin_notification['to'];
+        $admin_subject = $admin_notification['subject'];
+        $admin_body = $admin_notification['body'];
+        $admin_headers = $admin_notification['headers'];
+        $attachments = $admin_notification['attachments'];
 
         /*----------------------------------------
         管理者向けメールを送信
@@ -2199,13 +2454,71 @@ function immf_handle_contact_form_submission() {
             'admin_status'      => $admin_mail_sent
                 ? 'success'
                 : 'failed',
-            'admin_to'          => $admin_to,
+            'admin_to'          => is_array($admin_to)
+                ? implode(', ', $admin_to)
+                : $admin_to,
             'admin_cc'          => $admin_cc,
             'admin_bcc'         => $admin_bcc,
             'reply_status'      => $reply_log_status,
             'reply_skip_reason' => $reply_log_skip_reason,
             'reply_to'          => $reply_log_to,
             'reply_bcc'         => $reply_log_bcc,
+        ]);
+
+
+        /*----------------------------------------
+        メール送信結果を判定
+        ----------------------------------------*/
+        $mail_success =
+            $admin_mail_sent === true &&
+            (
+                $reply_mail_sent === null ||
+                $reply_mail_sent === true
+            );
+
+
+        /*----------------------------------------
+        受付済みのフォーム送信を外部拡張へ通知
+
+        入力検証が完了したsubmitについて1回だけ発火する。
+        確認画面用の一時ファイルが存在する間に通知し、
+        管理者・自動返信メールの成否は受付自体を妨げない。
+        ----------------------------------------*/
+        immf_dispatch_submission_processed([
+            'post_id'          => $post_id,
+            'form'             => [
+                'id'    => get_post_meta(
+                    $post_id,
+                    'immf_id',
+                    true
+                ),
+                'title' => $display_data['form_title'],
+            ],
+            'fields'           => $fields,
+            'submitted_data'   => $submitted_data,
+            'display_data'     => $display_data,
+            'inquiry_number'   => $inquiry_number,
+            'attachments'      => $attachments,
+            'admin_notification' => [
+                'to'          => $admin_to,
+                'subject'     => $admin_subject,
+                'body'        => $admin_body,
+                'headers'     => $admin_headers,
+                'attachments' => $attachments,
+            ],
+            'mail'             => [
+                'success' => $mail_success,
+                'admin'   => [
+                    'sent' => $admin_mail_sent === true,
+                ],
+                'reply'   => [
+                    'sent'        => $reply_mail_sent,
+                    'status'      => $reply_log_status,
+                    'skip_reason' => $reply_log_skip_reason,
+                    'to'          => $reply_log_to,
+                    'bcc'         => $reply_log_bcc,
+                ],
+            ],
         ]);
 
 
@@ -2245,17 +2558,6 @@ function immf_handle_contact_form_submission() {
                 $temp_file_data['transient_key']
             );
         }
-
-
-        /*----------------------------------------
-        メール送信結果を判定
-        ----------------------------------------*/
-        $mail_success =
-            $admin_mail_sent === true &&
-            (
-                $reply_mail_sent === null ||
-                $reply_mail_sent === true
-            );
 
 
         /*----------------------------------------
@@ -2362,5 +2664,3 @@ add_action(
     'template_redirect',
     'immf_handle_contact_form_submission'
 );
-
-

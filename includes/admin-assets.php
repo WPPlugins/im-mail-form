@@ -21,12 +21,17 @@ function immf_enqueue_contact_form_admin_assets($hook) {
         $hook ===
         'im_mail_form_page_im-mail-form-mail-logs';
 
+    $is_license =
+        $hook ===
+        'im_mail_form_page_im-mail-form-license';
+
     $is_mail_form_list = $hook === 'edit.php';
 
     if (
         !$is_form_editor &&
         !$is_template_settings &&
         !$is_mail_logs &&
+        !$is_license &&
         !$is_mail_form_list
     ) {
         return;
@@ -38,7 +43,10 @@ function immf_enqueue_contact_form_admin_assets($hook) {
     // メールフォーム編集画面以外では読み込まない
     if (
         !$screen ||
-        $screen->post_type !== 'im_mail_form'
+        (
+            $screen->post_type !== 'im_mail_form' &&
+            !$is_license
+        )
     ) {
         return;
     }
@@ -86,7 +94,8 @@ function immf_enqueue_contact_form_admin_assets($hook) {
 
     if (
         $is_template_settings ||
-        $is_mail_logs
+        $is_mail_logs ||
+        $is_license
     ) {
         return;
     }

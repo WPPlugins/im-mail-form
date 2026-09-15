@@ -22,6 +22,7 @@ $immf_files = [
     'mail-logs.php',
     'mail-logs-page.php',
     'license-page.php',
+    'captcha.php',
     'submit.php',
 ];
 
