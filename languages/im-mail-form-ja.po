@@ -2,7 +2,7 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: IM Mail Form 1.2.0\n"
+"Project-Id-Version: IM Mail Form 1.2.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/im-mail-form\n"
 "POT-Creation-Date: 2026-09-15T06:57:41+00:00\n"
 "PO-Revision-Date: 2026-09-15 15:52+0900\n"
@@ -89,21 +89,25 @@ msgstr "ドキュメント"
 msgid "Support"
 msgstr "サポート"
 
-#: includes/admin-tabs.php:23
+#: includes/admin-tabs.php:67
 msgid "Form settings"
 msgstr "フォーム設定"
 
-#: includes/admin-tabs.php:35
+#: includes/admin-tabs.php:79
 msgid "Form Settings"
 msgstr "フォーム設定"
 
-#: includes/admin-tabs.php:46
+#: includes/admin-tabs.php:90
 msgid "Mail Settings"
 msgstr "メール設定"
 
-#: includes/admin-tabs.php:57 includes/template-settings.php:853
+#: includes/admin-tabs.php:101 includes/template-settings.php:853
 msgid "Completion Screen"
 msgstr "送信完了画面"
+
+#: includes/admin-tabs.php:113
+msgid "Webhook"
+msgstr "Webhook"
 
 #: includes/captcha.php:171 includes/meta-box-fields.php:509
 #: assets/js/admin/form-editor.js:1441
@@ -126,10 +130,14 @@ msgstr "Google reCAPTCHA v3"
 msgid "Please complete the verification, then submit again."
 msgstr "認証を完了してから、もう一度送信してください。"
 
-#: includes/captcha.php:808 includes/captcha.php:812 includes/captcha.php:1079
-#: includes/captcha.php:1580
+#: includes/captcha.php:1583
 msgid "CAPTCHA"
 msgstr "CAPTCHA"
+
+#: includes/captcha.php:809 includes/captcha.php:813
+#: includes/captcha.php:1082
+msgid "CAPTCHA Settings"
+msgstr "CAPTCHA設定"
 
 #: includes/captcha.php:1049 includes/license-page.php:245
 msgid "You do not have permission to access this page."
@@ -279,30 +287,38 @@ msgstr ""
 "\n"
 "今しばらくお待ちください。"
 
-#: includes/license-page.php:14 includes/license-page.php:18
-#: includes/license-page.php:262
-msgid "License"
-msgstr "ライセンス"
+#: includes/license-page.php:15 includes/license-page.php:19
+#: includes/license-page.php:263
+msgid "Add-ons"
+msgstr "アドオン管理"
 
-#: includes/license-page.php:275
-msgid "No license information is available yet."
-msgstr "現在、ライセンス管理が必要なアドオンはありません。"
+#: includes/license-page.php:271
+msgid "Manage the status and licenses of installed IM Mail Form add-ons."
+msgstr "インストール済みのIM Mail Formアドオンの状態とライセンスを管理します。"
+
+#: includes/license-page.php:286
+msgid "No add-on information is available yet."
+msgstr "現在、管理対象のアドオン情報はありません。"
 
 #: includes/license-page.php:328
 msgid "Status"
-msgstr ""
+msgstr "ステータス"
 
 #: includes/license-page.php:339
 msgid "This license section could not be displayed."
 msgstr "このライセンスセクションを表示できませんでした。"
 
+#: includes/license-page.php:372
+msgid "Learn More"
+msgstr "詳細を見る"
+
 #: includes/mail-logs-page.php:14 includes/mail-logs-page.php:18
 #: includes/mail-logs-page.php:82 includes/mail-logs-page.php:109
-msgid "Mail Logs"
+msgid "Email History"
 msgstr "メール送信履歴"
 
 #: includes/mail-logs-page.php:94
-msgid "← Back to Mail Logs"
+msgid "← Back to Email History"
 msgstr "← メール送信履歴に戻る"
 
 #: includes/mail-logs-page.php:150 includes/mail-logs-page.php:183
@@ -859,9 +875,9 @@ msgstr "必須項目の横に表示する文字です。"
 msgid "Leave this field blank to hide it."
 msgstr "表示しない場合は空欄にします。"
 
-#: includes/post-type.php:13
-msgid "Mail Forms"
-msgstr "メールフォーム"
+#: includes/post-type.php:13 includes/post-type.php:53
+msgid "Forms"
+msgstr "メールフォーム一覧"
 
 #: includes/post-type.php:17
 msgid "Mail Form"
@@ -872,7 +888,7 @@ msgid "Add New"
 msgstr "新規追加"
 
 #: includes/post-type.php:29
-msgid "Add New Mail Form"
+msgid "Add New Form"
 msgstr "メールフォームを追加"
 
 #: includes/post-type.php:33
@@ -894,10 +910,6 @@ msgstr "メールフォームはありません。"
 #: includes/post-type.php:49
 msgid "No mail forms found in Trash."
 msgstr "ゴミ箱にメールフォームはありません。"
-
-#: includes/post-type.php:53
-msgid "All Mail Forms"
-msgstr "メールフォーム一覧"
 
 #: includes/save.php:158
 msgid "Please enter a Form ID."
@@ -1284,12 +1296,12 @@ msgstr "%sに正しくないメールアドレスが含まれています。"
 
 #: includes/template-settings.php:357 includes/template-settings.php:361
 #: includes/template-settings.php:401
-msgid "Template Settings"
-msgstr "テンプレート設定"
+msgid "Default Template"
+msgstr "テンプレート登録"
 
 #: includes/template-settings.php:410
-msgid "Set the default values applied to newly created mail forms."
-msgstr "新規メールフォームに適用する初期値を設定します。"
+msgid "Manage the default email, completion, and data settings applied to newly created mail forms."
+msgstr "新しく作成するメールフォームに適用される、メール、送信完了画面、データ削除などの既定テンプレートを設定します。"
 
 #: includes/template-settings.php:455 includes/template-settings.php:659
 msgid "Sender Name"

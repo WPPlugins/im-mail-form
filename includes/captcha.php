@@ -806,16 +806,17 @@ function immf_add_captcha_settings_page() {
     add_submenu_page(
         'edit.php?post_type=im_mail_form',
         __(
-            'CAPTCHA',
+            'CAPTCHA Settings',
             'im-mail-form'
         ),
         __(
-            'CAPTCHA',
+            'CAPTCHA Settings',
             'im-mail-form'
         ),
         'manage_options',
         immf_captcha_settings_page_slug(),
-        'immf_render_captcha_settings_page'
+        'immf_render_captcha_settings_page',
+        4
     );
 
 }
@@ -1077,7 +1078,7 @@ function immf_render_captcha_settings_page() {
         <h1>
             <?php
             esc_html_e(
-                'CAPTCHA',
+                'CAPTCHA Settings',
                 'im-mail-form'
             );
             ?>

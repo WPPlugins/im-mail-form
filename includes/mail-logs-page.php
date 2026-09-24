@@ -12,16 +12,17 @@ function immf_add_mail_logs_page() {
     add_submenu_page(
         'edit.php?post_type=im_mail_form',
         __(
-            'Mail Logs',
+            'Email History',
             'im-mail-form'
         ),
         __(
-            'Mail Logs',
+            'Email History',
             'im-mail-form'
         ),
         'manage_options',
         'im-mail-form-mail-logs',
-        'immf_render_mail_logs_page'
+        'immf_render_mail_logs_page',
+        2
     );
 
 }
@@ -80,7 +81,7 @@ function immf_render_mail_logs_page() {
                 <h1>
                     <?php
                     esc_html_e(
-                        'Mail Logs',
+                        'Email History',
                         'im-mail-form'
                     );
                     ?>
@@ -92,7 +93,7 @@ function immf_render_mail_logs_page() {
                 >
                     <?php
                     esc_html_e(
-                        '← Back to Mail Logs',
+                        '← Back to Email History',
                         'im-mail-form'
                     );
                     ?>
@@ -107,7 +108,7 @@ function immf_render_mail_logs_page() {
             <h1>
                 <?php
                 esc_html_e(
-                    'Mail Logs',
+                    'Email History',
                     'im-mail-form'
                 );
                 ?>

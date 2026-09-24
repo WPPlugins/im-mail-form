@@ -12,16 +12,17 @@ function immf_add_license_page() {
     add_submenu_page(
         'edit.php?post_type=im_mail_form',
         __(
-            'License',
+            'Add-ons',
             'im-mail-form'
         ),
         __(
-            'License',
+            'Add-ons',
             'im-mail-form'
         ),
         'manage_options',
         'im-mail-form-license',
-        'immf_render_license_page'
+        'immf_render_license_page',
+        999
     );
 
 }
@@ -89,6 +90,7 @@ add_action(
             'state'           => 'active',
             'render_callback' => 'my_addon_render_license_section',
             'description'     => __('Short description.', 'my-addon-text-domain'),
+            'detail_url'      => '', // Set after the official detail page is published.
             'priority'        => 10,
             'metadata'        => [],
         ];
@@ -122,6 +124,7 @@ function immf_get_license_sections() {
                    コールバック自身が、出力するHTMLのエスケープに責任を持つ。
 - state           (string, 任意) 状態を表す文字列。省略時は空文字。
 - description     (string, 任意) 見出し下に表示する短い説明文。省略時は空文字。
+- detail_url      (string, 任意) アドオン紹介ページのHTTP/HTTPS URL。省略時・無効時は空文字。
 - priority        (int, 任意) 表示順。数値が小さいほど先に表示する。省略時は10。
 - metadata        (array, 任意) アドオン独自の追加データ。coreは表示に使用しない。
 
@@ -132,7 +135,7 @@ function immf_get_license_sections() {
 - nameが空、または文字列でない場合は無視する。
 - render_callbackがcallableでない場合は無視する。
 - IDが重複する場合は、最初に検証を通過した有効な登録を採用し、以降は無視する。
-- state・description・metadataが不正な型の場合は、登録自体は無視せず、既定値へ置き換える。
+- state・description・detail_url・metadataが不正な型の場合は、登録自体は無視せず、既定値へ置き換える。
 
 並び順:
 
@@ -201,6 +204,10 @@ function immf_normalize_license_sections($raw_sections) {
             ? $raw_section['state']
             : '';
 
+        $detail_url = isset($raw_section['detail_url']) && is_string($raw_section['detail_url'])
+            ? esc_url_raw(trim($raw_section['detail_url']), ['http', 'https'])
+            : '';
+
         $metadata = isset($raw_section['metadata']) && is_array($raw_section['metadata'])
             ? $raw_section['metadata']
             : [];
@@ -211,6 +218,7 @@ function immf_normalize_license_sections($raw_sections) {
             'state'           => $state,
             'render_callback' => $raw_section['render_callback'],
             'description'     => $description,
+            'detail_url'      => $detail_url,
             'priority'        => $priority,
             'metadata'        => $metadata,
         ];
@@ -260,11 +268,20 @@ function immf_render_license_page() {
         <h1>
             <?php
             esc_html_e(
-                'License',
+                'Add-ons',
                 'im-mail-form'
             );
             ?>
         </h1>
+
+        <p>
+            <?php
+            esc_html_e(
+                'Manage the status and licenses of installed IM Mail Form add-ons.',
+                'im-mail-form'
+            );
+            ?>
+        </p>
 
         <div class="im-mail-form-license-page__content">
 
@@ -273,7 +290,7 @@ function immf_render_license_page() {
             <p>
                 <?php
                 esc_html_e(
-                    'No license information is available yet.',
+                    'No add-on information is available yet.',
                     'im-mail-form'
                 );
                 ?>
@@ -348,6 +365,14 @@ function immf_render_license_section($section) {
 
             ?>
         </div>
+
+        <?php if ($section['detail_url'] !== '') : ?>
+            <p class="im-mail-form-license-section__detail-link">
+                <a href="<?php echo esc_url($section['detail_url']); ?>">
+                    <?php esc_html_e('Learn More', 'im-mail-form'); ?>
+                </a>
+            </p>
+        <?php endif; ?>
 
     </div>
 

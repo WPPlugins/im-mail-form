@@ -2,7 +2,7 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: IM Mail Form 1.2.0\n"
+"Project-Id-Version: IM Mail Form 1.2.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/im-mail-form\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -91,21 +91,25 @@ msgstr ""
 msgid "Support"
 msgstr ""
 
-#: includes/admin-tabs.php:23
+#: includes/admin-tabs.php:67
 msgid "Form settings"
 msgstr ""
 
-#: includes/admin-tabs.php:35
+#: includes/admin-tabs.php:79
 msgid "Form Settings"
 msgstr ""
 
-#: includes/admin-tabs.php:46
+#: includes/admin-tabs.php:90
 msgid "Mail Settings"
 msgstr ""
 
-#: includes/admin-tabs.php:57
+#: includes/admin-tabs.php:101
 #: includes/template-settings.php:853
 msgid "Completion Screen"
+msgstr ""
+
+#: includes/admin-tabs.php:113
+msgid "Webhook"
 msgstr ""
 
 #: includes/captcha.php:171
@@ -133,14 +137,17 @@ msgstr ""
 msgid "Please complete the verification, then submit again."
 msgstr ""
 
-#: includes/captcha.php:808
-#: includes/captcha.php:812
-#: includes/captcha.php:1079
-#: includes/captcha.php:1580
+#: includes/captcha.php:1583
 msgid "CAPTCHA"
 msgstr ""
 
-#: includes/captcha.php:1049
+#: includes/captcha.php:809
+#: includes/captcha.php:813
+#: includes/captcha.php:1082
+msgid "CAPTCHA Settings"
+msgstr ""
+
+#: includes/captcha.php:1052
 #: includes/license-page.php:245
 msgid "You do not have permission to access this page."
 msgstr ""
@@ -273,14 +280,18 @@ msgid ""
 "Please wait for our response."
 msgstr ""
 
-#: includes/license-page.php:14
-#: includes/license-page.php:18
-#: includes/license-page.php:262
-msgid "License"
+#: includes/license-page.php:15
+#: includes/license-page.php:19
+#: includes/license-page.php:263
+msgid "Add-ons"
 msgstr ""
 
-#: includes/license-page.php:275
-msgid "No license information is available yet."
+#: includes/license-page.php:271
+msgid "Manage the status and licenses of installed IM Mail Form add-ons."
+msgstr ""
+
+#: includes/license-page.php:286
+msgid "No add-on information is available yet."
 msgstr ""
 
 #: includes/license-page.php:328
@@ -291,15 +302,19 @@ msgstr ""
 msgid "This license section could not be displayed."
 msgstr ""
 
+#: includes/license-page.php:372
+msgid "Learn More"
+msgstr ""
+
 #: includes/mail-logs-page.php:14
 #: includes/mail-logs-page.php:18
 #: includes/mail-logs-page.php:82
 #: includes/mail-logs-page.php:109
-msgid "Mail Logs"
+msgid "Email History"
 msgstr ""
 
 #: includes/mail-logs-page.php:94
-msgid "← Back to Mail Logs"
+msgid "← Back to Email History"
 msgstr ""
 
 #: includes/mail-logs-page.php:150
@@ -950,7 +965,8 @@ msgid "Leave this field blank to hide it."
 msgstr ""
 
 #: includes/post-type.php:13
-msgid "Mail Forms"
+#: includes/post-type.php:53
+msgid "Forms"
 msgstr ""
 
 #: includes/post-type.php:17
@@ -962,7 +978,7 @@ msgid "Add New"
 msgstr ""
 
 #: includes/post-type.php:29
-msgid "Add New Mail Form"
+msgid "Add New Form"
 msgstr ""
 
 #: includes/post-type.php:33
@@ -983,10 +999,6 @@ msgstr ""
 
 #: includes/post-type.php:49
 msgid "No mail forms found in Trash."
-msgstr ""
-
-#: includes/post-type.php:53
-msgid "All Mail Forms"
 msgstr ""
 
 #: includes/save.php:158
@@ -1369,11 +1381,11 @@ msgstr ""
 #: includes/template-settings.php:357
 #: includes/template-settings.php:361
 #: includes/template-settings.php:401
-msgid "Template Settings"
+msgid "Default Template"
 msgstr ""
 
 #: includes/template-settings.php:410
-msgid "Set the default values applied to newly created mail forms."
+msgid "Manage the default email, completion, and data settings applied to newly created mail forms."
 msgstr ""
 
 #: includes/template-settings.php:455

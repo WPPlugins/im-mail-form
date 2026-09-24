@@ -3154,10 +3154,18 @@
             ],
             mail: [
                 document.getElementById(
-                    'im_mail_form_reply_mail'
+                    'im_mail_form_admin_mail'
                 ),
                 document.getElementById(
-                    'im_mail_form_admin_mail'
+                    'immfrr_routing'
+                ),
+                document.getElementById(
+                    'im_mail_form_reply_mail'
+                ),
+            ],
+            webhook: [
+                document.getElementById(
+                    'immfwh_webhooks'
                 ),
             ],
             complete: [
@@ -3166,6 +3174,10 @@
                 ),
             ],
         };
+
+        if (!tabPanels.webhook[0]) {
+            delete tabPanels.webhook;
+        }
 
         const postId =
             document.getElementById('post_ID')?.value ||
@@ -3228,6 +3240,29 @@
             */
             if (activeTab === 'mail') {
                 syncReplyToFieldOptions();
+            }
+
+            const activePanels =
+                tabPanels[activeTab] || [];
+
+            const activePanelContainer =
+                activePanels.find(Boolean)?.parentElement;
+
+            if (activePanelContainer) {
+
+                activePanels.forEach((panel) => {
+
+                    if (
+                        panel &&
+                        panel.parentElement ===
+                            activePanelContainer
+                    ) {
+                        activePanelContainer.appendChild(
+                            panel
+                        );
+                    }
+
+                });
             }
 
             Object.entries(tabPanels)

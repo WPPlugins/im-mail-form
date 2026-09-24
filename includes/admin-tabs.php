@@ -5,6 +5,44 @@ if (!defined('ABSPATH')) {
 }
 
 /*----------------------------------------
+メールフォーム：登録済みメタボックス判定
+----------------------------------------*/
+function immf_admin_meta_box_is_registered(
+    $meta_box_id,
+    $context = 'normal'
+) {
+
+    global $wp_meta_boxes;
+
+    if (
+        empty(
+            $wp_meta_boxes['im_mail_form'][$context]
+        ) ||
+        !is_array(
+            $wp_meta_boxes['im_mail_form'][$context]
+        )
+    ) {
+        return false;
+    }
+
+    foreach (
+        $wp_meta_boxes['im_mail_form'][$context]
+        as $meta_boxes
+    ) {
+
+        if (
+            is_array($meta_boxes) &&
+            isset($meta_boxes[$meta_box_id]) &&
+            $meta_boxes[$meta_box_id] !== false
+        ) {
+            return true;
+        }
+    }
+
+    return false;
+}
+
+/*----------------------------------------
 メールフォーム：管理画面タブ表示
 ----------------------------------------*/
 function immf_render_admin_tabs($post) {
@@ -15,6 +53,11 @@ function immf_render_admin_tabs($post) {
     ) {
         return;
     }
+
+    $has_webhook_tab =
+        immf_admin_meta_box_is_registered(
+            'immfwh_webhooks'
+        );
 
     ?>
 
@@ -59,6 +102,19 @@ function immf_render_admin_tabs($post) {
                 'im-mail-form'
             ); ?>
         </button>
+
+        <?php if ($has_webhook_tab) : ?>
+            <button
+                type="button"
+                class="im-mail-form-tabs__button"
+                data-contact-form-tab="webhook"
+            >
+                <?php esc_html_e(
+                    'Webhook',
+                    'im-mail-form'
+                ); ?>
+            </button>
+        <?php endif; ?>
 
     </nav>
 

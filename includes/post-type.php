@@ -11,7 +11,7 @@ function immf_register_contact_form_post_type() {
 
     $labels = [
         'name'               => __(
-            'Mail Forms',
+            'Forms',
             'im-mail-form'
         ),
         'singular_name'      => __(
@@ -27,7 +27,7 @@ function immf_register_contact_form_post_type() {
             'im-mail-form'
         ),
         'add_new_item'       => __(
-            'Add New Mail Form',
+            'Add New Form',
             'im-mail-form'
         ),
         'edit_item'          => __(
@@ -51,7 +51,7 @@ function immf_register_contact_form_post_type() {
             'im-mail-form'
         ),
         'all_items'          => __(
-            'All Mail Forms',
+            'Forms',
             'im-mail-form'
         ),
 

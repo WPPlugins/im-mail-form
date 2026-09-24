@@ -355,16 +355,17 @@ function immf_add_template_settings_page() {
     add_submenu_page(
         'edit.php?post_type=im_mail_form',
         __(
-            'Template Settings',
+            'Default Template',
             'im-mail-form'
         ),
         __(
-            'Template Settings',
+            'Default Template',
             'im-mail-form'
         ),
         'manage_options',
         'im-mail-form-template-settings',
-        'immf_render_template_settings_page'
+        'immf_render_template_settings_page',
+        3
     );
 
 }
@@ -399,7 +400,7 @@ function immf_render_template_settings_page() {
         <h1>
             <?php
             esc_html_e(
-                'Template Settings',
+                'Default Template',
                 'im-mail-form'
             );
             ?>
@@ -408,7 +409,7 @@ function immf_render_template_settings_page() {
         <p>
             <?php
             esc_html_e(
-                'Set the default values applied to newly created mail forms.',
+                'Manage the default email, completion, and data settings applied to newly created mail forms.',
                 'im-mail-form'
             );
             ?>
