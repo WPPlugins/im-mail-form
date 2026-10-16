@@ -225,9 +225,9 @@ function immf_captcha_provider_available($provider) {
 /*----------------------------------------
 CAPTCHA：フォームごとの選択プロバイダーを取得
 
-不正・未対応の値は 'none' として扱う。鍵が削除されて利用不可に
-なった場合でも、保存済みの選択値そのものは変更しない
-（メタボックス側で警告表示・検証側で失敗させるため）。
+未設定・空値は 'none' として扱う。非空の不正・未対応値は
+'invalid' として扱い、検証側で失敗させる。鍵が削除されて利用不可に
+なった場合でも、保存済みの選択値そのものは変更しない。
 ----------------------------------------*/
 function immf_get_form_captcha_provider($post_id) {
 
@@ -239,6 +239,10 @@ function immf_get_form_captcha_provider($post_id) {
         )
     );
 
+    if ($provider === '') {
+        return 'none';
+    }
+
     if (
         !in_array(
             $provider,
@@ -246,7 +250,7 @@ function immf_get_form_captcha_provider($post_id) {
             true
         )
     ) {
-        return 'none';
+        return 'invalid';
     }
 
     return $provider;
@@ -320,9 +324,14 @@ function immf_captcha_response_hostname_matches($data) {
         return false;
     }
 
-    $response_hostname = isset($data['hostname'])
-        ? trim((string) $data['hostname'])
-        : '';
+    if (
+        !isset($data['hostname']) ||
+        !is_string($data['hostname'])
+    ) {
+        return false;
+    }
+
+    $response_hostname = trim($data['hostname']);
 
     if ($response_hostname === '') {
         return false;
@@ -349,9 +358,14 @@ function immf_captcha_response_action_matches(
         return false;
     }
 
-    $response_action = isset($data['action'])
-        ? trim((string) $data['action'])
-        : '';
+    if (
+        !isset($data['action']) ||
+        !is_string($data['action'])
+    ) {
+        return false;
+    }
+
+    $response_action = trim($data['action']);
 
     if ($response_action === '') {
         return false;
@@ -461,6 +475,23 @@ function immf_captcha_is_official_turnstile_test_sitekey($site_key) {
 
 
 /*----------------------------------------
+CAPTCHA：Turnstile公式テストキーを利用できる環境か確認
+
+WordPress標準の環境種別がlocalまたはdevelopmentの場合だけ許可する。
+未設定時のproduction、staging、未知の値はすべて拒否する。
+----------------------------------------*/
+function immf_captcha_turnstile_test_keys_allowed() {
+
+    return in_array(
+        wp_get_environment_type(),
+        ['local', 'development'],
+        true
+    );
+
+}
+
+
+/*----------------------------------------
 CAPTCHA：Google公式のreCAPTCHA v2テスト用サイトキーか確認
 
 Googleが公開しているreCAPTCHA v2テスト用サイトキーのみを、
@@ -516,7 +547,10 @@ function immf_verify_turnstile_token(
         return false;
     }
 
-    if (empty($data['success'])) {
+    if (
+        !array_key_exists('success', $data) ||
+        $data['success'] !== true
+    ) {
         return false;
     }
 
@@ -525,7 +559,7 @@ function immf_verify_turnstile_token(
             $options['turnstile_site']
         )
     ) {
-        return true;
+        return immf_captcha_turnstile_test_keys_allowed();
     }
 
     if (!immf_captcha_response_hostname_matches($data)) {
@@ -587,7 +621,10 @@ function immf_verify_recaptcha_v2_token(
         return false;
     }
 
-    if (empty($data['success'])) {
+    if (
+        !array_key_exists('success', $data) ||
+        $data['success'] !== true
+    ) {
         return false;
     }
 
@@ -596,9 +633,14 @@ function immf_verify_recaptcha_v2_token(
             $options['recaptcha_v2_site']
         )
     ) {
-        $response_hostname = isset($data['hostname'])
-            ? trim((string) $data['hostname'])
-            : '';
+        if (
+            !isset($data['hostname']) ||
+            !is_string($data['hostname'])
+        ) {
+            return false;
+        }
+
+        $response_hostname = trim($data['hostname']);
 
         return strtolower($response_hostname)
             === 'testkey.google.com';
@@ -646,7 +688,10 @@ function immf_verify_recaptcha_v3_token(
         return false;
     }
 
-    if (empty($data['success'])) {
+    if (
+        !array_key_exists('success', $data) ||
+        $data['success'] !== true
+    ) {
         return false;
     }
 
@@ -904,7 +949,7 @@ function immf_save_captcha_settings() {
     /*----------------------------------------
     Turnstile
     ----------------------------------------*/
-    $options['turnstile_site'] = sanitize_text_field(
+    $turnstile_site_input = sanitize_text_field(
         wp_unslash(
             $_POST['immf_turnstile_site'] ?? ''
         )
@@ -918,16 +963,36 @@ function immf_save_captcha_settings() {
         )
     );
 
-    if ($turnstile_secret_input !== '') {
+    $turnstile_test_key_rejected =
+        immf_captcha_is_official_turnstile_test_sitekey(
+            $turnstile_site_input
+        ) &&
+        !immf_captcha_turnstile_test_keys_allowed();
 
-        $options['turnstile_secret'] =
-            $turnstile_secret_input;
+    if ($turnstile_test_key_rejected) {
 
-    } elseif (
-        !empty($_POST['immf_turnstile_secret_delete'])
-    ) {
+        set_transient(
+            'immf_captcha_turnstile_test_key_rejected_'
+                . get_current_user_id(),
+            true,
+            30
+        );
 
-        $options['turnstile_secret'] = '';
+    } else {
+
+        $options['turnstile_site'] = $turnstile_site_input;
+
+        if ($turnstile_secret_input !== '') {
+
+            $options['turnstile_secret'] =
+                $turnstile_secret_input;
+
+        } elseif (
+            !empty($_POST['immf_turnstile_secret_delete'])
+        ) {
+
+            $options['turnstile_secret'] = '';
+        }
     }
 
     $options['turnstile_theme'] =
@@ -1069,6 +1134,25 @@ function immf_render_captcha_settings_page() {
         );
     }
 
+    $turnstile_test_key_rejected = get_transient(
+        'immf_captcha_turnstile_test_key_rejected_'
+            . get_current_user_id()
+    );
+
+    if ($turnstile_test_key_rejected) {
+
+        delete_transient(
+            'immf_captcha_turnstile_test_key_rejected_'
+                . get_current_user_id()
+        );
+    }
+
+    $turnstile_test_key_not_allowed =
+        immf_captcha_is_official_turnstile_test_sitekey(
+            $options['turnstile_site']
+        ) &&
+        !immf_captcha_turnstile_test_keys_allowed();
+
     ?>
 
     <div class="wrap">
@@ -1100,6 +1184,24 @@ function immf_render_captcha_settings_page() {
                     <?php
                     esc_html_e(
                         'CAPTCHA settings saved.',
+                        'im-mail-form'
+                    );
+                    ?>
+                </p>
+            </div>
+
+        <?php endif; ?>
+
+        <?php if (
+            $turnstile_test_key_rejected ||
+            $turnstile_test_key_not_allowed
+        ) : ?>
+
+            <div class="notice notice-error">
+                <p>
+                    <?php
+                    esc_html_e(
+                        'Cloudflare Turnstile test keys can only be used in local or development environments. Use production keys for this environment.',
                         'im-mail-form'
                     );
                     ?>
@@ -1628,6 +1730,19 @@ function immf_captcha_meta_box_callback($post) {
         );
         ?>
     </p>
+
+    <?php if ($provider === 'invalid') : ?>
+
+        <p class="im-mail-form-admin__required im-mail-form-captcha__warning">
+            <?php
+            esc_html_e(
+                'The saved CAPTCHA provider is invalid. Submissions are blocked until you select a valid provider.',
+                'im-mail-form'
+            );
+            ?>
+        </p>
+
+    <?php endif; ?>
 
     <?php foreach ($provider_labels as $provider_key => $provider_label) :
 

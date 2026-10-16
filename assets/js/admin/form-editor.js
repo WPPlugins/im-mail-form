@@ -2852,57 +2852,6 @@
     }
 
     /*----------------------------------------
-    入力エラーがある項目を自動で開く
-    ----------------------------------------*/
-    builder.addEventListener(
-        'invalid',
-        (event) => {
-
-            const invalidField = event.target;
-
-            const fieldItem = invalidField.closest(
-                '[data-field-item]'
-            );
-
-            if (!fieldItem) {
-                return;
-            }
-
-            const fieldBody = fieldItem.querySelector(
-                '[data-field-body]'
-            );
-
-            const toggleButton = fieldItem.querySelector(
-                '[data-toggle-field]'
-            );
-
-            if (!fieldBody || !toggleButton) {
-                return;
-            }
-
-            // アコーディオンを開く
-            fieldBody.hidden = false;
-
-            toggleButton.setAttribute(
-                'aria-expanded',
-                'true'
-            );
-
-            toggleButton.setAttribute(
-                'aria-label',
-                strings.closeFieldSettings
-            );
-
-            toggleButton.setAttribute(
-                'title',
-                strings.closeFieldSettings
-            );
-
-        },
-        true
-    );
-
-    /*----------------------------------------
     フォーム種類に応じた設定欄の表示切り替え
     ----------------------------------------*/
     function updateFieldSettingsVisibility(fieldItem) {
@@ -3307,59 +3256,6 @@
 
             });
 
-        }
-
-        let invalidTabActivated = false;
-
-        const postForm = document.getElementById('post');
-
-        if (postForm) {
-
-            postForm.addEventListener(
-                'invalid',
-                (event) => {
-
-                    if (invalidTabActivated) {
-                        return;
-                    }
-
-                    const invalidTab =
-                        Object.entries(tabPanels)
-                            .find(
-                                ([tabName, panels]) =>
-                                    panels.some(
-                                        (panel) =>
-                                            panel &&
-                                            panel.contains(
-                                                event.target
-                                            )
-                                    )
-                            );
-
-                    if (!invalidTab) {
-                        return;
-                    }
-
-                    invalidTabActivated = true;
-
-                    activateAdminTab(
-                        invalidTab[0]
-                    );
-
-                    saveActiveAdminTab(
-                        invalidTab[0]
-                    );
-
-                    window.setTimeout(
-                        () => {
-                            invalidTabActivated = false;
-                        },
-                        0
-                    );
-
-                },
-                true
-            );
         }
 
         adminTabs.addEventListener(

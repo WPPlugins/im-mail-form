@@ -2,7 +2,7 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: IM Mail Form 1.2.1\n"
+"Project-Id-Version: IM Mail Form 1.2.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/im-mail-form\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1485,6 +1485,14 @@ msgstr ""
 
 #: assets/js/admin/form-editor.js:309
 msgid "e.g. 1234567890 (without hyphens)"
+msgstr ""
+
+#: includes/captcha.php
+msgid "Cloudflare Turnstile test keys can only be used in local or development environments. Use production keys for this environment."
+msgstr ""
+
+#: includes/captcha.php
+msgid "The saved CAPTCHA provider is invalid. Submissions are blocked until you select a valid provider."
 msgstr ""
 
 #: assets/js/admin/form-editor.js:345

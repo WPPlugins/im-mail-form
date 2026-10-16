@@ -2,7 +2,7 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: IM Mail Form 1.2.1\n"
+"Project-Id-Version: IM Mail Form 1.2.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/im-mail-form\n"
 "POT-Creation-Date: 2026-09-15T06:57:41+00:00\n"
 "PO-Revision-Date: 2026-09-15 15:52+0900\n"
@@ -1450,3 +1450,11 @@ msgstr "添付ファイル"
 
 #~ msgid "Add Form Fields"
 #~ msgstr "フォーム項目を追加"
+
+#: includes/captcha.php
+msgid "Cloudflare Turnstile test keys can only be used in local or development environments. Use production keys for this environment."
+msgstr "Cloudflare Turnstileのテストキーは、ローカル環境または開発環境でのみ使用できます。この環境では本番用キーを使用してください。"
+
+#: includes/captcha.php
+msgid "The saved CAPTCHA provider is invalid. Submissions are blocked until you select a valid provider."
+msgstr "保存されているCAPTCHAプロバイダーが無効です。有効なプロバイダーを選択するまで送信はブロックされます。"

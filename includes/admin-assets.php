@@ -25,6 +25,10 @@ function immf_enqueue_contact_form_admin_assets($hook) {
         $hook ===
         'im_mail_form_page_im-mail-form-license';
 
+    $is_recipients =
+        $hook ===
+        'im_mail_form_page_immfrr-recipients';
+
     $is_mail_form_list = $hook === 'edit.php';
 
     if (
@@ -32,6 +36,7 @@ function immf_enqueue_contact_form_admin_assets($hook) {
         !$is_template_settings &&
         !$is_mail_logs &&
         !$is_license &&
+        !$is_recipients &&
         !$is_mail_form_list
     ) {
         return;
@@ -45,7 +50,8 @@ function immf_enqueue_contact_form_admin_assets($hook) {
         !$screen ||
         (
             $screen->post_type !== 'im_mail_form' &&
-            !$is_license
+            !$is_license &&
+            !$is_recipients
         )
     ) {
         return;
@@ -62,7 +68,7 @@ function immf_enqueue_contact_form_admin_assets($hook) {
         'im-mail-form-admin',
         IMMF_URL
             . 'assets/css/admin/form-editor.css',
-        [],
+        ['dashicons'],
         file_exists($style_path)
             ? filemtime($style_path)
             : IMMF_VERSION
@@ -95,7 +101,8 @@ function immf_enqueue_contact_form_admin_assets($hook) {
     if (
         $is_template_settings ||
         $is_mail_logs ||
-        $is_license
+        $is_license ||
+        $is_recipients
     ) {
         return;
     }

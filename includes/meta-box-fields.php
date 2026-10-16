@@ -161,7 +161,7 @@ function immf_fields_meta_box_callback($post) {
         data-required-label="<?php echo esc_attr($required_label); ?>"
     >
 
-        <h3 class="im-mail-form-admin__group-title">
+        <h3 class="im-mail-form-admin__group-title im-mail-form-admin__group-title--presets">
             <?php esc_html_e(
                 'Frequently Used Fields',
                 'im-mail-form'
@@ -174,6 +174,7 @@ function immf_fields_meta_box_callback($post) {
                 class="button button-primary"
                 data-add-preset="name"
             >
+                <span class="dashicons dashicons-admin-users im-mail-form-admin__add-field-icon" aria-hidden="true"></span>
                 <?php esc_html_e(
                     'Name',
                     'im-mail-form'
@@ -185,6 +186,12 @@ function immf_fields_meta_box_callback($post) {
                 class="button button-primary"
                 data-add-preset="gender"
             >
+                <span class="im-mail-form-admin__add-field-icon im-mail-form-admin__add-field-icon--gender" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+                        <circle cx="10" cy="9" r="4"></circle>
+                        <path d="M13 6l5-5m-3 0h3v3M10 13v8m-3-3h6"></path>
+                    </svg>
+                </span>
                 <?php esc_html_e(
                     'Gender',
                     'im-mail-form'
@@ -196,6 +203,7 @@ function immf_fields_meta_box_callback($post) {
                 class="button button-primary"
                 data-add-preset="email"
             >
+                <span class="dashicons dashicons-email im-mail-form-admin__add-field-icon" aria-hidden="true"></span>
                 <?php esc_html_e(
                     'Email Address',
                     'im-mail-form'
@@ -207,6 +215,7 @@ function immf_fields_meta_box_callback($post) {
                 class="button button-primary"
                 data-add-preset="postalCode"
             >
+                <span class="dashicons dashicons-location im-mail-form-admin__add-field-icon" aria-hidden="true"></span>
                 <?php esc_html_e(
                     'Postal Code',
                     'im-mail-form'
@@ -218,6 +227,7 @@ function immf_fields_meta_box_callback($post) {
                 class="button button-primary"
                 data-add-preset="address"
             >
+                <span class="dashicons dashicons-admin-home im-mail-form-admin__add-field-icon" aria-hidden="true"></span>
                 <?php esc_html_e(
                     'Address',
                     'im-mail-form'
@@ -229,6 +239,7 @@ function immf_fields_meta_box_callback($post) {
                 class="button button-primary"
                 data-add-preset="tel"
             >
+                <span class="dashicons dashicons-phone im-mail-form-admin__add-field-icon" aria-hidden="true"></span>
                 <?php esc_html_e(
                     'Phone Number',
                     'im-mail-form'
@@ -240,6 +251,7 @@ function immf_fields_meta_box_callback($post) {
                 class="button button-primary"
                 data-add-preset="date"
             >
+                <span class="dashicons dashicons-calendar-alt im-mail-form-admin__add-field-icon" aria-hidden="true"></span>
                 <?php esc_html_e(
                     'Preferred Date',
                     'im-mail-form'
@@ -251,6 +263,7 @@ function immf_fields_meta_box_callback($post) {
                 class="button button-primary"
                 data-add-preset="message"
             >
+                <span class="im-mail-form-admin__add-field-icon im-mail-form-admin__add-field-icon--textarea" aria-hidden="true"></span>
                 <?php esc_html_e(
                     'Message',
                     'im-mail-form'
@@ -258,7 +271,7 @@ function immf_fields_meta_box_callback($post) {
             </button>
         </div>
 
-        <h3 class="im-mail-form-admin__group-title">
+        <h3 class="im-mail-form-admin__group-title im-mail-form-admin__group-title--types">
             <?php esc_html_e(
                 'Input Types',
                 'im-mail-form'
@@ -271,6 +284,7 @@ function immf_fields_meta_box_callback($post) {
                 class="button button-secondary"
                 data-add-custom-field
             >
+                <span class="im-mail-form-admin__add-field-icon im-mail-form-admin__add-field-icon--text" aria-hidden="true">T</span>
                 <?php esc_html_e(
                     'Text',
                     'im-mail-form'
@@ -282,6 +296,7 @@ function immf_fields_meta_box_callback($post) {
                 class="button button-secondary"
                 data-add-custom-field="textarea"
             >
+                <span class="im-mail-form-admin__add-field-icon im-mail-form-admin__add-field-icon--textarea" aria-hidden="true"></span>
                 <?php esc_html_e(
                     'Textarea',
                     'im-mail-form'
@@ -293,6 +308,7 @@ function immf_fields_meta_box_callback($post) {
                 class="button button-secondary"
                 data-add-custom-field="select"
             >
+                <span class="im-mail-form-admin__add-field-icon im-mail-form-admin__add-field-icon--select" aria-hidden="true"></span>
                 <?php esc_html_e(
                     'Select Box',
                     'im-mail-form'
@@ -304,6 +320,7 @@ function immf_fields_meta_box_callback($post) {
                 class="button button-secondary"
                 data-add-custom-field="checkbox"
             >
+                <span class="im-mail-form-admin__add-field-icon im-mail-form-admin__add-field-icon--checkbox" aria-hidden="true"></span>
                 <?php esc_html_e(
                     'Checkbox',
                     'im-mail-form'
@@ -315,6 +332,7 @@ function immf_fields_meta_box_callback($post) {
                 class="button button-secondary"
                 data-add-custom-field="radio"
             >
+                <span class="im-mail-form-admin__add-field-icon im-mail-form-admin__add-field-icon--radio" aria-hidden="true"></span>
                 <?php esc_html_e(
                     'Radio Button',
                     'im-mail-form'
@@ -326,6 +344,7 @@ function immf_fields_meta_box_callback($post) {
                 class="button button-secondary"
                 data-add-custom-field="date"
             >
+                <span class="dashicons dashicons-calendar-alt im-mail-form-admin__add-field-icon" aria-hidden="true"></span>
                 <?php esc_html_e(
                     'Date',
                     'im-mail-form'
@@ -337,6 +356,7 @@ function immf_fields_meta_box_callback($post) {
                 class="button button-secondary"
                 data-add-custom-field="file"
             >
+                <span class="dashicons dashicons-upload im-mail-form-admin__add-field-icon" aria-hidden="true"></span>
                 <?php esc_html_e(
                     'File Upload',
                     'im-mail-form'
@@ -348,6 +368,7 @@ function immf_fields_meta_box_callback($post) {
                 class="button button-secondary"
                 data-add-custom-field="hidden"
             >
+                <span class="dashicons dashicons-hidden im-mail-form-admin__add-field-icon" aria-hidden="true"></span>
                 <?php esc_html_e(
                     'Hidden Field',
                     'im-mail-form'
@@ -359,6 +380,7 @@ function immf_fields_meta_box_callback($post) {
                 class="button button-secondary"
                 data-add-custom-field="html"
             >
+                <span class="dashicons dashicons-editor-code im-mail-form-admin__add-field-icon" aria-hidden="true"></span>
                 <?php esc_html_e(
                     'HTML',
                     'im-mail-form'

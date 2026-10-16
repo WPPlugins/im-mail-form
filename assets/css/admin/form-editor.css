@@ -371,41 +371,230 @@ body:not(.im-mail-form-tabs-ready) #im_mail_form_complete {
 .im-mail-form-admin__types {
   display: -ms-grid;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-  gap: 8px;
-  margin-bottom: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px;
+  padding: 6px 14px 14px;
+  border-radius: 0 0 6px 6px;
+}
+
+.im-mail-form-admin__presets {
+  margin-bottom: 16px;
+  background-color: #fff7ef;
 }
 
 .im-mail-form-admin__types {
-  border-bottom: solid 1px #e1e1e1;
-  padding-bottom: 2rem;
   margin-bottom: 2rem;
+  background-color: #f3f8fc;
 }
 
 /* フォーム項目 */
 .im-mail-form-admin__presets .button-primary,
 .im-mail-form-admin__types .button-secondary {
-  color: #5c5c5c !important;
+  display: -webkit-inline-box;
+  display: -ms-inline-flexbox;
+  display: inline-flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-pack: start;
+      -ms-flex-pack: start;
+          justify-content: flex-start;
+  min-height: 40px;
+  height: auto;
+  padding: 7px 14px;
+  color: #26334d !important;
   background-color: #ffffff !important;
-  border: solid 1px #cccccc !important;
-  border-radius: 6px !important;
+  border: solid 1px #cfd7e3 !important;
+  border-radius: 4px !important;
+  -webkit-box-shadow: none !important;
+          box-shadow: none !important;
+  font-weight: 400;
+  line-height: 1.35;
+  text-align: left;
+  -webkit-transition: border-color 120ms ease, background-color 120ms ease, -webkit-box-shadow 120ms ease;
+  transition: border-color 120ms ease, background-color 120ms ease, -webkit-box-shadow 120ms ease;
+  transition: border-color 120ms ease, background-color 120ms ease, box-shadow 120ms ease;
+  transition: border-color 120ms ease, background-color 120ms ease, box-shadow 120ms ease, -webkit-box-shadow 120ms ease;
 }
 
-.im-mail-form-admin__presets .button-primary:hover,
+.im-mail-form-admin__presets .button-primary:hover {
+  background-color: #fffaf6 !important;
+  border-color: #e98b3a !important;
+}
+
 .im-mail-form-admin__types .button-secondary:hover {
-  background-color: #fcffe4 !important;
-  border: solid 1px #ffd900 !important;
+  background-color: #f7faff !important;
+  border-color: #7890ad !important;
+}
+
+.im-mail-form-admin__presets .button-primary:focus-visible,
+.im-mail-form-admin__types .button-secondary:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.im-mail-form-admin__add-field-icon {
+  display: -webkit-inline-box;
+  display: -ms-inline-flexbox;
+  display: inline-flex;
+  -webkit-box-flex: 0;
+      -ms-flex: 0 0 22px;
+          flex: 0 0 22px;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  width: 22px;
+  height: 22px;
+  margin-right: 10px;
+  font-size: 21px;
+  line-height: 1;
+}
+
+.im-mail-form-admin__presets .im-mail-form-admin__add-field-icon {
+  color: #f47721;
+}
+
+.im-mail-form-admin__types .im-mail-form-admin__add-field-icon {
+  color: #627994;
+}
+
+.im-mail-form-admin__add-field-icon--gender svg {
+  width: 22px;
+  height: 22px;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.9;
+}
+
+.im-mail-form-admin__add-field-icon--text {
+  font-family: Georgia, serif;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.im-mail-form-admin__add-field-icon--textarea,
+.im-mail-form-admin__add-field-icon--select {
+  position: relative;
+  -webkit-box-sizing: border-box;
+          box-sizing: border-box;
+  border: 2px solid currentColor;
+  border-radius: 2px;
+}
+
+.im-mail-form-admin__add-field-icon--textarea {
+  width: 19px;
+  height: 20px;
+}
+
+.im-mail-form-admin__add-field-icon--select {
+  width: 22px;
+  height: 16px;
+}
+
+.im-mail-form-admin__add-field-icon--textarea::before,
+.im-mail-form-admin__add-field-icon--textarea::after {
+  position: absolute;
+  left: 3px;
+  width: 9px;
+  height: 2px;
+  background: currentColor;
+  content: "";
+}
+
+.im-mail-form-admin__add-field-icon--textarea::before {
+  top: 4px;
+  -webkit-box-shadow: 0 4px 0 currentColor;
+          box-shadow: 0 4px 0 currentColor;
+}
+
+.im-mail-form-admin__add-field-icon--textarea::after {
+  bottom: 3px;
+  width: 6px;
+}
+
+.im-mail-form-admin__add-field-icon--select::after {
+  position: absolute;
+  top: 4px;
+  right: 3px;
+  width: 0;
+  height: 0;
+  border-top: 5px solid currentColor;
+  border-right: 4px solid transparent;
+  border-left: 4px solid transparent;
+  content: "";
+}
+
+.im-mail-form-admin__add-field-icon--checkbox,
+.im-mail-form-admin__add-field-icon--radio {
+  position: relative;
+  -webkit-box-flex: 0;
+      -ms-flex: 0 0 20px;
+          flex: 0 0 20px;
+  -webkit-box-sizing: border-box;
+          box-sizing: border-box;
+  width: 20px;
+  height: 20px;
+  border: 2px solid currentColor;
+}
+
+.im-mail-form-admin__add-field-icon--checkbox {
+  border-radius: 2px;
+}
+
+.im-mail-form-admin__add-field-icon--checkbox::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 5px;
+  height: 9px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  content: "";
+  -webkit-transform: translate(-50%, -58%) rotate(45deg);
+          transform: translate(-50%, -58%) rotate(45deg);
+}
+
+.im-mail-form-admin__add-field-icon--radio {
+  border-radius: 50%;
+}
+
+.im-mail-form-admin__add-field-icon--radio::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  content: "";
+  -webkit-transform: translate(-50%, -50%);
+          transform: translate(-50%, -50%);
 }
 
 /* フォーム項目：グループ見出し */
 .im-mail-form-admin__group-title {
-  font-size: 13px;
-  font-weight: normal;
+  font-size: 14px;
+  font-weight: 600;
   line-height: 1.4;
-  margin: 0 0 0.7rem 0;
-  padding: 0.5rem 0 0.5rem 1rem;
-  border-left: solid 4px #cccccc;
-  background-color: #f6f6f6;
+  margin: 0;
+  padding: 12px 14px 5px;
+  border: 0;
+  border-radius: 6px 6px 0 0;
+  color: #26334d;
+}
+
+.im-mail-form-admin__group-title--presets {
+  background-color: #fff7ef;
+}
+
+.im-mail-form-admin__group-title--types {
+  background-color: #f3f8fc;
 }
 
 /* フォーム項目：公開フォームと同じ共有グリッド */
@@ -1123,6 +1312,12 @@ WordPress管理画面CSSのappearanceリセットを解除
   -moz-appearance: auto;
        appearance: auto;
   -webkit-appearance: checkbox;
+}
+
+/* CAPTCHA警告：wrap・margin調整 */
+.im-mail-form-captcha__warning {
+  margin-left: 0;
+  white-space: normal;
 }
 
 /*-------------------------------------------------------------------------------

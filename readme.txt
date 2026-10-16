@@ -3,7 +3,7 @@ Tags: contact form, form builder, forms, custom form, spam protection
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 1.2.1
+Stable tag: 1.2.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -159,6 +159,15 @@ IM Mail Form uses English as its default language and also includes Japanese tra
 12. Default admin email template.
 
 == Changelog ==
+
+= 1.2.2 =
+
+* Restricted Cloudflare Turnstile test keys to local and development environments.
+* Improved CAPTCHA verification to reject unsupported providers and malformed Siteverify responses.
+* Improved form builder field controls, grouping, icons, and keyboard focus styles.
+* Improved shared administration styling on add-on recipient-related screens.
+* Fixed the layout of CAPTCHA warnings in the administration screen.
+* Removed inactive native validation event handlers from the form editor.
 
 = 1.2.1 =
 
