@@ -2,14 +2,14 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: IM Mail Form 1.2.2\n"
+"Project-Id-Version: IM Mail Form 1.2.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/im-mail-form\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-09-15T06:57:41+00:00\n"
+"POT-Creation-Date: 2026-10-17T03:35:49+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: im-mail-form\n"
@@ -31,13 +31,13 @@ msgstr ""
 msgid "KAZUTAKA WADA"
 msgstr ""
 
-#: includes/admin-assets.php:172
+#: includes/admin-assets.php:179
 #: includes/post-type.php:58
 #: includes/post-type.php:62
 msgid "Save"
 msgstr ""
 
-#: includes/admin-assets.php:264
+#: includes/admin-assets.php:271
 msgid "There are errors in the settings."
 msgstr ""
 
@@ -91,153 +91,160 @@ msgstr ""
 msgid "Support"
 msgstr ""
 
-#: includes/admin-tabs.php:67
+#: includes/admin-tabs.php:66
 msgid "Form settings"
 msgstr ""
 
-#: includes/admin-tabs.php:79
+#: includes/admin-tabs.php:78
 msgid "Form Settings"
 msgstr ""
 
-#: includes/admin-tabs.php:90
+#: includes/admin-tabs.php:89
 msgid "Mail Settings"
 msgstr ""
 
-#: includes/admin-tabs.php:101
-#: includes/template-settings.php:853
+#: includes/admin-tabs.php:100
+#: includes/template-settings.php:854
 msgid "Completion Screen"
 msgstr ""
 
-#: includes/admin-tabs.php:113
+#: includes/admin-tabs.php:112
 msgid "Webhook"
 msgstr ""
 
 #: includes/captcha.php:171
-#: includes/meta-box-fields.php:509
-#: assets/js/admin/form-editor.js:1441
+#: includes/meta-box-fields.php:531
 msgid "None"
 msgstr ""
 
 #: includes/captcha.php:175
-#: includes/captcha.php:1126
+#: includes/captcha.php:1229
 msgid "Cloudflare Turnstile"
 msgstr ""
 
 #: includes/captcha.php:179
-#: includes/captcha.php:1272
+#: includes/captcha.php:1375
 msgid "Google reCAPTCHA v2"
 msgstr ""
 
 #: includes/captcha.php:183
-#: includes/captcha.php:1418
+#: includes/captcha.php:1521
 msgid "Google reCAPTCHA v3"
 msgstr ""
 
-#: includes/captcha.php:300
+#: includes/captcha.php:304
 msgid "Please complete the verification, then submit again."
 msgstr ""
 
-#: includes/captcha.php:1583
-msgid "CAPTCHA"
-msgstr ""
-
-#: includes/captcha.php:809
-#: includes/captcha.php:813
-#: includes/captcha.php:1082
+#: includes/captcha.php:853
+#: includes/captcha.php:857
+#: includes/captcha.php:1164
 msgid "CAPTCHA Settings"
 msgstr ""
 
-#: includes/captcha.php:1052
-#: includes/license-page.php:245
+#: includes/captcha.php:1115
+#: includes/license-page.php:394
 msgid "You do not have permission to access this page."
 msgstr ""
 
-#: includes/captcha.php:1088
+#: includes/captcha.php:1173
 msgid "Configure the site-wide keys for each CAPTCHA provider. Each form can then choose which provider to use in its General Settings."
 msgstr ""
 
-#: includes/captcha.php:1100
+#: includes/captcha.php:1185
 msgid "CAPTCHA settings saved."
 msgstr ""
 
-#: includes/captcha.php:1140
-#: includes/captcha.php:1286
-#: includes/captcha.php:1432
-msgid "Site Key"
-msgstr ""
-
-#: includes/captcha.php:1164
-#: includes/captcha.php:1310
-#: includes/captcha.php:1456
-msgid "Secret Key"
-msgstr ""
-
-#: includes/captcha.php:1181
-#: includes/captcha.php:1327
-#: includes/captcha.php:1473
-msgid "Leave blank to keep the saved secret"
-msgstr ""
-
-#: includes/captcha.php:1185
-#: includes/captcha.php:1331
-#: includes/captcha.php:1477
-msgid "Not set"
-msgstr ""
-
-#: includes/captcha.php:1195
-#: includes/captcha.php:1341
-#: includes/captcha.php:1487
-msgid "A secret key is currently saved."
-msgstr ""
-
-#: includes/captcha.php:1207
-#: includes/captcha.php:1353
-#: includes/captcha.php:1499
-msgid "Delete the saved secret key"
-msgstr ""
-
-#: includes/captcha.php:1215
-#: includes/captcha.php:1361
-#: includes/captcha.php:1507
-msgid "No secret key is saved yet."
-msgstr ""
-
-#: includes/captcha.php:1229
-#: includes/captcha.php:1375
-msgid "Widget Theme"
+#: includes/captcha.php:1203
+msgid "Cloudflare Turnstile test keys can only be used in local or development environments. Use production keys for this environment."
 msgstr ""
 
 #: includes/captcha.php:1243
 #: includes/captcha.php:1389
+#: includes/captcha.php:1535
+msgid "Site Key"
+msgstr ""
+
+#: includes/captcha.php:1267
+#: includes/captcha.php:1413
+#: includes/captcha.php:1559
+msgid "Secret Key"
+msgstr ""
+
+#: includes/captcha.php:1284
+#: includes/captcha.php:1430
+#: includes/captcha.php:1576
+msgid "Leave blank to keep the saved secret"
+msgstr ""
+
+#: includes/captcha.php:1288
+#: includes/captcha.php:1434
+#: includes/captcha.php:1580
+msgid "Not set"
+msgstr ""
+
+#: includes/captcha.php:1298
+#: includes/captcha.php:1444
+#: includes/captcha.php:1590
+msgid "A secret key is currently saved."
+msgstr ""
+
+#: includes/captcha.php:1310
+#: includes/captcha.php:1456
+#: includes/captcha.php:1602
+msgid "Delete the saved secret key"
+msgstr ""
+
+#: includes/captcha.php:1318
+#: includes/captcha.php:1464
+#: includes/captcha.php:1610
+msgid "No secret key is saved yet."
+msgstr ""
+
+#: includes/captcha.php:1332
+#: includes/captcha.php:1478
+msgid "Widget Theme"
+msgstr ""
+
+#: includes/captcha.php:1346
+#: includes/captcha.php:1492
 msgid "Light"
 msgstr ""
 
-#: includes/captcha.php:1247
-#: includes/captcha.php:1393
+#: includes/captcha.php:1350
+#: includes/captcha.php:1496
 msgid "Dark"
 msgstr ""
 
-#: includes/captcha.php:1521
+#: includes/captcha.php:1624
 msgid "Score Threshold"
 msgstr ""
 
-#: includes/captcha.php:1544
+#: includes/captcha.php:1647
 msgid "Submissions scoring below this value (0.0–1.0) are rejected. Default: 0.5."
 msgstr ""
 
-#: includes/captcha.php:1558
+#: includes/captcha.php:1661
 msgid "Save CAPTCHA Settings"
 msgstr ""
 
-#: includes/captcha.php:1624
+#: includes/captcha.php:1683
+msgid "CAPTCHA"
+msgstr ""
+
+#: includes/captcha.php:1727
 msgid "Choose a spam protection provider for this form."
 msgstr ""
 
-#: includes/captcha.php:1663
+#: includes/captcha.php:1738
+msgid "The saved CAPTCHA provider is invalid. Submissions are blocked until you select a valid provider."
+msgstr ""
+
+#: includes/captcha.php:1779
 msgid "Not configured. This provider will block submissions until keys are added."
 msgstr ""
 
-#: includes/captcha.php:1681
+#: includes/captcha.php:1797
 msgid "Manage CAPTCHA keys"
 msgstr ""
 
@@ -280,146 +287,190 @@ msgid ""
 "Please wait for our response."
 msgstr ""
 
-#: includes/license-page.php:15
-#: includes/license-page.php:19
-#: includes/license-page.php:263
+#: includes/license-page.php:14
+#: includes/license-page.php:18
+#: includes/license-page.php:411
 msgid "Add-ons"
 msgstr ""
 
-#: includes/license-page.php:271
-msgid "Manage the status and licenses of installed IM Mail Form add-ons."
+#: includes/license-page.php:128
+msgid "IM Mail Form Conditional Logic"
 msgstr ""
 
-#: includes/license-page.php:286
-msgid "No add-on information is available yet."
+#: includes/license-page.php:129
+msgid "Show or hide fields based on form input, so visitors see only the fields relevant to their answers."
 msgstr ""
 
-#: includes/license-page.php:328
+#: includes/license-page.php:136
+msgid "IM Mail Form Recipient Routing"
+msgstr ""
+
+#: includes/license-page.php:137
+msgid "Automatically route notification emails based on form input, sending inquiries to different staff members or departments according to the submitted answers."
+msgstr ""
+
+#: includes/license-page.php:144
+msgid "IM Mail Form Webhook"
+msgstr ""
+
+#: includes/license-page.php:145
+msgid "Send form submission data to external services via webhooks, enabling integrations with external systems and web services whenever a form is submitted."
+msgstr ""
+
+#: includes/license-page.php:420
+msgid "Discover IM Mail Form add-ons and manage installed add-on licenses."
+msgstr ""
+
+#: includes/license-page.php:471
 msgid "Status"
 msgstr ""
 
-#: includes/license-page.php:339
+#: includes/license-page.php:482
 msgid "This license section could not be displayed."
 msgstr ""
 
-#: includes/license-page.php:372
+#: includes/license-page.php:503
+msgid "View Add-on"
+msgstr ""
+
+#: includes/license-page.php:505
 msgid "Learn More"
+msgstr ""
+
+#: includes/license-page.php:531
+msgid "Not installed"
+msgstr ""
+
+#: includes/license-page.php:534
+msgid "Get this add-on to extend IM Mail Form."
+msgstr ""
+
+#: includes/license-page.php:542
+msgid "Get Add-on"
+msgstr ""
+
+#: includes/license-page.php:556
+msgid "Installed / Inactive"
+msgstr ""
+
+#: includes/license-page.php:559
+msgid "Activate this add-on to manage its license and trial information."
 msgstr ""
 
 #: includes/mail-logs-page.php:14
 #: includes/mail-logs-page.php:18
-#: includes/mail-logs-page.php:82
-#: includes/mail-logs-page.php:109
+#: includes/mail-logs-page.php:83
+#: includes/mail-logs-page.php:110
 msgid "Email History"
 msgstr ""
 
-#: includes/mail-logs-page.php:94
+#: includes/mail-logs-page.php:95
 msgid "← Back to Email History"
 msgstr ""
 
-#: includes/mail-logs-page.php:150
-#: includes/mail-logs-page.php:183
+#: includes/mail-logs-page.php:151
+#: includes/mail-logs-page.php:184
 msgid "No mail logs found."
 msgstr ""
 
-#: includes/mail-logs-page.php:263
+#: includes/mail-logs-page.php:264
 msgid "The requested mail log could not be found."
 msgstr ""
 
-#: includes/mail-logs-page.php:293
-#: includes/mail-logs-page.php:613
+#: includes/mail-logs-page.php:294
+#: includes/mail-logs-page.php:614
 msgid "Sent At"
 msgstr ""
 
-#: includes/mail-logs-page.php:301
-#: includes/mail-logs-page.php:620
+#: includes/mail-logs-page.php:302
+#: includes/mail-logs-page.php:621
 msgid "Form Title"
 msgstr ""
 
-#: includes/mail-logs-page.php:309
-#: includes/mail-logs-page.php:657
-#: includes/template-settings.php:618
+#: includes/mail-logs-page.php:310
+#: includes/mail-logs-page.php:658
+#: includes/template-settings.php:619
 msgid "Admin Email"
 msgstr ""
 
-#: includes/mail-logs-page.php:317
+#: includes/mail-logs-page.php:318
 msgid "Auto-Reply"
 msgstr ""
 
-#: includes/mail-logs-page.php:325
+#: includes/mail-logs-page.php:326
 msgid "Recipient"
 msgstr ""
 
-#: includes/mail-logs-page.php:333
+#: includes/mail-logs-page.php:334
 msgid "Actions"
 msgstr ""
 
-#: includes/mail-logs-page.php:368
+#: includes/mail-logs-page.php:369
 msgid "(no title)"
 msgstr ""
 
-#: includes/mail-logs-page.php:410
+#: includes/mail-logs-page.php:411
 msgid "Details"
 msgstr ""
 
-#: includes/mail-logs-page.php:429
-#: includes/mail-logs-page.php:447
+#: includes/mail-logs-page.php:430
+#: includes/mail-logs-page.php:448
 msgid "Sent"
 msgstr ""
 
-#: includes/mail-logs-page.php:433
-#: includes/mail-logs-page.php:451
+#: includes/mail-logs-page.php:434
+#: includes/mail-logs-page.php:452
 msgid "Failed"
 msgstr ""
 
-#: includes/mail-logs-page.php:436
+#: includes/mail-logs-page.php:437
 msgid "Unknown"
 msgstr ""
 
-#: includes/mail-logs-page.php:454
+#: includes/mail-logs-page.php:455
 msgid "Not Sent"
 msgstr ""
 
-#: includes/mail-logs-page.php:465
+#: includes/mail-logs-page.php:466
 msgid "Disabled"
 msgstr ""
 
-#: includes/mail-logs-page.php:469
+#: includes/mail-logs-page.php:470
 msgid "No Recipient"
 msgstr ""
 
-#: includes/mail-logs-page.php:535
+#: includes/mail-logs-page.php:536
 msgid "(none)"
 msgstr ""
 
-#: includes/mail-logs-page.php:601
+#: includes/mail-logs-page.php:602
 msgid "Basic Information"
 msgstr ""
 
-#: includes/mail-logs-page.php:635
+#: includes/mail-logs-page.php:636
 #: includes/meta-box-settings.php:140
 msgid "Form ID"
 msgstr ""
 
-#: includes/mail-logs-page.php:669
-#: includes/mail-logs-page.php:738
+#: includes/mail-logs-page.php:670
+#: includes/mail-logs-page.php:739
 msgid "Result"
 msgstr ""
 
-#: includes/mail-logs-page.php:726
-#: includes/template-settings.php:437
+#: includes/mail-logs-page.php:727
+#: includes/template-settings.php:438
 msgid "Auto-Reply Email"
 msgstr ""
 
-#: includes/mail-logs-page.php:751
+#: includes/mail-logs-page.php:752
 msgid "Skip Reason"
 msgstr ""
 
-#: includes/mail-logs-page.php:793
+#: includes/mail-logs-page.php:794
 msgid "Other"
 msgstr ""
 
-#: includes/mail-logs-page.php:805
+#: includes/mail-logs-page.php:806
 msgid "IP Address"
 msgstr ""
 
@@ -452,146 +503,119 @@ msgstr ""
 msgid "Frequently Used Fields"
 msgstr ""
 
-#: includes/meta-box-fields.php:177
-#: assets/js/admin/form-editor.js:223
+#: includes/meta-box-fields.php:178
 msgid "Name"
 msgstr ""
 
-#: includes/meta-box-fields.php:188
-#: assets/js/admin/form-editor.js:238
+#: includes/meta-box-fields.php:195
 msgid "Gender"
 msgstr ""
 
-#: includes/meta-box-fields.php:199
-#: includes/meta-box-fields.php:465
-#: assets/js/admin/form-editor.js:254
-#: assets/js/admin/form-editor.js:1304
+#: includes/meta-box-fields.php:207
+#: includes/meta-box-fields.php:487
 msgid "Email Address"
 msgstr ""
 
-#: includes/meta-box-fields.php:210
-#: assets/js/admin/form-editor.js:267
+#: includes/meta-box-fields.php:219
 msgid "Postal Code"
 msgstr ""
 
-#: includes/meta-box-fields.php:221
-#: assets/js/admin/form-editor.js:285
+#: includes/meta-box-fields.php:231
 msgid "Address"
 msgstr ""
 
-#: includes/meta-box-fields.php:232
-#: includes/meta-box-fields.php:469
-#: assets/js/admin/form-editor.js:300
-#: assets/js/admin/form-editor.js:1308
+#: includes/meta-box-fields.php:243
+#: includes/meta-box-fields.php:491
 msgid "Phone Number"
 msgstr ""
 
-#: includes/meta-box-fields.php:243
-#: assets/js/admin/form-editor.js:317
+#: includes/meta-box-fields.php:255
 msgid "Preferred Date"
 msgstr ""
 
-#: includes/meta-box-fields.php:254
-#: assets/js/admin/form-editor.js:330
+#: includes/meta-box-fields.php:267
 msgid "Message"
 msgstr ""
 
-#: includes/meta-box-fields.php:262
+#: includes/meta-box-fields.php:275
 msgid "Input Types"
 msgstr ""
 
-#: includes/meta-box-fields.php:274
-#: includes/meta-box-fields.php:461
-#: assets/js/admin/form-editor.js:1300
-#: assets/js/admin/form-editor.js:1445
+#: includes/meta-box-fields.php:288
+#: includes/meta-box-fields.php:483
 msgid "Text"
 msgstr ""
 
-#: includes/meta-box-fields.php:285
-#: includes/meta-box-fields.php:473
-#: assets/js/admin/form-editor.js:1312
+#: includes/meta-box-fields.php:300
+#: includes/meta-box-fields.php:495
 msgid "Textarea"
 msgstr ""
 
-#: includes/meta-box-fields.php:296
-#: includes/meta-box-fields.php:477
-#: assets/js/admin/form-editor.js:1316
+#: includes/meta-box-fields.php:312
+#: includes/meta-box-fields.php:499
 msgid "Select Box"
 msgstr ""
 
-#: includes/meta-box-fields.php:307
-#: includes/meta-box-fields.php:485
-#: assets/js/admin/form-editor.js:1324
+#: includes/meta-box-fields.php:324
+#: includes/meta-box-fields.php:507
 msgid "Checkbox"
 msgstr ""
 
-#: includes/meta-box-fields.php:318
-#: includes/meta-box-fields.php:481
-#: assets/js/admin/form-editor.js:1320
+#: includes/meta-box-fields.php:336
+#: includes/meta-box-fields.php:503
 msgid "Radio Button"
 msgstr ""
 
-#: includes/meta-box-fields.php:329
-#: includes/meta-box-fields.php:489
-#: assets/js/admin/form-editor.js:1328
+#: includes/meta-box-fields.php:348
+#: includes/meta-box-fields.php:511
 msgid "Date"
 msgstr ""
 
-#: includes/meta-box-fields.php:340
-#: includes/meta-box-fields.php:493
-#: assets/js/admin/form-editor.js:1332
+#: includes/meta-box-fields.php:360
+#: includes/meta-box-fields.php:515
 msgid "File Upload"
 msgstr ""
 
-#: includes/meta-box-fields.php:351
-#: includes/meta-box-fields.php:497
-#: includes/meta-box-fields.php:578
-#: assets/js/admin/form-editor.js:79
-#: assets/js/admin/form-editor.js:1336
+#: includes/meta-box-fields.php:372
+#: includes/meta-box-fields.php:519
+#: includes/meta-box-fields.php:600
 msgid "Hidden Field"
 msgstr ""
 
-#: includes/meta-box-fields.php:362
-#: includes/meta-box-fields.php:501
-#: includes/meta-box-fields.php:1036
-#: assets/js/admin/form-editor.js:155
-#: assets/js/admin/form-editor.js:1340
+#: includes/meta-box-fields.php:384
+#: includes/meta-box-fields.php:523
+#: includes/meta-box-fields.php:1058
 msgid "HTML"
 msgstr ""
 
-#: includes/meta-box-fields.php:513
-#: assets/js/admin/form-editor.js:1449
+#: includes/meta-box-fields.php:535
 msgid "Numbers only"
 msgstr ""
 
-#: includes/meta-box-fields.php:517
-#: assets/js/admin/form-editor.js:1453
+#: includes/meta-box-fields.php:539
 msgid "Letters, numbers, and symbols (- _ . @)"
 msgstr ""
 
-#: includes/meta-box-fields.php:558
-#: includes/meta-box-fields.php:562
-#: includes/meta-box-fields.php:819
-#: includes/meta-box-fields.php:823
-#: assets/js/admin/form-editor.js:91
+#: includes/meta-box-fields.php:580
+#: includes/meta-box-fields.php:584
+#: includes/meta-box-fields.php:841
+#: includes/meta-box-fields.php:845
 msgid "Open field settings"
 msgstr ""
 
-#: includes/meta-box-fields.php:574
-#: assets/js/admin/form-editor.js:75
+#: includes/meta-box-fields.php:596
 msgid "HTML Insert"
 msgstr ""
 
-#: includes/meta-box-fields.php:582
-#: assets/js/admin/form-editor.js:71
+#: includes/meta-box-fields.php:604
 msgid "Untitled Field"
 msgstr ""
 
-#: includes/meta-box-fields.php:593
-#: includes/meta-box-fields.php:880
-#: includes/meta-box-fields.php:957
-#: includes/meta-box-fields.php:1042
-#: includes/meta-box-fields.php:1378
+#: includes/meta-box-fields.php:615
+#: includes/meta-box-fields.php:902
+#: includes/meta-box-fields.php:979
+#: includes/meta-box-fields.php:1064
+#: includes/meta-box-fields.php:1400
 #: includes/meta-box-mail.php:382
 #: includes/meta-box-mail.php:436
 #: includes/meta-box-mail.php:465
@@ -608,163 +632,132 @@ msgstr ""
 #: includes/meta-box-settings.php:261
 #: includes/meta-box-settings.php:287
 #: includes/meta-box-settings.php:313
-#: assets/js/admin/form-editor.js:83
 msgid "Required"
 msgstr ""
 
-#: includes/meta-box-fields.php:698
+#: includes/meta-box-fields.php:720
 #: includes/shortcode.php:1129
 msgid "Please select"
 msgstr ""
 
-#: includes/meta-box-fields.php:805
-#: assets/js/admin/form-editor.js:63
+#: includes/meta-box-fields.php:827
 msgid "Reorder field"
 msgstr ""
 
-#: includes/meta-box-fields.php:809
-#: assets/js/admin/form-editor.js:67
+#: includes/meta-box-fields.php:831
 msgid "Drag to reorder"
 msgstr ""
 
-#: includes/meta-box-fields.php:839
-#: includes/meta-box-fields.php:843
-#: assets/js/admin/form-editor.js:87
+#: includes/meta-box-fields.php:861
+#: includes/meta-box-fields.php:865
 msgid "Delete field"
 msgstr ""
 
-#: includes/meta-box-fields.php:874
-#: assets/js/admin/form-editor.js:99
+#: includes/meta-box-fields.php:896
 msgid "Field Label"
 msgstr ""
 
-#: includes/meta-box-fields.php:918
-#: assets/js/admin/form-editor.js:107
+#: includes/meta-box-fields.php:940
 msgid "Description"
 msgstr ""
 
-#: includes/meta-box-fields.php:932
-#: assets/js/admin/form-editor.js:111
+#: includes/meta-box-fields.php:954
 msgid "Optional instructions or notes"
 msgstr ""
 
-#: includes/meta-box-fields.php:951
-#: assets/js/admin/form-editor.js:115
+#: includes/meta-box-fields.php:973
 msgid "Field Name"
 msgstr ""
 
-#: includes/meta-box-fields.php:978
-#: assets/js/admin/form-editor.js:119
+#: includes/meta-box-fields.php:1000
 msgid "e.g. name"
 msgstr ""
 
-#: includes/meta-box-fields.php:982
+#: includes/meta-box-fields.php:1004
 #: includes/meta-box-settings.php:166
 #: includes/meta-box-settings.php:178
-#: assets/js/admin/form-editor.js:123
 msgid "Use lowercase letters, numbers, hyphens, and underscores."
 msgstr ""
 
-#: includes/meta-box-fields.php:1000
-#: assets/js/admin/form-editor.js:135
+#: includes/meta-box-fields.php:1022
 msgid "Field Type"
 msgstr ""
 
-#: includes/meta-box-fields.php:1068
-#: assets/js/admin/form-editor.js:159
+#: includes/meta-box-fields.php:1090
 msgid "Enter the HTML to display at this position in the form. Scripts and other unsafe HTML are not allowed."
 msgstr ""
 
-#: includes/meta-box-fields.php:1091
-#: assets/js/admin/form-editor.js:139
-#: assets/js/admin/form-editor.js:825
+#: includes/meta-box-fields.php:1113
 msgid "Empty Option Label"
 msgstr ""
 
-#: includes/meta-box-fields.php:1095
-#: assets/js/admin/form-editor.js:143
-#: assets/js/admin/form-editor.js:829
+#: includes/meta-box-fields.php:1117
 msgid "Placeholder"
 msgstr ""
 
-#: includes/meta-box-fields.php:1126
-#: assets/js/admin/form-editor.js:147
+#: includes/meta-box-fields.php:1148
 msgid "Hidden Value"
 msgstr ""
 
-#: includes/meta-box-fields.php:1138
-#: assets/js/admin/form-editor.js:151
+#: includes/meta-box-fields.php:1160
 msgid "Enter the fixed value to submit"
 msgstr ""
 
-#: includes/meta-box-fields.php:1154
-#: assets/js/admin/form-editor.js:163
+#: includes/meta-box-fields.php:1176
 msgid "Validation"
 msgstr ""
 
-#: includes/meta-box-fields.php:1187
-#: assets/js/admin/form-editor.js:175
+#: includes/meta-box-fields.php:1209
 msgid "Character Limits"
 msgstr ""
 
-#: includes/meta-box-fields.php:1196
-#: assets/js/admin/form-editor.js:179
+#: includes/meta-box-fields.php:1218
 msgid "Minimum"
 msgstr ""
 
-#: includes/meta-box-fields.php:1211
-#: assets/js/admin/form-editor.js:183
+#: includes/meta-box-fields.php:1233
 msgid "Maximum"
 msgstr ""
 
-#: includes/meta-box-fields.php:1246
-#: assets/js/admin/form-editor.js:127
+#: includes/meta-box-fields.php:1268
 msgid "Maximum File Size"
 msgstr ""
 
 #. translators: %s: WordPress upload limit in megabytes.
-#: includes/meta-box-fields.php:1279
+#: includes/meta-box-fields.php:1301
 #, php-format
 msgid "The value cannot exceed the WordPress upload limit (%s MB)."
 msgstr ""
 
-#: includes/meta-box-fields.php:1297
-#: assets/js/admin/form-editor.js:131
+#: includes/meta-box-fields.php:1319
 msgid "Allowed File Types"
 msgstr ""
 
-#: includes/meta-box-fields.php:1338
-#: assets/js/admin/form-editor.js:167
+#: includes/meta-box-fields.php:1360
 msgid "Required Setting"
 msgstr ""
 
-#: includes/meta-box-fields.php:1353
-#: assets/js/admin/form-editor.js:171
+#: includes/meta-box-fields.php:1375
 msgid "Make this field required"
 msgstr ""
 
-#: includes/meta-box-fields.php:1372
-#: assets/js/admin/form-editor.js:187
+#: includes/meta-box-fields.php:1394
 msgid "Options"
 msgstr ""
 
-#: includes/meta-box-fields.php:1400
-#: assets/js/admin/form-editor.js:191
+#: includes/meta-box-fields.php:1422
 msgid "Enter one option per line"
 msgstr ""
 
-#: includes/meta-box-fields.php:1407
-#: assets/js/admin/form-editor.js:195
+#: includes/meta-box-fields.php:1429
 msgid "Enter one option per line."
 msgstr ""
 
-#: includes/meta-box-fields.php:1411
-#: assets/js/admin/form-editor.js:199
+#: includes/meta-box-fields.php:1433
 msgid "To use separate submitted values and labels, use this format:"
 msgstr ""
 
-#: includes/meta-box-fields.php:1416
-#: assets/js/admin/form-editor.js:203
+#: includes/meta-box-fields.php:1438
 msgid "value | label"
 msgstr ""
 
@@ -820,15 +813,15 @@ msgstr ""
 
 #: includes/meta-box-mail.php:484
 #: includes/meta-box-mail.php:766
-#: includes/template-settings.php:497
-#: includes/template-settings.php:701
+#: includes/template-settings.php:498
+#: includes/template-settings.php:702
 msgid "An email address on the same domain as the site is recommended."
 msgstr ""
 
 #: includes/meta-box-mail.php:488
 #: includes/meta-box-mail.php:770
-#: includes/template-settings.php:504
-#: includes/template-settings.php:708
+#: includes/template-settings.php:505
+#: includes/template-settings.php:709
 msgid "If you use another domain, configure an authenticated SMTP service."
 msgstr ""
 
@@ -839,16 +832,16 @@ msgstr ""
 #: includes/meta-box-mail.php:517
 #: includes/meta-box-mail.php:794
 #: includes/meta-box-mail.php:818
-#: includes/template-settings.php:535
-#: includes/template-settings.php:739
-#: includes/template-settings.php:770
+#: includes/template-settings.php:536
+#: includes/template-settings.php:740
+#: includes/template-settings.php:771
 msgid "Separate multiple addresses with commas."
 msgstr ""
 
 #: includes/meta-box-mail.php:528
 #: includes/meta-box-mail.php:829
-#: includes/template-settings.php:548
-#: includes/template-settings.php:783
+#: includes/template-settings.php:549
+#: includes/template-settings.php:784
 msgid "Subject"
 msgstr ""
 
@@ -1380,121 +1373,78 @@ msgstr ""
 
 #: includes/template-settings.php:357
 #: includes/template-settings.php:361
-#: includes/template-settings.php:401
+#: includes/template-settings.php:402
 msgid "Default Template"
 msgstr ""
 
-#: includes/template-settings.php:410
+#: includes/template-settings.php:411
 msgid "Manage the default email, completion, and data settings applied to newly created mail forms."
 msgstr ""
 
-#: includes/template-settings.php:455
-#: includes/template-settings.php:659
+#: includes/template-settings.php:456
+#: includes/template-settings.php:660
 msgid "Sender Name"
 msgstr ""
 
-#: includes/template-settings.php:478
-#: includes/template-settings.php:682
+#: includes/template-settings.php:479
+#: includes/template-settings.php:683
 msgid "From (Sender Address)"
 msgstr ""
 
-#: includes/template-settings.php:517
-#: includes/template-settings.php:752
+#: includes/template-settings.php:518
+#: includes/template-settings.php:753
 msgid "Bcc"
 msgstr ""
 
-#: includes/template-settings.php:571
-#: includes/template-settings.php:806
+#: includes/template-settings.php:572
+#: includes/template-settings.php:807
 msgid "Email Body"
 msgstr ""
 
-#: includes/template-settings.php:590
-#: includes/template-settings.php:825
-#: includes/template-settings.php:890
+#: includes/template-settings.php:591
+#: includes/template-settings.php:826
+#: includes/template-settings.php:891
 msgid "* You can use {form_title}, {inquiry_number}, and {all_fields}."
 msgstr ""
 
-#: includes/template-settings.php:598
-#: includes/template-settings.php:833
-#: includes/template-settings.php:898
+#: includes/template-settings.php:599
+#: includes/template-settings.php:834
+#: includes/template-settings.php:899
 msgid "* {all_fields} outputs the label and submitted value of every field."
 msgstr ""
 
-#: includes/template-settings.php:636
+#: includes/template-settings.php:637
 msgid "To (Recipient Address)"
 msgstr ""
 
-#: includes/template-settings.php:721
+#: includes/template-settings.php:722
 msgid "Cc"
 msgstr ""
 
-#: includes/template-settings.php:871
+#: includes/template-settings.php:872
 msgid "Completion Message"
 msgstr ""
 
-#: includes/template-settings.php:906
+#: includes/template-settings.php:907
 msgid "* HTML is supported."
 msgstr ""
 
-#: includes/template-settings.php:926
+#: includes/template-settings.php:927
 msgid "Data Removal"
 msgstr ""
 
-#: includes/template-settings.php:942
+#: includes/template-settings.php:943
 msgid "When Uninstalling the Plugin"
 msgstr ""
 
-#: includes/template-settings.php:965
+#: includes/template-settings.php:966
 msgid "Delete all created forms and settings"
 msgstr ""
 
-#: includes/template-settings.php:974
+#: includes/template-settings.php:975
 msgid "When enabled, all forms and settings are permanently deleted when the plugin is uninstalled. Deactivating the plugin does not delete them."
 msgstr ""
 
-#: includes/template-settings.php:989
+#: includes/template-settings.php:990
 msgid "Save Templates"
-msgstr ""
-
-#: assets/js/admin/form-editor.js:95
-msgid "Close field settings"
-msgstr ""
-
-#: assets/js/admin/form-editor.js:103
-msgid "e.g. Name"
-msgstr ""
-
-#: assets/js/admin/form-editor.js:207
-msgid "Select an option"
-msgstr ""
-
-#: assets/js/admin/form-editor.js:211
-msgid "The settings could not be saved because there are errors in the input."
-msgstr ""
-
-#: assets/js/admin/form-editor.js:247
-msgid ""
-"Male\n"
-"Female\n"
-"Prefer not to say"
-msgstr ""
-
-#: assets/js/admin/form-editor.js:271
-msgid "e.g. 1234567"
-msgstr ""
-
-#: assets/js/admin/form-editor.js:309
-msgid "e.g. 1234567890 (without hyphens)"
-msgstr ""
-
-#: includes/captcha.php
-msgid "Cloudflare Turnstile test keys can only be used in local or development environments. Use production keys for this environment."
-msgstr ""
-
-#: includes/captcha.php
-msgid "The saved CAPTCHA provider is invalid. Submissions are blocked until you select a valid provider."
-msgstr ""
-
-#: assets/js/admin/form-editor.js:345
-msgid "Attachment"
 msgstr ""

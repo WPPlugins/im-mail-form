@@ -107,7 +107,148 @@ function immf_get_license_sections() {
         []
     );
 
-    return immf_normalize_license_sections($raw_sections);
+    return immf_merge_official_addon_catalog(
+        immf_normalize_license_sections($raw_sections)
+    );
+
+}
+
+
+/*----------------------------------------
+公式Add-onカタログ
+
+商品情報と導線だけをCoreが保持する。ライセンス状態・Trial・認証処理は
+従来どおり各Add-onのrender_callbackへ委譲する。
+----------------------------------------*/
+function immf_get_official_addon_catalog() {
+
+    return [
+        [
+            'id'          => 'im-mail-form-conditional-logic',
+            'name'        => __('IM Mail Form Conditional Logic', 'im-mail-form'),
+            'description' => __('Show or hide fields based on form input, so visitors see only the fields relevant to their answers.', 'im-mail-form'),
+            'plugin_file' => 'im-mail-form-conditional-logic/im-mail-form-conditional-logic.php',
+            'detail_url'  => 'https://im.ichimaru.tokyo/immf-conditional-logic/',
+            'priority'    => 10,
+        ],
+        [
+            'id'          => 'im-mail-form-recipient-routing',
+            'name'        => __('IM Mail Form Recipient Routing', 'im-mail-form'),
+            'description' => __('Automatically route notification emails based on form input, sending inquiries to different staff members or departments according to the submitted answers.', 'im-mail-form'),
+            'plugin_file' => 'im-mail-form-recipient-routing/im-mail-form-recipient-routing.php',
+            'detail_url'  => 'https://im.ichimaru.tokyo/immf-recipient-routing/',
+            'priority'    => 20,
+        ],
+        [
+            'id'          => 'im-mail-form-webhook',
+            'name'        => __('IM Mail Form Webhook', 'im-mail-form'),
+            'description' => __('Send form submission data to external services via webhooks, enabling integrations with external systems and web services whenever a form is submitted.', 'im-mail-form'),
+            'plugin_file' => 'im-mail-form-webhook/im-mail-form-webhook.php',
+            'detail_url'  => 'https://im.ichimaru.tokyo/immf-webhook/',
+            'priority'    => 30,
+        ],
+    ];
+
+}
+
+
+/*----------------------------------------
+プラグイン状態を取得
+----------------------------------------*/
+function immf_get_addon_plugin_state($plugin_file, $installed_plugins = null) {
+
+    if ($installed_plugins === null) {
+
+        if (!function_exists('get_plugins')) {
+            require_once ABSPATH . 'wp-admin/includes/plugin.php';
+        }
+
+        $installed_plugins = get_plugins();
+
+    }
+
+    if (!is_array($installed_plugins) || !isset($installed_plugins[$plugin_file])) {
+        return 'not_installed';
+    }
+
+    $active = function_exists('is_plugin_active') && is_plugin_active($plugin_file);
+
+    if (
+        !$active &&
+        is_multisite() &&
+        function_exists('is_plugin_active_for_network')
+    ) {
+        $active = is_plugin_active_for_network($plugin_file);
+    }
+
+    return $active ? 'active' : 'inactive';
+
+}
+
+
+/*----------------------------------------
+公式カタログとAdd-on登録sectionを統合
+
+公式3商品は常に先頭へ固定順で表示する。公式IDと一致する登録sectionは
+ライセンスUIだけを提供し、商品名・説明・URLはCoreカタログを正本とする。
+残りのsectionは第三者Add-onとして従来どおり表示する。
+----------------------------------------*/
+function immf_merge_official_addon_catalog($registered_sections, $installed_plugins = null) {
+
+    if ($installed_plugins === null) {
+
+        if (!function_exists('get_plugins')) {
+            require_once ABSPATH . 'wp-admin/includes/plugin.php';
+        }
+
+        $installed_plugins = get_plugins();
+
+    }
+
+    $registered_by_id = [];
+
+    foreach ($registered_sections as $section) {
+        $registered_by_id[$section['id']] = $section;
+    }
+
+    $sections = [];
+
+    foreach (immf_get_official_addon_catalog() as $addon) {
+
+        $registered = $registered_by_id[$addon['id']] ?? null;
+        unset($registered_by_id[$addon['id']]);
+
+        $sections[] = [
+            'id'              => $addon['id'],
+            'name'            => $addon['name'],
+            'state'           => $registered['state'] ?? '',
+            'render_callback' => $registered['render_callback'] ?? null,
+            'description'     => $addon['description'],
+            'detail_url'      => esc_url_raw($addon['detail_url'], ['https']),
+            'priority'        => $addon['priority'],
+            'metadata'        => $registered['metadata'] ?? [],
+            'official'        => true,
+            'plugin_state'    => immf_get_addon_plugin_state(
+                $addon['plugin_file'],
+                $installed_plugins
+            ),
+        ];
+
+    }
+
+    foreach ($registered_sections as $section) {
+
+        if (!isset($registered_by_id[$section['id']])) {
+            continue;
+        }
+
+        $section['official']     = false;
+        $section['plugin_state'] = 'active';
+        $sections[]              = $section;
+
+    }
+
+    return $sections;
 
 }
 
@@ -277,7 +418,7 @@ function immf_render_license_page() {
         <p>
             <?php
             esc_html_e(
-                'Manage the status and licenses of installed IM Mail Form add-ons.',
+                'Discover IM Mail Form add-ons and manage installed add-on licenses.',
                 'im-mail-form'
             );
             ?>
@@ -285,24 +426,9 @@ function immf_render_license_page() {
 
         <div class="im-mail-form-license-page__content">
 
-        <?php if (empty($sections)) : ?>
-
-            <p>
-                <?php
-                esc_html_e(
-                    'No add-on information is available yet.',
-                    'im-mail-form'
-                );
-                ?>
-            </p>
-
-        <?php else : ?>
-
-            <?php foreach ($sections as $section) : ?>
-                <?php immf_render_license_section($section); ?>
-            <?php endforeach; ?>
-
-        <?php endif; ?>
+        <?php foreach ($sections as $section) : ?>
+            <?php immf_render_license_section($section); ?>
+        <?php endforeach; ?>
 
         </div>
 
@@ -346,7 +472,7 @@ function immf_render_license_section($section) {
             </span>
             <?php
 
-            $rendered = immf_invoke_license_section_callback($section);
+            $rendered = immf_render_license_section_body($section);
 
             if (!$rendered) {
 
@@ -366,10 +492,19 @@ function immf_render_license_section($section) {
             ?>
         </div>
 
-        <?php if ($section['detail_url'] !== '') : ?>
+        <?php if (
+            $section['detail_url'] !== '' &&
+            ($section['plugin_state'] ?? 'active') !== 'not_installed'
+        ) : ?>
             <p class="im-mail-form-license-section__detail-link">
                 <a href="<?php echo esc_url($section['detail_url']); ?>">
-                    <?php esc_html_e('Learn More', 'im-mail-form'); ?>
+                    <?php
+                    if (!empty($section['official'])) {
+                        esc_html_e('View Add-on', 'im-mail-form');
+                    } else {
+                        esc_html_e('Learn More', 'im-mail-form');
+                    }
+                    ?>
                 </a>
             </p>
         <?php endif; ?>
@@ -377,6 +512,64 @@ function immf_render_license_section($section) {
     </div>
 
     <?php
+}
+
+
+/*----------------------------------------
+ライセンス：状態別のsection本体を表示
+----------------------------------------*/
+function immf_render_license_section_body($section) {
+
+    if (empty($section['official'])) {
+        return immf_invoke_license_section_callback($section);
+    }
+
+    if ($section['plugin_state'] === 'not_installed') {
+
+        ?>
+        <p>
+            <strong><?php esc_html_e('Not installed', 'im-mail-form'); ?></strong>
+        </p>
+        <p>
+            <?php esc_html_e('Get this add-on to extend IM Mail Form.', 'im-mail-form'); ?>
+        </p>
+        <?php if ($section['detail_url'] !== '') : ?>
+            <p>
+                <a
+                    class="im-mail-form-license-section__get-addon"
+                    href="<?php echo esc_url($section['detail_url']); ?>"
+                >
+                    <?php esc_html_e('Get Add-on', 'im-mail-form'); ?>
+                </a>
+            </p>
+        <?php endif; ?>
+        <?php
+
+        return true;
+
+    }
+
+    if ($section['plugin_state'] === 'inactive') {
+
+        ?>
+        <p>
+            <strong><?php esc_html_e('Installed / Inactive', 'im-mail-form'); ?></strong>
+        </p>
+        <p>
+            <?php esc_html_e('Activate this add-on to manage its license and trial information.', 'im-mail-form'); ?>
+        </p>
+        <?php
+
+        return true;
+
+    }
+
+    if (!is_callable($section['render_callback'])) {
+        return false;
+    }
+
+    return immf_invoke_license_section_callback($section);
+
 }
 
 

@@ -1,4 +1,3 @@
-@charset "UTF-8";
 /*----------------------------------------
 License page
 ----------------------------------------*/
@@ -60,6 +59,25 @@ License page
   color: #50575e;
   font-size: 13px;
   font-weight: 500;
+}
+.im-mail-form-license-page .im-mail-form-license-section__get-addon {
+  display: inline-block;
+  padding: 7px 14px;
+  color: #fff;
+  background: #e98b3a;
+  border-radius: 4px;
+  text-decoration: none;
+}
+.im-mail-form-license-page .im-mail-form-license-section__get-addon:hover, .im-mail-form-license-page .im-mail-form-license-section__get-addon:focus {
+  color: #fff;
+  opacity: 0.85;
+}
+.im-mail-form-license-page .im-mail-form-license-section__get-addon:focus-visible {
+  outline: 2px solid #2271b1;
+  outline-offset: 2px;
+}
+.im-mail-form-license-page .im-mail-form-license-section__detail-link {
+  margin: 14px 0 0;
 }
 
 @media screen and (max-width: 600px) {

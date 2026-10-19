@@ -2,10 +2,10 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: IM Mail Form 1.2.2\n"
+"Project-Id-Version: IM Mail Form 1.2.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/im-mail-form\n"
-"POT-Creation-Date: 2026-09-15T06:57:41+00:00\n"
-"PO-Revision-Date: 2026-09-15 15:52+0900\n"
+"POT-Creation-Date: 2026-10-17T03:35:49+00:00\n"
+"PO-Revision-Date: 2026-10-17 12:40+0900\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
 "Language: ja\n"
@@ -31,12 +31,12 @@ msgstr "カスタマイズ可能なメールフォームの作成とメール通
 msgid "KAZUTAKA WADA"
 msgstr "KAZUTAKA WADA"
 
-#: includes/admin-assets.php:172 includes/post-type.php:58
+#: includes/admin-assets.php:179 includes/post-type.php:58
 #: includes/post-type.php:62
 msgid "Save"
 msgstr "保存"
 
-#: includes/admin-assets.php:264
+#: includes/admin-assets.php:271
 msgid "There are errors in the settings."
 msgstr "設定に入力不備があります。"
 
@@ -89,61 +89,55 @@ msgstr "ドキュメント"
 msgid "Support"
 msgstr "サポート"
 
-#: includes/admin-tabs.php:67
+#: includes/admin-tabs.php:66
 msgid "Form settings"
 msgstr "フォーム設定"
 
-#: includes/admin-tabs.php:79
+#: includes/admin-tabs.php:78
 msgid "Form Settings"
 msgstr "フォーム設定"
 
-#: includes/admin-tabs.php:90
+#: includes/admin-tabs.php:89
 msgid "Mail Settings"
 msgstr "メール設定"
 
-#: includes/admin-tabs.php:101 includes/template-settings.php:853
+#: includes/admin-tabs.php:100 includes/template-settings.php:854
 msgid "Completion Screen"
 msgstr "送信完了画面"
 
-#: includes/admin-tabs.php:113
+#: includes/admin-tabs.php:112
 msgid "Webhook"
 msgstr "Webhook"
 
-#: includes/captcha.php:171 includes/meta-box-fields.php:509
-#: assets/js/admin/form-editor.js:1441
+#: includes/captcha.php:171 includes/meta-box-fields.php:531
 msgid "None"
 msgstr "なし"
 
-#: includes/captcha.php:175 includes/captcha.php:1126
+#: includes/captcha.php:175 includes/captcha.php:1229
 msgid "Cloudflare Turnstile"
 msgstr "Cloudflare Turnstile"
 
-#: includes/captcha.php:179 includes/captcha.php:1272
+#: includes/captcha.php:179 includes/captcha.php:1375
 msgid "Google reCAPTCHA v2"
 msgstr "Google reCAPTCHA v2"
 
-#: includes/captcha.php:183 includes/captcha.php:1418
+#: includes/captcha.php:183 includes/captcha.php:1521
 msgid "Google reCAPTCHA v3"
 msgstr "Google reCAPTCHA v3"
 
-#: includes/captcha.php:300
+#: includes/captcha.php:304
 msgid "Please complete the verification, then submit again."
 msgstr "認証を完了してから、もう一度送信してください。"
 
-#: includes/captcha.php:1583
-msgid "CAPTCHA"
-msgstr "CAPTCHA"
-
-#: includes/captcha.php:809 includes/captcha.php:813
-#: includes/captcha.php:1082
+#: includes/captcha.php:853 includes/captcha.php:857 includes/captcha.php:1164
 msgid "CAPTCHA Settings"
 msgstr "CAPTCHA設定"
 
-#: includes/captcha.php:1049 includes/license-page.php:245
+#: includes/captcha.php:1115 includes/license-page.php:394
 msgid "You do not have permission to access this page."
 msgstr "このページにアクセスする権限がありません。"
 
-#: includes/captcha.php:1088
+#: includes/captcha.php:1173
 msgid ""
 "Configure the site-wide keys for each CAPTCHA provider. Each form can then "
 "choose which provider to use in its General Settings."
@@ -151,81 +145,101 @@ msgstr ""
 "各CAPTCHAプロバイダーのサイト共通のキーを設定します。設定後、各フォームの基本"
 "設定でどのプロバイダーを使用するか選択できます。"
 
-#: includes/captcha.php:1100
+#: includes/captcha.php:1185
 msgid "CAPTCHA settings saved."
 msgstr "CAPTCHA設定を保存しました。"
 
-#: includes/captcha.php:1140 includes/captcha.php:1286
-#: includes/captcha.php:1432
+#: includes/captcha.php:1203
+msgid ""
+"Cloudflare Turnstile test keys can only be used in local or development "
+"environments. Use production keys for this environment."
+msgstr ""
+"Cloudflare Turnstileのテストキーは、ローカル環境または開発環境でのみ使用でき"
+"ます。この環境では本番用キーを使用してください。"
+
+#: includes/captcha.php:1243 includes/captcha.php:1389
+#: includes/captcha.php:1535
 msgid "Site Key"
 msgstr "サイトキー"
 
-#: includes/captcha.php:1164 includes/captcha.php:1310
-#: includes/captcha.php:1456
+#: includes/captcha.php:1267 includes/captcha.php:1413
+#: includes/captcha.php:1559
 msgid "Secret Key"
 msgstr "シークレットキー"
 
-#: includes/captcha.php:1181 includes/captcha.php:1327
-#: includes/captcha.php:1473
+#: includes/captcha.php:1284 includes/captcha.php:1430
+#: includes/captcha.php:1576
 msgid "Leave blank to keep the saved secret"
 msgstr "空欄のままにすると保存済みのシークレットを維持します"
 
-#: includes/captcha.php:1185 includes/captcha.php:1331
-#: includes/captcha.php:1477
+#: includes/captcha.php:1288 includes/captcha.php:1434
+#: includes/captcha.php:1580
 msgid "Not set"
 msgstr "未設定"
 
-#: includes/captcha.php:1195 includes/captcha.php:1341
-#: includes/captcha.php:1487
+#: includes/captcha.php:1298 includes/captcha.php:1444
+#: includes/captcha.php:1590
 msgid "A secret key is currently saved."
 msgstr "シークレットキーが保存されています。"
 
-#: includes/captcha.php:1207 includes/captcha.php:1353
-#: includes/captcha.php:1499
+#: includes/captcha.php:1310 includes/captcha.php:1456
+#: includes/captcha.php:1602
 msgid "Delete the saved secret key"
 msgstr "保存済みのシークレットキーを削除する"
 
-#: includes/captcha.php:1215 includes/captcha.php:1361
-#: includes/captcha.php:1507
+#: includes/captcha.php:1318 includes/captcha.php:1464
+#: includes/captcha.php:1610
 msgid "No secret key is saved yet."
 msgstr "シークレットキーはまだ保存されていません。"
 
-#: includes/captcha.php:1229 includes/captcha.php:1375
+#: includes/captcha.php:1332 includes/captcha.php:1478
 msgid "Widget Theme"
 msgstr "ウィジェットのテーマ"
 
-#: includes/captcha.php:1243 includes/captcha.php:1389
+#: includes/captcha.php:1346 includes/captcha.php:1492
 msgid "Light"
 msgstr "ライト"
 
-#: includes/captcha.php:1247 includes/captcha.php:1393
+#: includes/captcha.php:1350 includes/captcha.php:1496
 msgid "Dark"
 msgstr "ダーク"
 
-#: includes/captcha.php:1521
+#: includes/captcha.php:1624
 msgid "Score Threshold"
 msgstr "スコアのしきい値"
 
-#: includes/captcha.php:1544
+#: includes/captcha.php:1647
 msgid ""
 "Submissions scoring below this value (0.0–1.0) are rejected. Default: 0.5."
 msgstr "この値（0.0〜1.0）未満のスコアの送信は拒否されます。初期値：0.5"
 
-#: includes/captcha.php:1558
+#: includes/captcha.php:1661
 msgid "Save CAPTCHA Settings"
 msgstr "CAPTCHA設定を保存"
 
-#: includes/captcha.php:1624
+#: includes/captcha.php:1683
+msgid "CAPTCHA"
+msgstr "CAPTCHA"
+
+#: includes/captcha.php:1727
 msgid "Choose a spam protection provider for this form."
 msgstr "このフォームで使用するスパム対策プロバイダーを選択してください。"
 
-#: includes/captcha.php:1663
+#: includes/captcha.php:1738
+msgid ""
+"The saved CAPTCHA provider is invalid. Submissions are blocked until you "
+"select a valid provider."
+msgstr ""
+"保存されているCAPTCHAプロバイダーが無効です。有効なプロバイダーを選択するまで"
+"送信はブロックされます。"
+
+#: includes/captcha.php:1779
 msgid ""
 "Not configured. This provider will block submissions until keys are added."
 msgstr ""
 "未設定です。キーが追加されるまで、このプロバイダーは送信をブロックします。"
 
-#: includes/captcha.php:1681
+#: includes/captcha.php:1797
 msgid "Manage CAPTCHA keys"
 msgstr "CAPTCHAキーを管理"
 
@@ -287,134 +301,195 @@ msgstr ""
 "\n"
 "今しばらくお待ちください。"
 
-#: includes/license-page.php:15 includes/license-page.php:19
-#: includes/license-page.php:263
+#: includes/license-page.php:14 includes/license-page.php:18
+#: includes/license-page.php:411
 msgid "Add-ons"
 msgstr "アドオン管理"
 
-#: includes/license-page.php:271
-msgid "Manage the status and licenses of installed IM Mail Form add-ons."
-msgstr "インストール済みのIM Mail Formアドオンの状態とライセンスを管理します。"
+#: includes/license-page.php:128
+msgid "IM Mail Form Conditional Logic"
+msgstr "IM Mail Form Conditional Logic"
 
-#: includes/license-page.php:286
-msgid "No add-on information is available yet."
-msgstr "現在、管理対象のアドオン情報はありません。"
+#: includes/license-page.php:129
+msgid ""
+"Show or hide fields based on form input, so visitors see only the fields "
+"relevant to their answers."
+msgstr ""
+"フォームの入力内容に応じて、項目の表示・非表示を切り替えられます。回答内容に"
+"合わせて必要な項目だけを表示するフォームを作成できます。"
 
-#: includes/license-page.php:328
+#: includes/license-page.php:136
+msgid "IM Mail Form Recipient Routing"
+msgstr "IM Mail Form Recipient Routing"
+
+#: includes/license-page.php:137
+msgid ""
+"Automatically route notification emails based on form input, sending "
+"inquiries to different staff members or departments according to the "
+"submitted answers."
+msgstr ""
+"フォームの入力内容に応じて、メールの送信先を自動で振り分けられます。お問い合"
+"わせ内容や選択された項目ごとに、異なる担当者・部署へメールを送信できます。"
+
+#: includes/license-page.php:144
+msgid "IM Mail Form Webhook"
+msgstr "IM Mail Form Webhook"
+
+#: includes/license-page.php:145
+msgid ""
+"Send form submission data to external services via webhooks, enabling "
+"integrations with external systems and web services whenever a form is "
+"submitted."
+msgstr ""
+"フォームの送信内容を外部サービスへWebhookで送信できます。フォーム送信をきっか"
+"けに、外部システムや各種Webサービスとの連携ができます。"
+
+#: includes/license-page.php:420
+msgid "Discover IM Mail Form add-ons and manage installed add-on licenses."
+msgstr ""
+"IM Mail Formのアドオンを探し、インストール済みアドオンのライセンスを管理しま"
+"す。"
+
+#: includes/license-page.php:471
 msgid "Status"
 msgstr "ステータス"
 
-#: includes/license-page.php:339
+#: includes/license-page.php:482
 msgid "This license section could not be displayed."
 msgstr "このライセンスセクションを表示できませんでした。"
 
-#: includes/license-page.php:372
+#: includes/license-page.php:503
+msgid "View Add-on"
+msgstr "アドオンを見る"
+
+#: includes/license-page.php:505
 msgid "Learn More"
 msgstr "詳細を見る"
 
+#: includes/license-page.php:531
+msgid "Not installed"
+msgstr "未インストール"
+
+#: includes/license-page.php:534
+msgid "Get this add-on to extend IM Mail Form."
+msgstr "このアドオンを入手して、IM Mail Formの機能を拡張できます。"
+
+#: includes/license-page.php:542
+msgid "Get Add-on"
+msgstr "アドオンを入手"
+
+#: includes/license-page.php:556
+msgid "Installed / Inactive"
+msgstr "インストール済み / 無効"
+
+#: includes/license-page.php:559
+msgid "Activate this add-on to manage its license and trial information."
+msgstr ""
+"このアドオンを有効化すると、ライセンスと無料試用期間の情報を管理できます。"
+
 #: includes/mail-logs-page.php:14 includes/mail-logs-page.php:18
-#: includes/mail-logs-page.php:82 includes/mail-logs-page.php:109
+#: includes/mail-logs-page.php:83 includes/mail-logs-page.php:110
 msgid "Email History"
 msgstr "メール送信履歴"
 
-#: includes/mail-logs-page.php:94
+#: includes/mail-logs-page.php:95
 msgid "← Back to Email History"
 msgstr "← メール送信履歴に戻る"
 
-#: includes/mail-logs-page.php:150 includes/mail-logs-page.php:183
+#: includes/mail-logs-page.php:151 includes/mail-logs-page.php:184
 msgid "No mail logs found."
 msgstr "メールの送信履歴がありません。"
 
-#: includes/mail-logs-page.php:263
+#: includes/mail-logs-page.php:264
 msgid "The requested mail log could not be found."
 msgstr "指定されたメールログが見つかりませんでした。"
 
-#: includes/mail-logs-page.php:293 includes/mail-logs-page.php:613
+#: includes/mail-logs-page.php:294 includes/mail-logs-page.php:614
 msgid "Sent At"
 msgstr "送信日時"
 
-#: includes/mail-logs-page.php:301 includes/mail-logs-page.php:620
+#: includes/mail-logs-page.php:302 includes/mail-logs-page.php:621
 msgid "Form Title"
 msgstr "フォームタイトル"
 
-#: includes/mail-logs-page.php:309 includes/mail-logs-page.php:657
-#: includes/template-settings.php:618
+#: includes/mail-logs-page.php:310 includes/mail-logs-page.php:658
+#: includes/template-settings.php:619
 msgid "Admin Email"
 msgstr "管理者向けメール"
 
-#: includes/mail-logs-page.php:317
+#: includes/mail-logs-page.php:318
 msgid "Auto-Reply"
 msgstr "自動返信メール"
 
-#: includes/mail-logs-page.php:325
+#: includes/mail-logs-page.php:326
 msgid "Recipient"
 msgstr "送信先"
 
-#: includes/mail-logs-page.php:333
+#: includes/mail-logs-page.php:334
 msgid "Actions"
 msgstr "操作"
 
-#: includes/mail-logs-page.php:368
+#: includes/mail-logs-page.php:369
 msgid "(no title)"
 msgstr "（タイトルなし）"
 
-#: includes/mail-logs-page.php:410
+#: includes/mail-logs-page.php:411
 msgid "Details"
 msgstr "詳細"
 
-#: includes/mail-logs-page.php:429 includes/mail-logs-page.php:447
+#: includes/mail-logs-page.php:430 includes/mail-logs-page.php:448
 msgid "Sent"
 msgstr "送信済み"
 
-#: includes/mail-logs-page.php:433 includes/mail-logs-page.php:451
+#: includes/mail-logs-page.php:434 includes/mail-logs-page.php:452
 msgid "Failed"
 msgstr "失敗"
 
-#: includes/mail-logs-page.php:436
+#: includes/mail-logs-page.php:437
 msgid "Unknown"
 msgstr "不明"
 
-#: includes/mail-logs-page.php:454
+#: includes/mail-logs-page.php:455
 msgid "Not Sent"
 msgstr "未送信"
 
-#: includes/mail-logs-page.php:465
+#: includes/mail-logs-page.php:466
 msgid "Disabled"
 msgstr "無効"
 
-#: includes/mail-logs-page.php:469
+#: includes/mail-logs-page.php:470
 msgid "No Recipient"
 msgstr "宛先なし"
 
-#: includes/mail-logs-page.php:535
+#: includes/mail-logs-page.php:536
 msgid "(none)"
 msgstr "(なし)"
 
-#: includes/mail-logs-page.php:601
+#: includes/mail-logs-page.php:602
 msgid "Basic Information"
 msgstr "基本情報"
 
-#: includes/mail-logs-page.php:635 includes/meta-box-settings.php:140
+#: includes/mail-logs-page.php:636 includes/meta-box-settings.php:140
 msgid "Form ID"
 msgstr "フォームID"
 
-#: includes/mail-logs-page.php:669 includes/mail-logs-page.php:738
+#: includes/mail-logs-page.php:670 includes/mail-logs-page.php:739
 msgid "Result"
 msgstr "結果"
 
-#: includes/mail-logs-page.php:726 includes/template-settings.php:437
+#: includes/mail-logs-page.php:727 includes/template-settings.php:438
 msgid "Auto-Reply Email"
 msgstr "自動返信メール"
 
-#: includes/mail-logs-page.php:751
+#: includes/mail-logs-page.php:752
 msgid "Skip Reason"
 msgstr "未送信理由"
 
-#: includes/mail-logs-page.php:793
+#: includes/mail-logs-page.php:794
 msgid "Other"
 msgstr "その他"
 
-#: includes/mail-logs-page.php:805
+#: includes/mail-logs-page.php:806
 msgid "IP Address"
 msgstr "IPアドレス"
 
@@ -442,116 +517,104 @@ msgstr "送信"
 msgid "Frequently Used Fields"
 msgstr "よく使う項目"
 
-#: includes/meta-box-fields.php:177 assets/js/admin/form-editor.js:223
+#: includes/meta-box-fields.php:178
 msgid "Name"
 msgstr "氏名"
 
-#: includes/meta-box-fields.php:188 assets/js/admin/form-editor.js:238
+#: includes/meta-box-fields.php:195
 msgid "Gender"
 msgstr "性別"
 
-#: includes/meta-box-fields.php:199 includes/meta-box-fields.php:465
-#: assets/js/admin/form-editor.js:254 assets/js/admin/form-editor.js:1304
+#: includes/meta-box-fields.php:207 includes/meta-box-fields.php:487
 msgid "Email Address"
 msgstr "メールアドレス"
 
-#: includes/meta-box-fields.php:210 assets/js/admin/form-editor.js:267
+#: includes/meta-box-fields.php:219
 msgid "Postal Code"
 msgstr "郵便番号"
 
-#: includes/meta-box-fields.php:221 assets/js/admin/form-editor.js:285
+#: includes/meta-box-fields.php:231
 msgid "Address"
 msgstr "住所"
 
-#: includes/meta-box-fields.php:232 includes/meta-box-fields.php:469
-#: assets/js/admin/form-editor.js:300 assets/js/admin/form-editor.js:1308
+#: includes/meta-box-fields.php:243 includes/meta-box-fields.php:491
 msgid "Phone Number"
 msgstr "電話番号"
 
-#: includes/meta-box-fields.php:243 assets/js/admin/form-editor.js:317
+#: includes/meta-box-fields.php:255
 msgid "Preferred Date"
 msgstr "希望日"
 
-#: includes/meta-box-fields.php:254 assets/js/admin/form-editor.js:330
+#: includes/meta-box-fields.php:267
 msgid "Message"
 msgstr "お問い合わせ内容"
 
-#: includes/meta-box-fields.php:262
+#: includes/meta-box-fields.php:275
 msgid "Input Types"
 msgstr "入力タイプ"
 
-#: includes/meta-box-fields.php:274 includes/meta-box-fields.php:461
-#: assets/js/admin/form-editor.js:1300 assets/js/admin/form-editor.js:1445
+#: includes/meta-box-fields.php:288 includes/meta-box-fields.php:483
 msgid "Text"
 msgstr "テキスト"
 
-#: includes/meta-box-fields.php:285 includes/meta-box-fields.php:473
-#: assets/js/admin/form-editor.js:1312
+#: includes/meta-box-fields.php:300 includes/meta-box-fields.php:495
 msgid "Textarea"
 msgstr "テキストエリア"
 
-#: includes/meta-box-fields.php:296 includes/meta-box-fields.php:477
-#: assets/js/admin/form-editor.js:1316
+#: includes/meta-box-fields.php:312 includes/meta-box-fields.php:499
 msgid "Select Box"
 msgstr "セレクトボックス"
 
-#: includes/meta-box-fields.php:307 includes/meta-box-fields.php:485
-#: assets/js/admin/form-editor.js:1324
+#: includes/meta-box-fields.php:324 includes/meta-box-fields.php:507
 msgid "Checkbox"
 msgstr "チェックボックス"
 
-#: includes/meta-box-fields.php:318 includes/meta-box-fields.php:481
-#: assets/js/admin/form-editor.js:1320
+#: includes/meta-box-fields.php:336 includes/meta-box-fields.php:503
 msgid "Radio Button"
 msgstr "ラジオボタン"
 
-#: includes/meta-box-fields.php:329 includes/meta-box-fields.php:489
-#: assets/js/admin/form-editor.js:1328
+#: includes/meta-box-fields.php:348 includes/meta-box-fields.php:511
 msgid "Date"
 msgstr "日付"
 
-#: includes/meta-box-fields.php:340 includes/meta-box-fields.php:493
-#: assets/js/admin/form-editor.js:1332
+#: includes/meta-box-fields.php:360 includes/meta-box-fields.php:515
 msgid "File Upload"
 msgstr "ファイル添付"
 
-#: includes/meta-box-fields.php:351 includes/meta-box-fields.php:497
-#: includes/meta-box-fields.php:578 assets/js/admin/form-editor.js:79
-#: assets/js/admin/form-editor.js:1336
+#: includes/meta-box-fields.php:372 includes/meta-box-fields.php:519
+#: includes/meta-box-fields.php:600
 msgid "Hidden Field"
 msgstr "隠しフィールド"
 
-#: includes/meta-box-fields.php:362 includes/meta-box-fields.php:501
-#: includes/meta-box-fields.php:1036 assets/js/admin/form-editor.js:155
-#: assets/js/admin/form-editor.js:1340
+#: includes/meta-box-fields.php:384 includes/meta-box-fields.php:523
+#: includes/meta-box-fields.php:1058
 msgid "HTML"
 msgstr ""
 
-#: includes/meta-box-fields.php:513 assets/js/admin/form-editor.js:1449
+#: includes/meta-box-fields.php:535
 msgid "Numbers only"
 msgstr "半角数字のみ"
 
-#: includes/meta-box-fields.php:517 assets/js/admin/form-editor.js:1453
+#: includes/meta-box-fields.php:539
 msgid "Letters, numbers, and symbols (- _ . @)"
 msgstr "半角英数字・記号（- _ . @）"
 
-#: includes/meta-box-fields.php:558 includes/meta-box-fields.php:562
-#: includes/meta-box-fields.php:819 includes/meta-box-fields.php:823
-#: assets/js/admin/form-editor.js:91
+#: includes/meta-box-fields.php:580 includes/meta-box-fields.php:584
+#: includes/meta-box-fields.php:841 includes/meta-box-fields.php:845
 msgid "Open field settings"
 msgstr "項目設定を開く"
 
-#: includes/meta-box-fields.php:574 assets/js/admin/form-editor.js:75
+#: includes/meta-box-fields.php:596
 msgid "HTML Insert"
 msgstr "HTML挿入"
 
-#: includes/meta-box-fields.php:582 assets/js/admin/form-editor.js:71
+#: includes/meta-box-fields.php:604
 msgid "Untitled Field"
 msgstr "項目名未設定"
 
-#: includes/meta-box-fields.php:593 includes/meta-box-fields.php:880
-#: includes/meta-box-fields.php:957 includes/meta-box-fields.php:1042
-#: includes/meta-box-fields.php:1378 includes/meta-box-mail.php:382
+#: includes/meta-box-fields.php:615 includes/meta-box-fields.php:902
+#: includes/meta-box-fields.php:979 includes/meta-box-fields.php:1064
+#: includes/meta-box-fields.php:1400 includes/meta-box-mail.php:382
 #: includes/meta-box-mail.php:436 includes/meta-box-mail.php:465
 #: includes/meta-box-mail.php:534 includes/meta-box-mail.php:563
 #: includes/meta-box-mail.php:692 includes/meta-box-mail.php:720
@@ -559,135 +622,132 @@ msgstr "項目名未設定"
 #: includes/meta-box-mail.php:863 includes/meta-box-mail.php:1022
 #: includes/meta-box-mail.php:1059 includes/meta-box-settings.php:146
 #: includes/meta-box-settings.php:261 includes/meta-box-settings.php:287
-#: includes/meta-box-settings.php:313 assets/js/admin/form-editor.js:83
+#: includes/meta-box-settings.php:313
 msgid "Required"
 msgstr "必須"
 
-#: includes/meta-box-fields.php:698 includes/shortcode.php:1129
+#: includes/meta-box-fields.php:720 includes/shortcode.php:1129
 msgid "Please select"
 msgstr "選択してください"
 
-#: includes/meta-box-fields.php:805 assets/js/admin/form-editor.js:63
+#: includes/meta-box-fields.php:827
 msgid "Reorder field"
 msgstr "項目を並べ替え"
 
-#: includes/meta-box-fields.php:809 assets/js/admin/form-editor.js:67
+#: includes/meta-box-fields.php:831
 msgid "Drag to reorder"
 msgstr "ドラッグして並べ替え"
 
-#: includes/meta-box-fields.php:839 includes/meta-box-fields.php:843
-#: assets/js/admin/form-editor.js:87
+#: includes/meta-box-fields.php:861 includes/meta-box-fields.php:865
 msgid "Delete field"
 msgstr "項目を削除"
 
-#: includes/meta-box-fields.php:874 assets/js/admin/form-editor.js:99
+#: includes/meta-box-fields.php:896
 msgid "Field Label"
 msgstr "項目名"
 
-#: includes/meta-box-fields.php:918 assets/js/admin/form-editor.js:107
+#: includes/meta-box-fields.php:940
 msgid "Description"
 msgstr "説明文"
 
-#: includes/meta-box-fields.php:932 assets/js/admin/form-editor.js:111
+#: includes/meta-box-fields.php:954
 msgid "Optional instructions or notes"
 msgstr "入力方法や注意事項などを任意で入力"
 
-#: includes/meta-box-fields.php:951 assets/js/admin/form-editor.js:115
+#: includes/meta-box-fields.php:973
 msgid "Field Name"
 msgstr "フィールド名"
 
-#: includes/meta-box-fields.php:978 assets/js/admin/form-editor.js:119
+#: includes/meta-box-fields.php:1000
 msgid "e.g. name"
 msgstr "例）name"
 
-#: includes/meta-box-fields.php:982 includes/meta-box-settings.php:166
-#: includes/meta-box-settings.php:178 assets/js/admin/form-editor.js:123
+#: includes/meta-box-fields.php:1004 includes/meta-box-settings.php:166
+#: includes/meta-box-settings.php:178
 msgid "Use lowercase letters, numbers, hyphens, and underscores."
 msgstr "半角英小文字・数字・ハイフン・アンダースコアを使用してください。"
 
-#: includes/meta-box-fields.php:1000 assets/js/admin/form-editor.js:135
+#: includes/meta-box-fields.php:1022
 msgid "Field Type"
 msgstr "フォームの種類"
 
-#: includes/meta-box-fields.php:1068 assets/js/admin/form-editor.js:159
+#: includes/meta-box-fields.php:1090
 msgid ""
 "Enter the HTML to display at this position in the form. Scripts and other "
 "unsafe HTML are not allowed."
 msgstr ""
 
-#: includes/meta-box-fields.php:1091 assets/js/admin/form-editor.js:139
-#: assets/js/admin/form-editor.js:825
+#: includes/meta-box-fields.php:1113
 msgid "Empty Option Label"
 msgstr "未選択時の表示"
 
-#: includes/meta-box-fields.php:1095 assets/js/admin/form-editor.js:143
-#: assets/js/admin/form-editor.js:829
+#: includes/meta-box-fields.php:1117
 msgid "Placeholder"
 msgstr "プレースホルダー"
 
-#: includes/meta-box-fields.php:1126 assets/js/admin/form-editor.js:147
+#: includes/meta-box-fields.php:1148
 msgid "Hidden Value"
 msgstr "隠しフィールドの値"
 
-#: includes/meta-box-fields.php:1138 assets/js/admin/form-editor.js:151
+#: includes/meta-box-fields.php:1160
 msgid "Enter the fixed value to submit"
 msgstr "送信する固定値を入力"
 
-#: includes/meta-box-fields.php:1154 assets/js/admin/form-editor.js:163
+#: includes/meta-box-fields.php:1176
 msgid "Validation"
 msgstr "バリデーション"
 
-#: includes/meta-box-fields.php:1187 assets/js/admin/form-editor.js:175
+#: includes/meta-box-fields.php:1209
 msgid "Character Limits"
 msgstr "文字数制限"
 
-#: includes/meta-box-fields.php:1196 assets/js/admin/form-editor.js:179
+#: includes/meta-box-fields.php:1218
 msgid "Minimum"
 msgstr "最小"
 
-#: includes/meta-box-fields.php:1211 assets/js/admin/form-editor.js:183
+#: includes/meta-box-fields.php:1233
 msgid "Maximum"
 msgstr "最大"
 
-#: includes/meta-box-fields.php:1246 assets/js/admin/form-editor.js:127
+#: includes/meta-box-fields.php:1268
 msgid "Maximum File Size"
 msgstr "最大ファイルサイズ"
 
 #. translators: %s: WordPress upload limit in megabytes.
-#: includes/meta-box-fields.php:1279
+#: includes/meta-box-fields.php:1301
 #, php-format
 msgid "The value cannot exceed the WordPress upload limit (%s MB)."
 msgstr "WordPressのアップロード上限（%s MB）を超える値は設定できません。"
 
-#: includes/meta-box-fields.php:1297 assets/js/admin/form-editor.js:131
+#: includes/meta-box-fields.php:1319
 msgid "Allowed File Types"
 msgstr "許可するファイル形式"
 
-#: includes/meta-box-fields.php:1338 assets/js/admin/form-editor.js:167
+#: includes/meta-box-fields.php:1360
 msgid "Required Setting"
 msgstr "必須設定"
 
-#: includes/meta-box-fields.php:1353 assets/js/admin/form-editor.js:171
+#: includes/meta-box-fields.php:1375
 msgid "Make this field required"
 msgstr "必須項目にする"
 
-#: includes/meta-box-fields.php:1372 assets/js/admin/form-editor.js:187
+#: includes/meta-box-fields.php:1394
 msgid "Options"
 msgstr "選択肢"
 
-#: includes/meta-box-fields.php:1400 assets/js/admin/form-editor.js:191
+#: includes/meta-box-fields.php:1422
 msgid "Enter one option per line"
 msgstr "1行につき1つ入力"
 
-#: includes/meta-box-fields.php:1407 assets/js/admin/form-editor.js:195
+#: includes/meta-box-fields.php:1429
 msgid "Enter one option per line."
 msgstr "1行につき1つ入力してください。"
 
-#: includes/meta-box-fields.php:1411 assets/js/admin/form-editor.js:199
+#: includes/meta-box-fields.php:1433
 msgid "To use separate submitted values and labels, use this format:"
 msgstr "送信値と表示名を分ける場合は、次の形式で入力します。"
 
-#: includes/meta-box-fields.php:1416 assets/js/admin/form-editor.js:203
+#: includes/meta-box-fields.php:1438
 msgid "value | label"
 msgstr "値 | 表示名"
 
@@ -740,12 +800,12 @@ msgid "From address"
 msgstr "Fromアドレス"
 
 #: includes/meta-box-mail.php:484 includes/meta-box-mail.php:766
-#: includes/template-settings.php:497 includes/template-settings.php:701
+#: includes/template-settings.php:498 includes/template-settings.php:702
 msgid "An email address on the same domain as the site is recommended."
 msgstr "サイトと同一ドメインのメールアドレスを推奨します。"
 
 #: includes/meta-box-mail.php:488 includes/meta-box-mail.php:770
-#: includes/template-settings.php:504 includes/template-settings.php:708
+#: includes/template-settings.php:505 includes/template-settings.php:709
 msgid "If you use another domain, configure an authenticated SMTP service."
 msgstr "別ドメインを使用する場合は、認証済みのSMTPサービスを設定してください。"
 
@@ -754,13 +814,13 @@ msgid "A copy of the auto-reply email is sent to these addresses."
 msgstr "自動返信メールのコピーをこのアドレスへ送信します。"
 
 #: includes/meta-box-mail.php:517 includes/meta-box-mail.php:794
-#: includes/meta-box-mail.php:818 includes/template-settings.php:535
-#: includes/template-settings.php:739 includes/template-settings.php:770
+#: includes/meta-box-mail.php:818 includes/template-settings.php:536
+#: includes/template-settings.php:740 includes/template-settings.php:771
 msgid "Separate multiple addresses with commas."
 msgstr "複数指定する場合はカンマ区切りで入力します。"
 
 #: includes/meta-box-mail.php:528 includes/meta-box-mail.php:829
-#: includes/template-settings.php:548 includes/template-settings.php:783
+#: includes/template-settings.php:549 includes/template-settings.php:784
 msgid "Subject"
 msgstr "件名"
 
@@ -1295,69 +1355,73 @@ msgid "%s contains an invalid email address."
 msgstr "%sに正しくないメールアドレスが含まれています。"
 
 #: includes/template-settings.php:357 includes/template-settings.php:361
-#: includes/template-settings.php:401
+#: includes/template-settings.php:402
 msgid "Default Template"
 msgstr "テンプレート登録"
 
-#: includes/template-settings.php:410
-msgid "Manage the default email, completion, and data settings applied to newly created mail forms."
-msgstr "新しく作成するメールフォームに適用される、メール、送信完了画面、データ削除などの既定テンプレートを設定します。"
+#: includes/template-settings.php:411
+msgid ""
+"Manage the default email, completion, and data settings applied to newly "
+"created mail forms."
+msgstr ""
+"新しく作成するメールフォームに適用される、メール、送信完了画面、データ削除な"
+"どの既定テンプレートを設定します。"
 
-#: includes/template-settings.php:455 includes/template-settings.php:659
+#: includes/template-settings.php:456 includes/template-settings.php:660
 msgid "Sender Name"
 msgstr "送信元名"
 
-#: includes/template-settings.php:478 includes/template-settings.php:682
+#: includes/template-settings.php:479 includes/template-settings.php:683
 msgid "From (Sender Address)"
 msgstr "From（送信元アドレス）"
 
-#: includes/template-settings.php:517 includes/template-settings.php:752
+#: includes/template-settings.php:518 includes/template-settings.php:753
 msgid "Bcc"
 msgstr "BCC"
 
-#: includes/template-settings.php:571 includes/template-settings.php:806
+#: includes/template-settings.php:572 includes/template-settings.php:807
 msgid "Email Body"
 msgstr "メール本文"
 
-#: includes/template-settings.php:590 includes/template-settings.php:825
-#: includes/template-settings.php:890
+#: includes/template-settings.php:591 includes/template-settings.php:826
+#: includes/template-settings.php:891
 msgid "* You can use {form_title}, {inquiry_number}, and {all_fields}."
 msgstr "* {form_title}、{inquiry_number}、{all_fields}を使用できます。"
 
-#: includes/template-settings.php:598 includes/template-settings.php:833
-#: includes/template-settings.php:898
+#: includes/template-settings.php:599 includes/template-settings.php:834
+#: includes/template-settings.php:899
 msgid "* {all_fields} outputs the label and submitted value of every field."
 msgstr "* {all_fields}は、各項目の項目名と入力値をまとめて出力します。"
 
-#: includes/template-settings.php:636
+#: includes/template-settings.php:637
 msgid "To (Recipient Address)"
 msgstr "To（送信先アドレス）"
 
-#: includes/template-settings.php:721
+#: includes/template-settings.php:722
 msgid "Cc"
 msgstr "CC"
 
-#: includes/template-settings.php:871
+#: includes/template-settings.php:872
 msgid "Completion Message"
 msgstr "送信完了メッセージ"
 
-#: includes/template-settings.php:906
+#: includes/template-settings.php:907
 msgid "* HTML is supported."
 msgstr "* HTMLを使用できます。"
 
-#: includes/template-settings.php:926
+#: includes/template-settings.php:927
 msgid "Data Removal"
 msgstr "データ削除"
 
-#: includes/template-settings.php:942
+#: includes/template-settings.php:943
 msgid "When Uninstalling the Plugin"
 msgstr "プラグインのアンインストール時"
 
-#: includes/template-settings.php:965
+#: includes/template-settings.php:966
 msgid "Delete all created forms and settings"
 msgstr "作成したフォームと設定をすべて削除する"
 
-#: includes/template-settings.php:974
+#: includes/template-settings.php:975
 msgid ""
 "When enabled, all forms and settings are permanently deleted when the plugin "
 "is uninstalled. Deactivating the plugin does not delete them."
@@ -1365,47 +1429,47 @@ msgstr ""
 "有効にすると、プラグインのアンインストール時にすべてのフォームと設定が完全に"
 "削除されます。プラグインを無効化しただけでは削除されません。"
 
-#: includes/template-settings.php:989
+#: includes/template-settings.php:990
 msgid "Save Templates"
 msgstr "テンプレートを保存"
 
-#: assets/js/admin/form-editor.js:95
-msgid "Close field settings"
-msgstr "項目設定を閉じる"
+#~ msgid "Manage the status and licenses of installed IM Mail Form add-ons."
+#~ msgstr ""
+#~ "インストール済みのIM Mail Formアドオンの状態とライセンスを管理します。"
 
-#: assets/js/admin/form-editor.js:103
-msgid "e.g. Name"
-msgstr "例）氏名"
+#~ msgid "No add-on information is available yet."
+#~ msgstr "現在、管理対象のアドオン情報はありません。"
 
-#: assets/js/admin/form-editor.js:207
-msgid "Select an option"
-msgstr "選択してください"
+#~ msgid "Close field settings"
+#~ msgstr "項目設定を閉じる"
 
-#: assets/js/admin/form-editor.js:211
-msgid "The settings could not be saved because there are errors in the input."
-msgstr "入力内容に不備があるため、設定を保存できませんでした。"
+#~ msgid "e.g. Name"
+#~ msgstr "例）氏名"
 
-#: assets/js/admin/form-editor.js:247
-msgid ""
-"Male\n"
-"Female\n"
-"Prefer not to say"
-msgstr ""
-"男性\n"
-"女性\n"
-"回答しない"
+#~ msgid "Select an option"
+#~ msgstr "選択してください"
 
-#: assets/js/admin/form-editor.js:271
-msgid "e.g. 1234567"
-msgstr "例）1234567"
+#~ msgid ""
+#~ "The settings could not be saved because there are errors in the input."
+#~ msgstr "入力内容に不備があるため、設定を保存できませんでした。"
 
-#: assets/js/admin/form-editor.js:309
-msgid "e.g. 1234567890 (without hyphens)"
-msgstr "例）1234567890（ハイフンなし）"
+#~ msgid ""
+#~ "Male\n"
+#~ "Female\n"
+#~ "Prefer not to say"
+#~ msgstr ""
+#~ "男性\n"
+#~ "女性\n"
+#~ "回答しない"
 
-#: assets/js/admin/form-editor.js:345
-msgid "Attachment"
-msgstr "添付ファイル"
+#~ msgid "e.g. 1234567"
+#~ msgstr "例）1234567"
+
+#~ msgid "e.g. 1234567890 (without hyphens)"
+#~ msgstr "例）1234567890（ハイフンなし）"
+
+#~ msgid "Attachment"
+#~ msgstr "添付ファイル"
 
 #~ msgid "Additional CSS"
 #~ msgstr "追加CSS"
@@ -1450,11 +1514,3 @@ msgstr "添付ファイル"
 
 #~ msgid "Add Form Fields"
 #~ msgstr "フォーム項目を追加"
-
-#: includes/captcha.php
-msgid "Cloudflare Turnstile test keys can only be used in local or development environments. Use production keys for this environment."
-msgstr "Cloudflare Turnstileのテストキーは、ローカル環境または開発環境でのみ使用できます。この環境では本番用キーを使用してください。"
-
-#: includes/captcha.php
-msgid "The saved CAPTCHA provider is invalid. Submissions are blocked until you select a valid provider."
-msgstr "保存されているCAPTCHAプロバイダーが無効です。有効なプロバイダーを選択するまで送信はブロックされます。"

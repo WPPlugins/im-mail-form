@@ -3,7 +3,7 @@ Tags: contact form, form builder, forms, custom form, spam protection
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 1.2.2
+Stable tag: 1.2.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,6 +12,12 @@ Build forms easily with drag & drop. Includes confirmation screens, auto-replies
 == Description ==
 
 **IM Mail Form is a WordPress contact form plugin that lets you build forms with drag & drop and simple point-and-click controls — no HTML or coding knowledge required.**
+
+### See IM Mail Form in Action
+
+https://www.youtube.com/watch?v=r0FWaUEXELU
+
+[Watch the 39-second demo on YouTube](https://www.youtube.com/watch?v=r0FWaUEXELU)
 
 Add and rearrange fields easily, and configure validation rules such as required fields, character limits, and input formats directly from the form editor.
 
@@ -159,6 +165,11 @@ IM Mail Form uses English as its default language and also includes Japanese tra
 12. Default admin email template.
 
 == Changelog ==
+
+= 1.2.3 =
+
+* Fixed the Add-ons screen so Conditional Logic, Recipient Routing, and Webhook are always listed, including when they are not installed or are inactive.
+* Added official product links and clear installation states while preserving existing license and trial management for active add-ons.
 
 = 1.2.2 =
 
