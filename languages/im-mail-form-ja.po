@@ -2,10 +2,10 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: IM Mail Form 1.2.3\n"
+"Project-Id-Version: IM Mail Form 1.2.4\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/im-mail-form\n"
-"POT-Creation-Date: 2026-10-17T03:35:49+00:00\n"
-"PO-Revision-Date: 2026-10-17 12:40+0900\n"
+"POT-Creation-Date: 2026-10-23T03:55:00+00:00\n"
+"PO-Revision-Date: 2026-10-23 12:55+0900\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
 "Language: ja\n"
@@ -658,9 +658,9 @@ msgstr "入力方法や注意事項などを任意で入力"
 msgid "Field Name"
 msgstr "フィールド名"
 
-#: includes/meta-box-fields.php:1000
-msgid "e.g. name"
-msgstr "例）name"
+#: includes/meta-box-fields.php:1000 assets/js/admin/form-editor.js:119
+msgid "Lowercase letters, numbers, hyphens, and underscores only"
+msgstr "英小文字、数字、ハイフン、アンダースコアのみ"
 
 #: includes/meta-box-fields.php:1004 includes/meta-box-settings.php:166
 #: includes/meta-box-settings.php:178

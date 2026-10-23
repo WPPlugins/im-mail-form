@@ -470,7 +470,7 @@ Mobile
     }
 
     .im-mail-form__field {
-        margin-bottom: 2.2rem;
+        margin-bottom: max(2px, var(--immf-field-spacing-mobile, 2.2rem));
     }
 
     .im-mail-form__html-block {
@@ -526,7 +526,8 @@ Desktop
     .im-mail-form {
         display: grid;
         grid-template-columns: max-content minmax(0, 1fr);
-        gap: 2rem;
+        column-gap: 2rem;
+        row-gap: max(2px, var(--immf-field-spacing-desktop, 2rem));
     }
 
     .im-mail-form__field {

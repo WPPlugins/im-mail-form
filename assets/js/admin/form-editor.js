@@ -117,7 +117,7 @@
             'im-mail-form'
         ),
         fieldNameExample: __(
-            'e.g. name',
+            'Lowercase letters, numbers, hyphens, and underscores only',
             'im-mail-form'
         ),
         fieldNameHelp: __(

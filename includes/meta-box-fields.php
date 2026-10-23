@@ -998,7 +998,7 @@ function immf_render_admin_field(
                 : '';
             ?>"
             placeholder="<?php esc_attr_e(
-                'e.g. name',
+                'Lowercase letters, numbers, hyphens, and underscores only',
                 'im-mail-form'
             ); ?>"
             title="<?php esc_attr_e(
