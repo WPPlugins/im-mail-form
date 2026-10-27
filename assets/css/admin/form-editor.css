@@ -1022,8 +1022,8 @@ textarea.im-mail-form-admin__preview-input {
 .im-mail-form-admin__field-actions {
   position: absolute;
   z-index: 3;
-  top: 6px;
-  right: 6px;
+  top: -1rem;
+  right: -1rem;
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
@@ -1033,13 +1033,18 @@ textarea.im-mail-form-admin__preview-input {
   gap: 8px;
   width: auto;
   padding: 4px;
-  border-radius: 4px;
+  border-radius: 0 4px 0 4px;
   background-color: rgba(80, 87, 94, 0.82);
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
   -webkit-transition: opacity 0.15s ease, visibility 0.15s ease;
   transition: opacity 0.15s ease, visibility 0.15s ease;
+}
+
+/* エラー背景の2px間隔を保ったまま右上隅へ揃える */
+.im-mail-form-admin__field--error .im-mail-form-admin__field-actions {
+  top: calc(-1rem + 1px);
 }
 
 /* フォーム項目：操作時の操作ボタン */

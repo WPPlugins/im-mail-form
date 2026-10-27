@@ -4,7 +4,7 @@
  * Plugin Name: IM Mail Form
  * Description: Create customizable contact forms and send email notifications.
  * Author: KAZUTAKA WADA
- * Version: 1.2.5
+ * Version: 1.2.6
  * Requires at least: 6.5
  * Requires PHP: 8.1
  * License: GPL v2 or later
@@ -26,7 +26,7 @@ if (!defined('ABSPATH')) {
 
 define(
     'IMMF_VERSION',
-    '1.2.5'
+    '1.2.6'
 );
 
 define(
