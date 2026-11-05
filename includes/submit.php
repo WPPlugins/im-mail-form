@@ -592,10 +592,54 @@ function immf_get_client_ip() {
 ----------------------------------------*/
 function immf_dispatch_submission_processed($context) {
 
-    do_action(
-        'immf_submission_processed',
-        $context
-    );
+    try {
+        do_action(
+            'immf_submission_processed',
+            $context
+        );
+    } catch (\Throwable) {
+        immf_report_addon_callback_failure(
+            is_array($context)
+                ? ($context['submission_id'] ?? '')
+                : '',
+            is_array($context)
+                ? ($context['post_id'] ?? 0)
+                : 0
+        );
+    }
+
+}
+
+/*----------------------------------------
+メールを1回だけ送信し、安全な固定結果へ変換
+----------------------------------------*/
+function immf_send_mail_safely(
+    $to,
+    $subject,
+    $message,
+    $headers = '',
+    $attachments = []
+) {
+
+    try {
+        $sent = wp_mail(
+            $to,
+            $subject,
+            $message,
+            $headers,
+            $attachments
+        ) === true;
+    } catch (\Throwable) {
+        return [
+            'sent'       => false,
+            'error_code' => 'wp_mail_throwable',
+        ];
+    }
+
+    return [
+        'sent'       => $sent,
+        'error_code' => $sent ? '' : 'wp_mail_false',
+    ];
 
 }
 
@@ -1984,6 +2028,11 @@ function immf_handle_contact_form_submission() {
     }
 
     /*----------------------------------------
+    送信履歴と外部拡張で共有するSubmission IDを生成
+    ----------------------------------------*/
+    $submission_id = wp_generate_uuid4();
+
+    /*----------------------------------------
     問い合わせ番号を生成
     ----------------------------------------*/
     $inquiry_number =
@@ -2202,13 +2251,16 @@ function immf_handle_contact_form_submission() {
         /*----------------------------------------
         管理者向けメールを送信
         ----------------------------------------*/
-        $admin_mail_sent = wp_mail(
+        $admin_mail_result = immf_send_mail_safely(
             $admin_to,
             $admin_subject,
             $admin_body,
             $admin_headers,
             $attachments
         );
+        $admin_mail_sent = $admin_mail_result['sent'];
+        $admin_mail_error_code =
+            $admin_mail_result['error_code'];
 
 
         /*----------------------------------------
@@ -2231,6 +2283,7 @@ function immf_handle_contact_form_submission() {
         * 自動返信を使用しない場合はこの値のまま履歴へ記録します。
         */
         $reply_log_status = 'not_sent';
+        $reply_mail_error_code = '';
         $reply_log_skip_reason = 'disabled';
         $reply_log_to = '';
         $reply_log_bcc = '';
@@ -2401,12 +2454,15 @@ function immf_handle_contact_form_submission() {
             ----------------------------------------*/
             if ($reply_to !== '') {
 
-                $reply_mail_sent = wp_mail(
+                $reply_mail_result = immf_send_mail_safely(
                     $reply_to,
                     $reply_subject,
                     $reply_body,
                     $reply_headers
                 );
+                $reply_mail_sent = $reply_mail_result['sent'];
+                $reply_mail_error_code =
+                    $reply_mail_result['error_code'];
 
             } else {
 
@@ -2438,32 +2494,40 @@ function immf_handle_contact_form_submission() {
         /*----------------------------------------
         メール送信履歴を保存
         ----------------------------------------*/
-        immf_insert_mail_log([
-            'form_post_id'      => $post_id,
-            'form_title'        => $display_data['form_title'],
-            'form_id'           => get_post_meta(
-                $post_id,
-                'immf_id',
-                true
-            ),
-            'sent_at_gmt'       => current_time(
-                'mysql',
-                true
-            ),
-            'ip_address'        => immf_get_client_ip(),
-            'admin_status'      => $admin_mail_sent
-                ? 'success'
-                : 'failed',
-            'admin_to'          => is_array($admin_to)
-                ? implode(', ', $admin_to)
-                : $admin_to,
-            'admin_cc'          => $admin_cc,
-            'admin_bcc'         => $admin_bcc,
-            'reply_status'      => $reply_log_status,
-            'reply_skip_reason' => $reply_log_skip_reason,
-            'reply_to'          => $reply_log_to,
-            'reply_bcc'         => $reply_log_bcc,
-        ]);
+        $mail_log_saved = immf_save_mail_history_safely(
+            [
+                'submission_id'     => $submission_id,
+                'inquiry_number'    => $inquiry_number,
+                'form_post_id'      => $post_id,
+                'form_title'        => $display_data['form_title'],
+                'form_id'           => get_post_meta(
+                    $post_id,
+                    'immf_id',
+                    true
+                ),
+                'sent_at_gmt'       => current_time(
+                    'mysql',
+                    true
+                ),
+                'ip_address'        => immf_get_client_ip(),
+                'admin_status'      => $admin_mail_sent
+                    ? 'success'
+                    : 'failed',
+                'admin_error_code'  => $admin_mail_error_code,
+                'admin_to'          => is_array($admin_to)
+                    ? implode(', ', $admin_to)
+                    : $admin_to,
+                'admin_cc'          => $admin_cc,
+                'admin_bcc'         => $admin_bcc,
+                'reply_status'      => $reply_log_status,
+                'reply_error_code'  => $reply_mail_error_code,
+                'reply_skip_reason' => $reply_log_skip_reason,
+                'reply_to'          => $reply_log_to,
+                'reply_bcc'         => $reply_log_bcc,
+            ],
+            $submission_id,
+            $post_id
+        );
 
 
         /*----------------------------------------
@@ -2485,6 +2549,7 @@ function immf_handle_contact_form_submission() {
         管理者・自動返信メールの成否は受付自体を妨げない。
         ----------------------------------------*/
         immf_dispatch_submission_processed([
+            'submission_id'     => $submission_id,
             'post_id'          => $post_id,
             'form'             => [
                 'id'    => get_post_meta(
@@ -2518,6 +2583,9 @@ function immf_handle_contact_form_submission() {
                     'to'          => $reply_log_to,
                     'bcc'         => $reply_log_bcc,
                 ],
+            ],
+            'history'          => [
+                'saved' => $mail_log_saved,
             ],
         ]);
 

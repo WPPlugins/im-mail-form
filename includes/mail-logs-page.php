@@ -292,6 +292,14 @@ function immf_render_mail_logs_table($logs) {
                 <th scope="col">
                     <?php
                     esc_html_e(
+                        'Inquiry Number',
+                        'im-mail-form'
+                    );
+                    ?>
+                </th>
+                <th scope="col">
+                    <?php
+                    esc_html_e(
                         'Sent At',
                         'im-mail-form'
                     );
@@ -387,6 +395,7 @@ function immf_render_mail_log_row($log) {
     ?>
 
     <tr>
+        <td><?php echo esc_html(immf_get_mail_log_display_value($log['inquiry_number'] ?? '')); ?></td>
         <td><?php echo esc_html($sent_at_display); ?></td>
         <td><?php echo esc_html($form_title); ?></td>
         <td><?php echo esc_html($admin_status_label); ?></td>
@@ -476,6 +485,30 @@ function immf_get_mail_log_reply_skip_reason_label($reply_skip_reason) {
 
 
 /*----------------------------------------
+固定メールエラーコードの表示ラベルを取得
+----------------------------------------*/
+function immf_get_mail_log_error_code_label($error_code) {
+
+    if ($error_code === 'wp_mail_false') {
+        return __(
+            'The WordPress mail function reported a failure.',
+            'im-mail-form'
+        );
+    }
+
+    if ($error_code === 'wp_mail_throwable') {
+        return __(
+            'The mail process was interrupted by an internal error.',
+            'im-mail-form'
+        );
+    }
+
+    return '';
+
+}
+
+
+/*----------------------------------------
 自動返信ステータスの表示ラベルを取得（一覧用）
 ----------------------------------------*/
 function immf_get_mail_log_reply_status_label(
@@ -539,6 +572,38 @@ function immf_get_mail_log_display_value($value) {
 
 
 /*----------------------------------------
+外部拡張が提供する関連履歴リンクを取得
+----------------------------------------*/
+function immf_get_mail_log_related_links($log) {
+
+    $links = apply_filters(
+        'immf_mail_log_related_links',
+        [],
+        is_array($log) ? $log : []
+    );
+
+    if (!is_array($links)) {
+        return [];
+    }
+
+    return array_values(
+        array_filter(
+            $links,
+            static function ($link) {
+                return is_array($link) &&
+                    isset($link['label'], $link['url']) &&
+                    is_string($link['label']) &&
+                    $link['label'] !== '' &&
+                    is_string($link['url']) &&
+                    $link['url'] !== '';
+            }
+        )
+    );
+
+}
+
+
+/*----------------------------------------
 送信結果ステータスの表示用クラス名を取得
 ----------------------------------------*/
 function immf_get_mail_log_status_class($status) {
@@ -581,6 +646,16 @@ function immf_render_mail_log_detail($log) {
             $log['reply_skip_reason']
         );
 
+    $admin_error_label =
+        immf_get_mail_log_error_code_label(
+            $log['admin_error_code'] ?? ''
+        );
+
+    $reply_error_label =
+        immf_get_mail_log_error_code_label(
+            $log['reply_error_code'] ?? ''
+        );
+
     $admin_status_class =
         immf_get_mail_log_status_class(
             $log['admin_status']
@@ -591,9 +666,20 @@ function immf_render_mail_log_detail($log) {
             $log['reply_status']
         );
 
+    $related_links = immf_get_mail_log_related_links($log);
+
     ?>
 
     <div class="im-mail-form-mail-log-detail">
+
+        <p>
+            <?php
+            esc_html_e(
+                'Sent means that WordPress accepted the mail operation without reporting an error. It does not confirm delivery to the recipient\'s mailbox.',
+                'im-mail-form'
+            );
+            ?>
+        </p>
 
         <div class="im-mail-form-mail-log-detail__section">
 
@@ -646,6 +732,41 @@ function immf_render_mail_log_detail($log) {
                         </td>
                     </tr>
 
+                    <tr>
+                        <th scope="row">
+                            <?php esc_html_e('Inquiry Number', 'im-mail-form'); ?>
+                        </th>
+                        <td><?php echo esc_html(immf_get_mail_log_display_value($log['inquiry_number'] ?? '')); ?></td>
+                    </tr>
+
+                    <tr>
+                        <th scope="row">
+                            <?php esc_html_e('Submission ID', 'im-mail-form'); ?>
+                        </th>
+                        <td>
+                            <?php if (!empty($log['submission_id'])) : ?>
+                                <code><?php echo esc_html($log['submission_id']); ?></code>
+                            <?php else : ?>
+                                <?php echo esc_html(immf_get_mail_log_display_value('')); ?>
+                            <?php endif; ?>
+                        </td>
+                    </tr>
+
+                    <?php if ($related_links !== []) : ?>
+                        <tr>
+                            <th scope="row">
+                                <?php esc_html_e('Related History', 'im-mail-form'); ?>
+                            </th>
+                            <td>
+                                <?php foreach ($related_links as $related_link) : ?>
+                                    <a class="button button-secondary" href="<?php echo esc_url($related_link['url']); ?>">
+                                        <?php echo esc_html($related_link['label']); ?>
+                                    </a>
+                                <?php endforeach; ?>
+                            </td>
+                        </tr>
+                    <?php endif; ?>
+
                 </tbody>
             </table>
 
@@ -675,6 +796,17 @@ function immf_render_mail_log_detail($log) {
                             </span>
                         </td>
                     </tr>
+
+                    <?php if ($admin_error_label !== '') : ?>
+
+                        <tr>
+                            <th scope="row">
+                                <?php esc_html_e('Failure Reason', 'im-mail-form'); ?>
+                            </th>
+                            <td><?php echo esc_html($admin_error_label); ?></td>
+                        </tr>
+
+                    <?php endif; ?>
 
                     <tr>
                         <th scope="row">To</th>
@@ -752,6 +884,17 @@ function immf_render_mail_log_detail($log) {
                                 <?php esc_html_e('Skip Reason', 'im-mail-form'); ?>
                             </th>
                             <td><?php echo esc_html($reply_skip_reason_label); ?></td>
+                        </tr>
+
+                    <?php endif; ?>
+
+                    <?php if ($reply_error_label !== '') : ?>
+
+                        <tr>
+                            <th scope="row">
+                                <?php esc_html_e('Failure Reason', 'im-mail-form'); ?>
+                            </th>
+                            <td><?php echo esc_html($reply_error_label); ?></td>
                         </tr>
 
                     <?php endif; ?>

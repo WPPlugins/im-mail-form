@@ -3,7 +3,7 @@ Tags: contact form, form builder, forms, custom form, spam protection
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 1.2.6
+Stable tag: 1.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -165,6 +165,12 @@ IM Mail Form uses English as its default language and also includes Japanese tra
 12. Default admin email template.
 
 == Changelog ==
+
+= 1.3.0 =
+* Added Submission IDs and links between Email History and related add-on delivery logs.
+* Improved diagnostics for mail sending and Email History storage failures.
+* Changed automatic cleanup to remove Email History older than 90 days in bounded batches; cleanup pauses safely if required database locking is unavailable.
+* Fixed add-on callback errors interrupting the form response after mail processing.
 
 = 1.2.6 =
 

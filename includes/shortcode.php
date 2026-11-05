@@ -776,7 +776,7 @@ if ($confirm) :
             <p>
                 <?php
                 esc_html_e(
-                    'Failed to send the email. Please wait a moment and try again.',
+                    'The email process could not be completed. Some messages may already have been sent. Please contact the site administrator before submitting again.',
                     'im-mail-form'
                 );
                 ?>

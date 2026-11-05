@@ -2,7 +2,7 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: IM Mail Form 1.2.6\n"
+"Project-Id-Version: IM Mail Form 1.3.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/im-mail-form\n"
 "POT-Creation-Date: 2026-10-23T03:55:00+00:00\n"
 "PO-Revision-Date: 2026-10-23 12:55+0900\n"
@@ -391,6 +391,18 @@ msgstr ""
 #: includes/mail-logs-page.php:83 includes/mail-logs-page.php:110
 msgid "Email History"
 msgstr "メール送信履歴"
+
+#: includes/mail-logs-page.php:295 includes/mail-logs-page.php:694
+msgid "Inquiry Number"
+msgstr "お問い合わせ番号"
+
+#: includes/mail-logs-page.php:701
+msgid "Submission ID"
+msgstr "Submission ID"
+
+#: includes/mail-logs-page.php:715
+msgid "Related History"
+msgstr "関連履歴"
 
 #: includes/mail-logs-page.php:95
 msgid "← Back to Email History"
@@ -1165,8 +1177,24 @@ msgid "Not entered"
 msgstr "未入力"
 
 #: includes/shortcode.php:778
-msgid "Failed to send the email. Please wait a moment and try again."
-msgstr "メールの送信に失敗しました。時間をおいて再度お試しください。"
+msgid "The email process could not be completed. Some messages may already have been sent. Please contact the site administrator before submitting again."
+msgstr "メール処理を完了できませんでした。一部のメールは送信済みの可能性があります。再送信する前にサイト管理者へお問い合わせください。"
+
+#: includes/mail-logs-page.php
+msgid "The WordPress mail function reported a failure."
+msgstr "WordPressのメール送信機能が失敗を返しました。"
+
+#: includes/mail-logs-page.php
+msgid "The mail process was interrupted by an internal error."
+msgstr "内部エラーによりメール処理が中断されました。"
+
+#: includes/mail-logs-page.php
+msgid "Sent means that WordPress accepted the mail operation without reporting an error. It does not confirm delivery to the recipient's mailbox."
+msgstr "「送信済み」は、WordPressがエラーを報告せずメール処理を受け付けたことを示します。受信者のメールボックスへの到達を保証するものではありません。"
+
+#: includes/mail-logs-page.php
+msgid "Failure Reason"
+msgstr "失敗理由"
 
 #: includes/shortcode.php:813
 msgid "There are errors in your submission. Please review each field."
